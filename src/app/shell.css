@@ -1,0 +1,57 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #143f36;
+  background: #f4f6ee;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: auto;
+  padding: clamp(3rem, 12vh, 8rem) 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+header p {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  line-height: 1.2;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+button:disabled {
+  padding: 1.25rem;
+  border: 1px solid #c9d7cb;
+  border-radius: 1rem;
+  background: white;
+  color: inherit;
+  opacity: 1;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 650;
+  text-align: start;
+}
+
+button span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #50665e;
+}
