@@ -1,57 +1,72 @@
 :root {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #143f36;
-  background: #f4f6ee;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #181818;
+  background: white;
+  accent-color: black;
 }
-
-body {
-  margin: 0;
-}
-
-main {
-  max-width: 40rem;
-  margin: auto;
-  padding: clamp(3rem, 12vh, 8rem) 1.25rem;
-  overflow-wrap: anywhere;
-}
-
-header p {
-  margin: 0;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 0 0 2rem;
-  font-size: clamp(2.5rem, 12vw, 5rem);
-  line-height: 1.2;
-}
-
-nav {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
-}
-
-button:disabled {
-  padding: 1.25rem;
-  border: 1px solid #c9d7cb;
-  border-radius: 1rem;
+* { box-sizing: border-box; }
+body, p, h1, h2, ol { margin: 0; }
+header { border-bottom: 1px solid #ddd; }
+main, nav { width: min(100% - 2rem, 60rem); margin: auto; }
+nav, .brand, .privacy, .runtime, .gpu, li { display: flex; align-items: center; }
+nav { gap: clamp(.75rem, 3vw, 2rem); flex-wrap: wrap; font-size: .9rem; }
+.brand { font-size: 1.25rem; letter-spacing: -.04em; gap: .4rem; margin-right: auto; }
+.brand svg { width: 2rem; }
+nav span { padding-block: 1.3rem; }
+[aria-current] { border-bottom: 2px solid; font-weight: 600; }
+[aria-disabled] { color: #777; }
+button, .picker span {
+  border-radius: .55rem;
+  border: 1px solid #ccc;
   background: white;
   color: inherit;
-  opacity: 1;
+  padding: .65rem 1rem;
   font: inherit;
-  font-size: 1.25rem;
-  font-weight: 650;
-  text-align: start;
+  font-weight: 600;
+  cursor: pointer;
 }
-
-button span {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 1rem;
-  font-weight: 400;
-  color: #50665e;
+button:hover, .picker:hover span { background: #eee; }
+.language { border: none; padding-inline: .25rem; }
+.primary { color: white; background: #191919; border-color: transparent; }
+.primary:hover { background: #383838; }
+.primary:disabled { cursor: default; background: #e5e5e5; color: #666; }
+main { padding-block: clamp(1.5rem, 5vw, 3.5rem); overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.35; letter-spacing: -.035em; }
+h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+p, em { font-size: .9rem; color: #606060; }
+.privacy { margin-top: .35rem; gap: .35rem; }
+main svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.runtime { flex-wrap: wrap; gap: 1rem; background: #f6f6f6; border-radius: .8rem; margin-block: 1.6rem 2rem; padding: 1.15rem; }
+.runtime div { flex: 1 1 16rem; }
+.runtime p { margin-top: .25rem; }
+.gpu { gap: .25rem; font-size: .9rem; margin-right: auto; cursor: pointer; }
+small { font-size: .73rem; background: #e9e9e9; padding: .15rem .4rem; margin-left: .5rem; border-radius: .25rem; }
+[role=alert] { border-left: 3px solid; padding: .75rem; margin-bottom: 1rem; color: inherit; }
+.workspace { display: grid; gap: 2rem; }
+.picker, .empty { border: 1px solid #ddd; border-radius: .8rem; display: grid; place-items: center; }
+.picker { position: relative; overflow: hidden; align-content: center; gap: .65rem; background: #fafafa; border: 1px dashed #aaa; height: clamp(15rem, 60vw, 20rem); }
+.picker input { position: absolute; inset: 0; opacity: 0; z-index: 1; width: 100%; height: 100%; cursor: pointer; }
+.picker:focus-within, button:focus-visible { outline: 2px solid; outline-offset: 3px; }
+.picker svg { width: 2.6rem; margin-bottom: .4rem; }
+.picker img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.picker:has(img) { border-style: solid; }
+.picker img + span { position: absolute; bottom: .8rem; right: .8rem; font-size: .85rem; }
+.identify { width: 100%; margin-top: 1rem; }
+.empty { min-height: 9rem; text-align: center; padding: 1.5rem; }
+.empty p { max-width: 17rem; }
+ol { padding: 0; counter-reset: rank; margin-bottom: .8rem; }
+li { gap: .7rem; border-bottom: 1px solid #e5e5e5; padding-block: .72rem; }
+li::before { counter-increment: rank; content: counter(rank); color: #777; }
+em { display: block; }
+output { margin-left: auto; font: .9rem monospace; }
+.caption { font-size: .8rem; text-align: right; }
+@media (min-width: 47rem) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+  .empty { height: 24rem; }
 }
+@media (max-width: 35rem) {
+  .runtime div { flex-basis: 100%; }
+  nav [aria-disabled] { display: none; }
+  nav { font-size: .8rem; }
+}
+:lang(km) { letter-spacing: normal; }

@@ -1,20 +1,135 @@
+import { useEffect, useState, type ChangeEvent } from 'react'
+import { initial, Runtime } from './runtime'
+import { labels } from './labels'
+
+function seconds(ms: number) {
+  return (ms / 1000).toFixed(2) + ' s'
+}
+
 export function App() {
+  const [language, setLanguage] = useState<'en' | 'km'>('en')
+  const t = labels[language]
+  const [state, setState] = useState(initial)
+  const [runtime] = useState(() => new Runtime(setState))
+  const [gpu, setGpu] = useState(false)
+  const [file, setFile] = useState<File>()
+  const [preview, setPreview] = useState('')
+  const [invalid, setInvalid] = useState(false)
+  const { status, result } = state
+  const busy = status !== 'ready' && status !== 'idle'
+
+  useEffect(() => () => runtime.reset(), [runtime])
+  useEffect(() => {
+    if (!file) return
+    const url = URL.createObjectURL(file)
+    setPreview(url)
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+
+  function select(event: ChangeEvent<HTMLInputElement>) {
+    const next = event.target.files?.[0]
+    event.target.value = ''
+    if (!next) return
+    runtime.clearResult()
+    const supported = ['image/jpeg', 'image/png', 'image/webp'].includes(next.type)
+    setPreview('')
+    setInvalid(!supported)
+    setFile(supported ? next : undefined)
+  }
+
+  function rejectPhoto() {
+    setInvalid(true)
+    setPreview('')
+    setFile(undefined)
+    runtime.clearResult()
+  }
+
+  function changeRuntime() {
+    if (status === 'idle') runtime.load(gpu ? 'webgpu' : 'wasm')
+    else runtime.reset()
+  }
+
+  const error = invalid ? 'photo' : state.error
   return (
-    <main>
+    <div lang={language}>
       <header>
-        <p>Birds of Cambodia</p>
-        <h1>BirdNet</h1>
+        <nav aria-label={t.features}>
+          <strong className="brand">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="currentColor" d="M1 6Q16 8 23 18Q25 8 33 12L39 16L34 17Q30 32 17 31L5 36L12 26Q6 23 4 16L16 21Q5 14 1 6Z"/>
+              <circle cx="30" cy="15" r="1.4" fill="white" />
+            </svg>BirdNet
+          </strong>
+          <span aria-current="page">{t.identify}</span>
+          <span aria-disabled="true">{t.directory}</span>
+          <button className="language" onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}>
+            {language === 'en' ? 'ខ្មែរ' : 'English'}
+          </button>
+        </nav>
       </header>
-      <nav aria-label="Features">
-        <button type="button" disabled>
-          Directory
-          <span>Not available yet</span>
-        </button>
-        <button type="button" disabled>
-          Identify
-          <span>Not available yet</span>
-        </button>
-      </nav>
-    </main>
+      <main>
+        <h1>{t.title}</h1>
+        <p className="privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          {t.private}
+        </p>
+        <section className="runtime" aria-label="BioCLIP 2">
+          <div>
+            <strong>BioCLIP 2 <small>INT8</small></strong>
+            <p role="status">{t[status]} · {status === 'idle' ? t.size : state.provider.toUpperCase()}
+              {state.loadMs !== undefined && ' · ' + t.loaded + ' ' + seconds(state.loadMs)}
+            </p>
+            {state.fallback && state.loadMs !== undefined && <p>{t.fallback}</p>}
+          </div>
+          {status === 'idle' && <label className="gpu">
+            <input type="checkbox" checked={gpu} onChange={e => setGpu(e.target.checked)} /> WebGPU
+          </label>}
+          <button className={status === 'idle' ? 'primary' : ''} onClick={changeRuntime}>
+            {status === 'idle' ? t.load : busy ? t.cancel : t.reset}
+          </button>
+        </section>
+        {error && <p role="alert">{t[error]}</p>}
+        <div className="workspace">
+          <section>
+            <h2>{t.photoTitle}</h2>
+            <label className="picker">
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={select}
+                disabled={busy} aria-label={t.choose} />
+              {preview ? <img src={preview} alt={t.preview} onError={rejectPhoto}/> :
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <rect x="5" y="7" width="38" height="34" rx="5"/>
+                  <circle cx="17" cy="18" r="4"/>
+                  <path d="m6 35 9-8 6 5 11-12 11 12"/>
+                </svg>}
+              <span>{preview ? t.change : t.choose}</span>
+              {!preview && <p>JPEG, PNG, WebP</p>}
+            </label>
+            <button className="primary identify" disabled={!file || !preview || status !== 'ready'}
+              onClick={() => file && runtime.identify(file)}>
+              {status === 'running' ? t.running : t.identify}
+            </button>
+          </section>
+          <section aria-live="polite">
+            <h2>{t.results}</h2>
+            {result ? <>
+              <p className="caption">{t.score}</p>
+              <ol>
+                {result.matches.map(bird => (
+                  <li key={bird.id}>
+                    <div lang="en"><strong>{bird.englishName}</strong>
+                      {bird.occurrenceStatus === 'POTENTIAL' && <small lang={language}>{t.potential}</small>}
+                      <em>{bird.scientificName}</em>
+                    </div>
+                    <output>{bird.score.toFixed(6)}</output>
+                  </li>
+                ))}
+              </ol>
+              <p>{t.total} {seconds(result.totalMs)} · {t.inference} {seconds(result.inferenceMs)}</p>
+              <p>{t.note}</p>
+            </> : <div className="empty"><p>{status === 'running' ? t.running : t.empty}</p></div>}
+          </section>
+        </div>
+      </main>
+    </div>
   )
 }

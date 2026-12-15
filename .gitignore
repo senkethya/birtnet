@@ -50,3 +50,4 @@ models/
 /tools/ai/*.webp
 __pycache__/
 *.py[cod]
+/public/local-ai/

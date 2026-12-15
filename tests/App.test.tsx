@@ -2,13 +2,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { App } from '../src/app/App'
 
-test('BirdNet shows only the two unavailable Beta features', function renderShell() {
+test('Identify starts unloaded with local file selection and the directory unavailable', () => {
   const html = renderToStaticMarkup(<App />)
-
-  expect(html).toContain('<h1>BirdNet</h1>')
-  expect(html).toContain('<nav aria-label="Features">')
-  expect(html.match(/<button/g)).toHaveLength(2)
-  for (const feature of ['Directory', 'Identify']) {
-    expect(html).toContain(`disabled="">${feature}<span>Not available yet</span>`)
-  }
+  expect(html).toContain('BirdNet')
+  expect(html).toContain('aria-disabled="true">Directory')
+  expect(html).toContain('Model not loaded')
+  expect(html).toContain('Load model')
+  expect(html).toContain('type="file"')
+  expect(html).toContain('disabled="">Identify')
+  expect(html).not.toContain('.onnx')
 })
