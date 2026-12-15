@@ -1,13 +1,26 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { initial, Runtime } from './runtime'
 import { candidateCount } from '../modules/identification/eligibility'
+import { saveTheme, isTheme, type Theme } from '../infrastructure/theme'
+import { PerchedBird } from './PerchedBird'
 import { labels } from './labels'
 
 function seconds(ms: number) {
   return (ms / 1000).toFixed(2) + ' s'
 }
 
-export function App() {
+export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
+  const [theme, setTheme] = useState(initialTheme)
+  const [sessionOnly, setSessionOnly] = useState(false)
+
+  function changeTheme(event: ChangeEvent<HTMLSelectElement>) {
+    const next = event.target.value
+    if (!isTheme(next)) return
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    setSessionOnly(!saveTheme(next))
+  }
+
   const [language, setLanguage] = useState<'en' | 'km'>('en')
   const t = labels[language]
   const [state, setState] = useState(initial)
@@ -27,6 +40,11 @@ export function App() {
     setPreview(url)
     return () => URL.revokeObjectURL(url)
   }, [file])
+
+  function changeScope(event: ChangeEvent<HTMLInputElement>) {
+    runtime.clearResult()
+    setIncludePotential(event.target.checked)
+  }
 
   function select(event: ChangeEvent<HTMLInputElement>) {
     const next = event.target.files?.[0]
@@ -55,67 +73,76 @@ export function App() {
   return (
     <div lang={language}>
       <header>
-        <nav aria-label={t.features}>
+        <nav className="container" aria-label={t.features}>
           <strong className="brand">
             <svg viewBox="0 0 40 40" aria-hidden="true">
               <path fill="currentColor" d="M1 6Q16 8 23 18Q25 8 33 12L39 16L34 17Q30 32 17 31L5 36L12 26Q6 23 4 16L16 21Q5 14 1 6Z"/>
-              <circle cx="30" cy="15" r="1.4" fill="white" />
+              <circle cx="30" cy="15" r="1.4" className="eye" />
             </svg>BirdNet
           </strong>
           <span aria-current="page">{t.identify}</span>
           <span aria-disabled="true">{t.directory}</span>
-          <button className="language" onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}>
+          <button className="button language" lang={language === 'en' ? 'km' : 'en'} onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}>
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+            </svg>
             {language === 'en' ? 'ខ្មែរ' : 'English'}
           </button>
+          <select className="input" aria-label={t.theme} title={t.theme} value={theme} onChange={changeTheme}>
+            <option value="system">{t.system}</option>
+            <option value="light">{t.light}</option>
+            <option value="dark">{t.dark}</option>
+          </select>
         </nav>
       </header>
-      <main>
+      <main className="container">
+        {sessionOnly && <p role="status">{t.sessionOnly}</p>}
         <h1>{t.title}</h1>
         <p className="privacy">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           {t.private}
         </p>
-        <section className="runtime" aria-label="BioCLIP 2">
-          <div>
-            <strong>BioCLIP 2 <small>INT8</small></strong>
-            <p role="status">{t[status]} · {status === 'idle' ? t.size : state.provider.toUpperCase()}
-              {state.loadMs !== undefined && ' · ' + t.loaded + ' ' + seconds(state.loadMs)}
-            </p>
-            {state.fallback && state.loadMs !== undefined && <p>{t.fallback}</p>}
-          </div>
-          {status === 'idle' && <label className="gpu">
-            <input type="checkbox" checked={gpu} onChange={e => setGpu(e.target.checked)} /> WebGPU
-          </label>}
-          <button className={status === 'idle' ? 'primary' : ''} onClick={changeRuntime}>
-            {status === 'idle' ? t.load : busy ? t.cancel : t.reset}
-          </button>
-        </section>
-        <label className="scope">
-          <input type="checkbox" checked={includePotential} disabled={busy}
-            onChange={event => {
-              runtime.clearResult()
-              setIncludePotential(event.target.checked)
-            }} />
-          {t.includePotential}
-          <span>{candidateCount(includePotential)} {t.eligible}</span>
-        </label>
+        <div className="settings panel">
+          <section className="runtime" aria-label="BioCLIP 2">
+            <div>
+              <strong>BioCLIP 2 <small className="badge">INT8</small></strong>
+              <p role="status"><span className="indicator" data-status={status} />{t[status]} · {status === 'idle' ? t.size : state.provider.toUpperCase()}
+                {state.loadMs !== undefined && ' · ' + t.loaded + ' ' + seconds(state.loadMs)}
+              </p>
+              {state.fallback && state.loadMs !== undefined && <p>{t.fallback}</p>}
+            </div>
+            {status === 'idle' && <label className="check gpu">
+              <input type="checkbox" checked={gpu} onChange={e => setGpu(e.target.checked)} /> WebGPU
+            </label>}
+            <button className={status === 'idle' ? 'button primary' : 'button'} onClick={changeRuntime}>
+              {status === 'idle' ? t.load : busy ? t.cancel : t.reset}
+            </button>
+          </section>
+          <label className="check scope">
+            <input type="checkbox" checked={includePotential} disabled={busy}
+              onChange={changeScope} />
+            <span>{t.includePotential}
+              <span className="count">{candidateCount(includePotential)} {t.eligible}</span>
+            </span>
+          </label>
+        </div>
         {error && <p role="alert">{t[error]}</p>}
         <div className="workspace">
           <section>
             <h2>{t.photoTitle}</h2>
-            <label className="picker">
+            <label className="picker panel">
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={select}
                 disabled={busy} aria-label={t.choose} />
               {preview ? <img src={preview} alt={t.preview} onError={rejectPhoto}/> :
-                <svg viewBox="0 0 48 48" aria-hidden="true">
+                <svg className="icon" viewBox="0 0 48 48" aria-hidden="true">
                   <rect x="5" y="7" width="38" height="34" rx="5"/>
                   <circle cx="17" cy="18" r="4"/>
                   <path d="m6 35 9-8 6 5 11-12 11 12"/>
                 </svg>}
-              <span>{preview ? t.change : t.choose}</span>
-              {!preview && <p>JPEG, PNG, WebP</p>}
+              <span className="button">{preview ? t.change : t.choose}</span>
+              {!preview && <span className="formats">JPEG, PNG, WebP</span>}
             </label>
-            <button className="primary identify" disabled={!file || !preview || status !== 'ready'}
+            <button className="button primary identify" disabled={!file || !preview || status !== 'ready'}
               onClick={() => file && runtime.identify(file, includePotential)}>
               {status === 'running' ? t.running : t.identify}
             </button>
@@ -128,7 +155,7 @@ export function App() {
                 {result.matches.map(bird => (
                   <li key={bird.id}>
                     <div lang="en"><strong>{bird.englishName}</strong>
-                      {bird.occurrenceStatus === 'POTENTIAL' && <small lang={language}>{t.potential}</small>}
+                      {bird.occurrenceStatus === 'POTENTIAL' && <small className="badge potential" lang={language}>{t.potential}</small>}
                       <em>{bird.scientificName}</em>
                     </div>
                     <output>{bird.score.toFixed(6)}</output>
@@ -137,7 +164,7 @@ export function App() {
               </ol>
               <p>{t.total} {seconds(result.totalMs)} · {t.inference} {seconds(result.inferenceMs)}</p>
               <p>{t.note}</p>
-            </> : <div className="empty"><p>{status === 'running' ? t.running : t.empty}</p></div>}
+            </> : <div className="empty panel"><PerchedBird /><p>{status === 'running' ? t.running : t.empty}</p></div>}
           </section>
         </div>
       </main>

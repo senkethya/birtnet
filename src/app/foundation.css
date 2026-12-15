@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #151515);
+  --subtle: light-dark(#f6f6f6, #222);
+  --quiet: light-dark(#ebebeb, #343434);
+  --ink: light-dark(#191919, #f5f5f5);
+  --muted: light-dark(#595959, #bebebe);
+  --line: light-dark(#dedede, #414141);
+  --control: light-dark(#828282, #929292);
+  --green: light-dark(#d9f3d0, #20442b);
+  --yellow: light-dark(#fff1b8, #50400c);
+  --orange: light-dark(#ffe3c7, #583318);
+  --red: light-dark(#ffe0df, #582424);
+  --xs: .25rem;
+  --sm: .5rem;
+  --md: 1rem;
+  --lg: 1.5rem;
+  --xl: 2rem;
+  --radius: .6rem;
+  --body: 1rem;
+  --small: .9rem;
+  --label: .8125rem;
+  --heading: 1.25rem;
+  --title: clamp(1.85rem, 4vw, 2.5rem);
+  font: var(--body)/1.5 system-ui, "Noto Sans Khmer", "Khmer UI", sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  accent-color: var(--ink);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body, p, h1, h2, ol { margin: 0; }
+h1 { font-size: var(--title); line-height: 1.25; letter-spacing: -.035em; }
+h2 { font-size: var(--heading); margin-bottom: var(--md); letter-spacing: -.02em; }
+p, em { font-size: var(--small); color: var(--muted); }
+em { font-style: italic; }
+:lang(km) { line-height: 1.8; letter-spacing: normal; }
+.container { width: min(100% - 2 * var(--md), 66rem); margin-inline: auto; overflow-wrap: anywhere; }
+.panel { padding: var(--md); border-radius: 1rem; }
+.icon { width: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.button, .input {
+  min-height: 44px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  padding: var(--sm) var(--md);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: var(--small);
+  cursor: pointer;
+}
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--sm); font-weight: 600; }
+.input { padding-inline: var(--sm); }
+.button:enabled:hover, .input:hover { background: var(--quiet); }
+.primary { background: var(--ink); color: var(--surface); border-color: transparent; }
+.primary:enabled:hover { background: color-mix(in srgb, var(--ink) 85%, var(--surface)); }
+.button:disabled { color: var(--muted); background: var(--quiet); cursor: default; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  font-size: var(--small);
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input { margin: 0; width: 1.15rem; height: 1.15rem; flex: none; cursor: inherit; }
+.check:has(:disabled) { cursor: default; }
+:focus-visible, .picker:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: var(--xs);
+  font-size: var(--label);
+  background: var(--quiet);
+  padding: .1rem .45rem;
+  border-radius: .35rem;
+  font-weight: 600;
+}
+[role=alert] { background: var(--red); color: var(--ink); border-radius: var(--radius); padding: var(--md); margin-bottom: var(--md); }

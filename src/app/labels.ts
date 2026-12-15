@@ -1,5 +1,7 @@
 export const labels = {
   en: {
+    theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
+    sessionOnly: 'Theme changed for this session. Your browser blocked saving this setting.',
     directory: 'Directory', identify: 'Identify', title: 'Identify a bird', features: 'Features',
     private: 'Your photo stays on this device.', load: 'Load model', reset: 'Unload',
     cancel: 'Cancel', idle: 'Model not loaded', loading: 'Loading model…',
@@ -15,6 +17,8 @@ export const labels = {
     photo: 'Cannot read this photo. Try a smaller JPEG, PNG or WebP file (up to 64 MP).',
   },
   km: {
+    theme: 'រូបរាង', system: 'តាមប្រព័ន្ធ', light: 'ភ្លឺ', dark: 'ងងឹត',
+    sessionOnly: 'រូបរាងត្រូវបានប្ដូរជាបណ្ដោះអាសន្ន។ កម្មវិធីរុករកមិនអនុញ្ញាតឱ្យរក្សាទុកទេ។',
     directory: 'បញ្ជីបក្សី', identify: 'កំណត់អត្តសញ្ញាណ', title: 'កំណត់អត្តសញ្ញាណបក្សី', features: 'មុខងារ',
     private: 'រូបថតរបស់អ្នកនៅតែលើឧបករណ៍នេះ។', load: 'ផ្ទុកម៉ូដែល', reset: 'ដកម៉ូដែលចេញ',
     cancel: 'បោះបង់', idle: 'មិនទាន់ផ្ទុកម៉ូដែល', loading: 'កំពុងផ្ទុកម៉ូដែល…',
@@ -24,7 +28,7 @@ export const labels = {
     results: 'លទ្ធផលស្រដៀងបំផុត', empty: 'ជ្រើសរើសរូបថត ហើយកំណត់អត្តសញ្ញាណដើម្បីមើលលទ្ធផលប្រាំ។',
     score: 'ពិន្ទុភាពស្រដៀងកូស៊ីនុស', note: 'ពិន្ទុកាន់តែខ្ពស់ កាន់តែស្រដៀង។ ការទស្សន៍ទាយអាចខុស។',
     potential: 'អាចមានវត្តមាន', total: 'ដំណើរការ', inference: 'ពេលវិភាគ', size: '296 MiB',
-    includePotential: 'រួមបញ្ចូលប្រភេទដែលអាចមានវត្តមាន', eligible: 'ប្រភេទសម្រាប់ស្វែងរក',
+    includePotential: 'រួមបញ្ចូលប្រភេទអាចមានវត្តមាន', eligible: 'ប្រភេទសម្រាប់ស្វែងរក',
     assets: 'ឯកសារមិនត្រូវគ្នា ឬបាត់។ ដំណើរការ npm run prepare:ai ហើយផ្ទុកឡើងវិញលើ localhost។',
     runtime: 'មិនអាចប្រើម៉ូដែលបាន។ សូមបង្កើនអង្គចងចាំទំនេរ ហើយសាកល្បងជាមួយ WASM។',
     photo: 'មិនអាចអានរូបថតនេះ។ សូមប្រើ JPEG, PNG ឬ WebP តូចជាងនេះ (រហូតដល់ 64 MP)។',
