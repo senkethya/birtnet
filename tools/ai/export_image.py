@@ -44,7 +44,7 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def inspect_graph(path):
+def inspect_graph(path, *, allow_int8=False):
     onnx.checker.check_model(str(path), full_check=True)
     graph_model = onnx.load(path, load_external_data=False)
     graph = graph_model.graph
@@ -57,8 +57,9 @@ def inspect_graph(path):
         require(tuple(d.dim_value for d in tensor.shape.dim) == shape, f"Invalid {name} shape")
     for weight in graph.initializer:
         require(not weight.external_data, "External data is not allowed")
-        require(weight.data_type in (onnx.TensorProto.FLOAT, onnx.TensorProto.INT64,
-                                     onnx.TensorProto.INT32, onnx.TensorProto.BOOL),
+        require((allow_int8 and weight.data_type == onnx.TensorProto.INT8) or
+                weight.data_type in (onnx.TensorProto.FLOAT, onnx.TensorProto.INT64,
+                                       onnx.TensorProto.INT32, onnx.TensorProto.BOOL),
                 f"Unexpected initializer type for {weight.name}")
     require(all(node.domain in ("", "ai.onnx") for node in graph.node), "Custom operators")
     return {"opsets": imports, "irVersion": graph_model.ir_version,
