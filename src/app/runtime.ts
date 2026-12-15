@@ -20,7 +20,7 @@ function newWorker() {
 export class Runtime {
   private worker?: Worker
   private started = 0
-  private pending?: File
+  private pending?: Extract<Request, { type: 'identify' }>
   private state = initial
   private timer?: number
 
@@ -63,7 +63,7 @@ export class Runtime {
     window.clearTimeout(this.timer)
     if (message.type === 'ready') {
       this.publish({ ...this.state, status: 'ready', loadMs: performance.now() - this.started })
-      if (this.pending) this.identify(this.pending)
+      if (this.pending) this.identify(this.pending.file, this.pending.includePotential)
     } else if (message.type === 'result') {
       this.pending = undefined
       this.publish({ ...this.state, status: 'ready', result: message })
@@ -87,11 +87,11 @@ export class Runtime {
     }
   }
 
-  identify(file: File) {
+  identify(file: File, includePotential = false) {
     if (this.state.status !== 'ready' || !this.worker) return
-    this.pending = file
+    this.pending = { type: 'identify', file, includePotential }
     this.publish({ ...this.state, status: 'running', error: undefined, result: undefined })
-    this.send({ type: 'identify', file })
+    this.send(this.pending)
   }
 
   clearResult() {

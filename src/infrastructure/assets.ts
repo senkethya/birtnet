@@ -1,3 +1,4 @@
+import { validateRegion } from '../modules/identification/eligibility'
 import { checkUnit, dimensions, type Species, type SpeciesRepository } from '../modules/identification/service'
 
 // Pinned BETA-01C.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
@@ -44,8 +45,8 @@ export function joinRows(catalogue: Species[], rows: Row[]) {
       throw new Error('Invalid species mapping')
     }
     byId.delete(row.speciesId)
-    const { id, englishName, scientificName, occurrenceStatus } = bird
-    return { id, englishName, scientificName, occurrenceStatus }
+    const { id, englishName, scientificName, occurrenceStatus, taxonomyStatus } = bird
+    return { id, englishName, scientificName, occurrenceStatus, taxonomyStatus }
   })
 }
 
@@ -66,6 +67,7 @@ export const repository: SpeciesRepository = {
       throw new Error('Incompatible catalogue and vectors')
     }
     const species = joinRows(master.species, manifest.rows)
+    validateRegion(release.masterSha256, species)
     const view = new DataView(binary)
     const vectors = new Float32Array(binary.byteLength / 4)
     for (let i = 0; i < vectors.length; i++) vectors[i] = view.getFloat32(i * 4, true)

@@ -3,7 +3,7 @@ import { photoTensor } from '../modules/identification/preprocess'
 import { modelBytes, repository } from './assets'
 import { createEncoder, type Provider } from './onnx'
 
-export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File }
+export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean }
 export type Response =
   | { type: 'ready' }
   | { type: 'result', matches: Match[], inferenceMs: number, totalMs: number }
@@ -27,7 +27,7 @@ async function handle(request: Request): Promise<Response> {
   const pixels = await photoTensor(request.file)
   if (!service) return { type: 'error', reason: 'runtime' }
   try {
-    const result = await service.identify(pixels)
+    const result = await service.identify(pixels, request.includePotential)
     return { type: 'result', ...result, totalMs: performance.now() - start }
   } catch {
     return { type: 'error', reason: 'runtime' }

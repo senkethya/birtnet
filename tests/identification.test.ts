@@ -1,13 +1,14 @@
 import { expect, test } from 'vitest'
+import region from '../data/occurrence/cambodia.json'
 import { joinRows } from '../src/infrastructure/assets'
 import { IdentificationService, rank, type Species } from '../src/modules/identification/service'
 import { cropStart, preprocess } from '../src/modules/identification/preprocess'
 
 function synthetic(id: string): Species {
-  return { id, englishName: id, scientificName: id, occurrenceStatus: 'RECORDED' }
+  return { id, englishName: id, scientificName: id, occurrenceStatus: 'RECORDED', taxonomyStatus: 'MATCHED' }
 }
 
-const species = ['a', 'b', 'c', 'd', 'e', 'f'].map(synthetic)
+const species = region.verifiedRecorded.slice(0, 6).map(synthetic)
 const image = new Float32Array(768)
 image[0] = 1
 
@@ -19,7 +20,7 @@ test('stable cosine ranking includes negative scores and limits results to five'
   }
   const service = new IdentificationService({ async encode() { return image } }, { species, vectors })
   const { matches } = await service.identify(new Float32Array(0))
-  expect(matches.map(match => match.id)).toEqual(['d', 'c', 'b', 'e', 'f'])
+  expect(matches.map(match => match.id)).toEqual([3, 2, 1, 4, 5].map(i => species[i].id))
   expect(matches[4].score).toBeCloseTo(-0.6)
   expect(() => rank(image, { species: [], vectors })).toThrow()
   for (const value of [0, Infinity, NaN]) {
@@ -30,7 +31,7 @@ test('stable cosine ranking includes negative scores and limits results to five'
 })
 
 test('join on species identity, rejecting duplicate, missing and mismatched entries', () => {
-  const birds = species.slice(0, 2)
+  const birds = ['a', 'b'].map(synthetic)
   const rows = [{ row: 0, speciesId: 'b', scientificName: 'b' },
     { row: 1, speciesId: 'a', scientificName: 'a' }]
   expect(joinRows(birds, rows)).toEqual([birds[1], birds[0]])

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { initial, Runtime } from './runtime'
+import { candidateCount } from '../modules/identification/eligibility'
 import { labels } from './labels'
 
 function seconds(ms: number) {
@@ -11,6 +12,7 @@ export function App() {
   const t = labels[language]
   const [state, setState] = useState(initial)
   const [runtime] = useState(() => new Runtime(setState))
+  const [includePotential, setIncludePotential] = useState(false)
   const [gpu, setGpu] = useState(false)
   const [file, setFile] = useState<File>()
   const [preview, setPreview] = useState('')
@@ -88,6 +90,15 @@ export function App() {
             {status === 'idle' ? t.load : busy ? t.cancel : t.reset}
           </button>
         </section>
+        <label className="scope">
+          <input type="checkbox" checked={includePotential} disabled={busy}
+            onChange={event => {
+              runtime.clearResult()
+              setIncludePotential(event.target.checked)
+            }} />
+          {t.includePotential}
+          <span>{candidateCount(includePotential)} {t.eligible}</span>
+        </label>
         {error && <p role="alert">{t[error]}</p>}
         <div className="workspace">
           <section>
@@ -105,7 +116,7 @@ export function App() {
               {!preview && <p>JPEG, PNG, WebP</p>}
             </label>
             <button className="primary identify" disabled={!file || !preview || status !== 'ready'}
-              onClick={() => file && runtime.identify(file)}>
+              onClick={() => file && runtime.identify(file, includePotential)}>
               {status === 'running' ? t.running : t.identify}
             </button>
           </section>

@@ -84,7 +84,7 @@ try {
   console.log(browser.version(), { built, gpu }, await page.evaluate(() => ({
     isolated: crossOriginIsolated, gpu: !!navigator.gpu, width: document.body.scrollWidth,
   })))
-  if (gpu) await page.getByRole('checkbox').check()
+  if (gpu) await page.getByRole('checkbox', { name: 'WebGPU' }).check()
   await load.click()
   await page.waitForFunction(() => document.querySelector('[role=alert]') ||
     document.querySelector('[role=status]')?.innerText.startsWith('Ready'))

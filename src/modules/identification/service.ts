@@ -1,9 +1,12 @@
+import { isEligible } from './eligibility'
+
 export const dimensions = 768
 
 export interface Species {
   id: string
   englishName: string
   scientificName: string
+  taxonomyStatus: 'MATCHED' | 'PENDING_REVIEW'
   occurrenceStatus: 'RECORDED' | 'POTENTIAL'
 }
 
@@ -31,27 +34,30 @@ export function checkUnit(vector: Float32Array) {
 }
 
 // Both inputs are checked unit vectors. Stable sort preserves manifest order on ties.
-export function rank(image: Float32Array, { species, vectors }: Embeddings): Match[] {
+export function rank(image: Float32Array, { species, vectors }: Embeddings, includePotential = false): Match[] {
   checkUnit(image)
   if (!species.length || vectors.length !== species.length * dimensions) {
     throw new Error('Invalid matrix')
   }
-  const matches = species.map(function scoreSpecies(bird, row) {
+  const matches: Match[] = []
+  for (const [row, bird] of species.entries()) {
+    // Skip before scoring. Row still addresses the full, UUID-ordered matrix.
+    if (!isEligible(bird, includePotential)) continue
     let score = 0
     const offset = row * dimensions
     for (let i = 0; i < dimensions; i++) score += image[i] * vectors[offset + i]
-    return { ...bird, score }
-  })
+    matches.push({ ...bird, score })
+  }
   return matches.sort((a, b) => b.score - a.score).slice(0, 5)
 }
 
 export class IdentificationService {
   constructor(private encoder: ImageEncoder, private data: Embeddings) {}
 
-  async identify(pixels: Float32Array) {
+  async identify(pixels: Float32Array, includePotential = false) {
     const start = performance.now()
     const image = await this.encoder.encode(pixels)
     const inferenceMs = performance.now() - start
-    return { matches: rank(image, this.data), inferenceMs }
+    return { matches: rank(image, this.data, includePotential), inferenceMs }
   }
 }

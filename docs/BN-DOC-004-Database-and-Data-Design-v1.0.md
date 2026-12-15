@@ -84,7 +84,7 @@ Illustrative species record (not production data):
 }
 ```
 
-Occurrence status: RECORDED (confirmed in Cambodia), POTENTIAL (plausible but not confirmed), UNCONFIRMED (reported but insufficient evidence). Keep occurrence, conservation, migration and taxonomy review status independent. Potential species remain eligible for identification and are labelled accordingly.
+Occurrence status: RECORDED (confirmed in Cambodia), POTENTIAL (plausible but not confirmed), UNCONFIRMED (reported but insufficient evidence). Keep occurrence, conservation, migration and taxonomy review status independent. The [dated Cambodia occurrence review](research/BETA-01C.2-Cambodian-Eligibility.md) is separate from the master and embedding package. Its UUID groups are bound to the validated master digest and versioned source snapshots. Default photo identification requires recorded owner evidence, regional eBird species coverage and a resolved mapping. Only the optional mode admits resolved v6 potential records, always labelled potential. Pending mappings, unknown IDs and unsupported recorded entries cannot be scored. New or disputed records require explicit review. Never rewrite catalogue status from checklist membership alone.
 
 ## 6. Localized names and descriptions
 

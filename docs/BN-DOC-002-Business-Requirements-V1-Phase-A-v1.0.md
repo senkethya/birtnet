@@ -16,7 +16,7 @@ Phase A includes the bird directory, species details, multilingual support, phot
 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| BR-01 | Geographic coverage | The directory includes the owner's list of recorded Cambodian species and potential species. Both are eligible for identification. Potential species are clearly distinguished and not represented as confirmed country records. |
+| BR-01 | Geographic coverage | The directory includes the owner's list of recorded Cambodian species and potential species. Photo identification defaults to resolved recorded entries corroborated by the eBird Cambodia field checklist. Users may opt in to resolved owner-listed potential species. Potential species are clearly distinguished and not represented as confirmed country records. |
 | BR-02 | Complete bird directory | Every species in the approved list is browsable even without a photograph. Users can search names and filter by family and occurrence status; results link to species details. Missing photographs display a placeholder or reviewed, clearly labelled illustration. |
 | BR-03 | Language support | The application supports English and Khmer initially, with extensibility for more languages. UI and chatbot support both languages. Scientific names remain unchanged. Missing translations must not break display; fallback behaviour is proposed for architecture review. BR-14 is English only. |
 | BR-04 | Species details and media | Display available species information, photographs and gallery. External videos use a reusable player container or external link; no video files are hosted by the application or S3. Missing media does not prevent use of the page. |
@@ -34,7 +34,7 @@ Media must distinguish original photographs, appropriately licensed third-party 
 
 1. User uploads or captures a single image and optionally crops it.
 2. Application preprocesses the image and runs the downloaded model locally.
-3. Candidate model labels map to permanent species IDs; results are ranked in descending score order.
+3. Map candidates to permanent species IDs and apply [Cambodian eligibility](research/BETA-01C.2-Cambodian-Eligibility.md) before scoring. Exclude unsupported recorded entries, unresolved mappings and unknown IDs in every mode. Keep owner-classified potentials opt-in and visibly labelled even where eBird lists the species. Clear previous results on mode change. Rank the eligible scores in descending order.
 4. If the highest score is below 70%, show up to five best candidates. If the highest score is at least 70%, show only candidates scoring at least 70%, up to five. Provide access to alternative matches.
 5. Display species names, available images, occurrence status and model scores; link to species details. Users may reject results or select a candidate. Never automatically confirm a species.
 6. Handle unavailable models, invalid images, no bird, unknown/out-of-catalogue species and insufficient evidence without presenting a forced identification. Exact rejection mechanisms require evaluation.
