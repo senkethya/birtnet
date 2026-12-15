@@ -1,0 +1,12 @@
+{
+  "file": "birds.json",
+  "datasetVersion": "0.1.0",
+  "schemaVersion": "1.0.0",
+  "taxonomyVersion": "AviList v2025b",
+  "masterSha256": "0468f8060139bc10a005fcae967f746a3ef85de0ea408bee96717a576d6c0ae6",
+  "speciesCount": 707,
+  "recorded": 654,
+  "potential": 53,
+  "pendingReview": 14,
+  "unresolved": 3
+}
