@@ -41,3 +41,12 @@ models/
 *.pth
 *.tflite
 *.gguf
+
+# Local AI experiments
+/tools/ai/.venv/
+/tools/ai/.cache/
+/tools/ai/outputs/
+/tools/ai/*.png
+/tools/ai/*.webp
+__pycache__/
+*.py[cod]
