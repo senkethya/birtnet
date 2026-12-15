@@ -1,0 +1,39 @@
+export interface Bird {
+  id: string
+  englishName: string
+  scientificName: string
+  khmerName?: string
+  khmerAlternatives?: string[]
+  aliases: string[]
+  family: string
+  sequence: number
+  occurrence: 'RECORDED' | 'POTENTIAL'
+  thumbnail?: string
+  credit?: string
+  iucn?: string
+}
+
+export interface BirdRepository {
+  load(): Promise<Bird[]>
+}
+
+export const initialFilters = { query: '', family: '', occurrence: '', photos: '', sort: 'taxonomy' }
+
+export function normalizeName(text: string) {
+  return text.normalize('NFKC').toLowerCase().replace(/['’]/g, '')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+}
+
+export function findBirds(birds: Bird[], filters: typeof initialFilters) {
+  const query = normalizeName(filters.query)
+  const matches = birds.filter(function matchesFilters(bird) {
+    if (filters.family && bird.family !== filters.family) return false
+    if (filters.occurrence && bird.occurrence !== filters.occurrence) return false
+    if (filters.photos && Boolean(bird.thumbnail) !== (filters.photos === 'with')) return false
+    const names = [bird.englishName, bird.scientificName, bird.khmerName ?? '', ...(bird.khmerAlternatives ?? []), ...bird.aliases]
+    return !query || names.some(name => normalizeName(name).includes(query))
+  })
+  return matches.sort(filters.sort === 'alphabetical'
+    ? (a, b) => a.englishName.localeCompare(b.englishName, 'en')
+    : (a, b) => a.sequence - b.sequence)
+}

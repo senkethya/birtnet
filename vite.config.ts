@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { directoryPlugin } from './scripts/data/directory.ts'
 
 const headers = {
   'Cross-Origin-Opener-Policy': 'same-origin',
@@ -7,9 +8,16 @@ const headers = {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), directoryPlugin()],
   optimizeDeps: { include: ['onnxruntime-web/webgpu'] },
   worker: { format: 'es' },
-  server: { headers },
+  server: {
+    headers,
+    fs: {
+      // An explicit list replaces Vite's defaults. Retain its secret-file exclusions.
+      deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
+        '**/.git/**', '**/private/**'],
+    },
+  },
   preview: { headers },
 })

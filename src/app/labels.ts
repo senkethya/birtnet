@@ -1,5 +1,11 @@
 export const labels = {
   en: {
+    directoryTitle: 'Birds of Cambodia', search: 'Search by name', family: 'All families',
+    occurrence: 'All occurrences', recorded: 'Recorded', photos: 'All photos', withPhoto: 'With photos',
+    withoutPhoto: 'Without photos', sort: 'Sort by', taxonomic: 'Taxonomic order', alphabetical: 'English A–Z',
+    species: 'species', resetFilters: 'Reset filters', more: 'Show more',
+    noBirds: 'No matching species. Try another name or reset the filters.',
+    loadingBirds: 'Loading directory…', directoryError: 'Unable to load the directory.', retry: 'Retry',
     theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark',
     sessionOnly: 'Theme changed for this session. Your browser blocked saving this setting.',
     directory: 'Directory', identify: 'Identify', title: 'Identify a bird', features: 'Features',
@@ -17,6 +23,12 @@ export const labels = {
     photo: 'Cannot read this photo. Try a smaller JPEG, PNG or WebP file (up to 64 MP).',
   },
   km: {
+    directoryTitle: 'បក្សីនៅកម្ពុជា', search: 'ស្វែងរកតាមឈ្មោះ', family: 'គ្រប់អំបូរ',
+    occurrence: 'គ្រប់ស្ថានភាព', recorded: 'បានកត់ត្រា', photos: 'រូបថតទាំងអស់', withPhoto: 'មានរូបថត',
+    withoutPhoto: 'គ្មានរូបថត', sort: 'តម្រៀបតាម', taxonomic: 'លំដាប់វគ្គីករណ៍', alphabetical: 'អង់គ្លេស A–Z',
+    species: 'ប្រភេទ', resetFilters: 'កំណត់ឡើងវិញ', more: 'បង្ហាញបន្ថែម',
+    noBirds: 'រកមិនឃើញប្រភេទបក្សី។ សាកល្បងឈ្មោះផ្សេង ឬកំណត់តម្រងឡើងវិញ។',
+    loadingBirds: 'កំពុងផ្ទុកបញ្ជី…', directoryError: 'មិនអាចផ្ទុកបញ្ជីបក្សីបានទេ។', retry: 'ព្យាយាមម្ដងទៀត',
     theme: 'រូបរាង', system: 'តាមប្រព័ន្ធ', light: 'ភ្លឺ', dark: 'ងងឹត',
     sessionOnly: 'រូបរាងត្រូវបានប្ដូរជាបណ្ដោះអាសន្ន។ កម្មវិធីរុករកមិនអនុញ្ញាតឱ្យរក្សាទុកទេ។',
     directory: 'បញ្ជីបក្សី', identify: 'កំណត់អត្តសញ្ញាណ', title: 'កំណត់អត្តសញ្ញាណបក្សី', features: 'មុខងារ',

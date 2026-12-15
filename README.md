@@ -1,6 +1,6 @@
 # BirdNet Beta
 
-BirdNet is a mobile-first field guide for birds of Cambodia. Identify runs BioCLIP 2 locally in a browser. Directory is still unavailable.
+BirdNet is a mobile-first field guide for birds of Cambodia. Identify runs BioCLIP 2 locally in a browser. Directory searches the local catalogue independently of the AI model.
 
 ## Local development
 
@@ -8,8 +8,20 @@ Use Node.js 22 LTS (22.12 or newer in the 22.x line) and npm.
 This setup was initialized with Node.js 22.19.0 and npm 10.9.3.
 
 From the repository root, run `npm ci` to install the locked dependencies,
-then `npm run prepare:ai` to copy the approved local assets and
-`npm run dev -- --host 127.0.0.1` to open the local app. Select **Load model** to begin.
+then `npm run dev -- --host 127.0.0.1` to open the local app. Select **Directory**
+or open `/#directory`. Search by English, scientific, verified Khmer or unambiguous
+historical name. Sort by eBird sequence or English name and combine family,
+occurrence and photo filters. The list shows 40 species at a time.
+
+Vite generates the directory from the checked-in master and reads the optional
+[BETA-03A media package](docs/research/BETA-03A-Photo-Processing.md) under
+`private/bird-media`. Restart Vite after regenerating it. Only loopback development
+can show pending primary thumbnails. Static builds require an APPROVED primary
+photograph with photographer, copyright and licence. Missing photos use placeholders.
+Keep the build local pending [rights clearance](THIRD_PARTY_NOTICES.md).
+
+For **Identify**, run `npm run prepare:ai` to copy the approved local AI assets
+and select **Load model** in the app.
 See [BETA-01F](docs/research/BETA-01F-Browser-Inference.md) for required assets,
 browser verification and measurements. Keep the staged build local.
 
