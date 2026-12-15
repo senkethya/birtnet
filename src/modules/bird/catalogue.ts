@@ -1,4 +1,16 @@
+export interface GalleryPhoto {
+  id: string
+  thumbnail: string
+  preview: string
+  large: string
+  rights: { photographer: string | null, copyright: string | null, license: string | null }
+}
+
 export interface Bird {
+  gallery: GalleryPhoto[]
+  order: string
+  historicalScientific: string[]
+  overview: Partial<Record<'en' | 'km', string>>
   id: string
   englishName: string
   scientificName: string
@@ -30,7 +42,7 @@ export function findBirds(birds: Bird[], filters: typeof initialFilters) {
     if (filters.family && bird.family !== filters.family) return false
     if (filters.occurrence && bird.occurrence !== filters.occurrence) return false
     if (filters.photos && Boolean(bird.thumbnail) !== (filters.photos === 'with')) return false
-    const names = [bird.englishName, bird.scientificName, bird.khmerName ?? '', ...(bird.khmerAlternatives ?? []), ...bird.aliases]
+    const names = [bird.englishName, bird.scientificName, bird.khmerName ?? '', ...(bird.khmerAlternatives ?? []), ...bird.aliases, ...bird.historicalScientific]
     return !query || names.some(name => normalizeName(name).includes(query))
   })
   return matches.sort(filters.sort === 'alphabetical'

@@ -1,5 +1,11 @@
 export const labels = {
   en: {
+    back: 'Back to directory', missingBird: 'Species not found', orderLabel: 'Order', familyLabel: 'Family',
+    alsoKnown: 'Other names', history: 'Historical names', overview: 'Overview', noOverview: 'No description available yet.',
+    noPhoto: 'No photograph available yet.', gallery: 'Photo gallery', full: 'View full screen', close: 'Close',
+    previous: 'Previous photo', next: 'Next photo', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    photographer: 'Photographer', copyright: 'Copyright', uncredited: 'Photo credit unavailable',
+    photoError: 'Unable to load this photograph.',
     directoryTitle: 'Birds of Cambodia', search: 'Search by name', family: 'All families',
     occurrence: 'All occurrences', recorded: 'Recorded', photos: 'All photos', withPhoto: 'With photos',
     withoutPhoto: 'Without photos', sort: 'Sort by', taxonomic: 'Taxonomic order', alphabetical: 'English A–Z',
@@ -23,6 +29,12 @@ export const labels = {
     photo: 'Cannot read this photo. Try a smaller JPEG, PNG or WebP file (up to 64 MP).',
   },
   km: {
+    back: 'ត្រឡប់ទៅបញ្ជីបក្សី', missingBird: 'រកមិនឃើញប្រភេទបក្សី', orderLabel: 'លំដាប់', familyLabel: 'អំបូរ',
+    alsoKnown: 'ឈ្មោះផ្សេងទៀត', history: 'ឈ្មោះពីមុន', overview: 'សេចក្ដីសង្ខេប', noOverview: 'មិនទាន់មានការពិពណ៌នា។',
+    noPhoto: 'មិនទាន់មានរូបថត។', gallery: 'កម្រងរូបថត', full: 'មើលពេញអេក្រង់', close: 'បិទ',
+    previous: 'រូបថតមុន', next: 'រូបថតបន្ទាប់', zoomIn: 'ពង្រីក', zoomOut: 'បង្រួម',
+    photographer: 'អ្នកថតរូប', copyright: 'រក្សាសិទ្ធិ', uncredited: 'មិនទាន់មានព័ត៌មានម្ចាស់រូបថត',
+    photoError: 'មិនអាចផ្ទុករូបថតនេះបានទេ។',
     directoryTitle: 'បក្សីនៅកម្ពុជា', search: 'ស្វែងរកតាមឈ្មោះ', family: 'គ្រប់អំបូរ',
     occurrence: 'គ្រប់ស្ថានភាព', recorded: 'បានកត់ត្រា', photos: 'រូបថតទាំងអស់', withPhoto: 'មានរូបថត',
     withoutPhoto: 'គ្មានរូបថត', sort: 'តម្រៀបតាម', taxonomic: 'លំដាប់វគ្គីករណ៍', alphabetical: 'អង់គ្លេស A–Z',

@@ -24,14 +24,21 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     setSessionOnly(!saveTheme(next))
   }
 
-  const [directory, setDirectory] = useState(() => typeof window !== 'undefined' && window.location.hash === '#directory')
+  const [route, setRoute] = useState(() => typeof window === 'undefined' ? '' : window.location.hash)
+  const directory = route === '#directory' || route.startsWith('#directory/')
+  const detailId = route.startsWith('#directory/') ? route.slice('#directory/'.length) : undefined
   useEffect(() => {
+    const restoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
     function navigate() {
-      setDirectory(window.location.hash === '#directory')
+      setRoute(window.location.hash)
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', navigate)
-    return () => window.removeEventListener('hashchange', navigate)
+    return () => {
+      window.removeEventListener('hashchange', navigate)
+      window.history.scrollRestoration = restoration
+    }
   }, [])
 
   const [language, setLanguage] = useState<'en' | 'km'>('en')
@@ -112,7 +119,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
       </header>
       <main className="container">
         {sessionOnly && <p role="status">{t.sessionOnly}</p>}
-        {directory && <Directory repository={catalogue} t={t} />}
+        {directory && <Directory repository={catalogue} t={t} language={language} detailId={detailId} />}
         <div hidden={directory}>
           <h1>{t.title}</h1>
           <p className="privacy">

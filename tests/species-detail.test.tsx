@@ -1,0 +1,81 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, test } from 'vitest'
+import master from '../data/master/birds.json'
+import { projectBirds } from '../scripts/data/directory'
+import { SpeciesDetail } from '../src/app/SpeciesDetail'
+import { labels } from '../src/app/labels'
+import { readBirds } from '../src/infrastructure/catalogue'
+import type { Bird } from '../src/modules/bird/catalogue'
+
+const birds = readBirds(projectBirds(master))
+const sample = birds.find(bird => bird.englishName === 'Cotton Pygmy-Goose')!
+const photo = {
+  id: '14291668-9e89-44da-adc2-10ea66d5dbfb',
+  thumbnail: 'a'.repeat(64) + '.webp', preview: 'b'.repeat(64) + '.webp', large: 'c'.repeat(64) + '.webp',
+  rights: { photographer: 'Test photographer', copyright: 'Test copyright', license: 'Test licence' },
+}
+const illustrated = { ...sample, gallery: [photo, { ...photo, id: sample.id }], thumbnail: photo.thumbnail }
+
+function detail(bird?: Bird, language: 'en' | 'km' = 'en') {
+  return renderToStaticMarkup(<SpeciesDetail bird={bird} t={labels[language]} language={language} />)
+}
+
+test('retains historical spellings and taxonomic order names', () => {
+  expect(birds.every(b => b.order && b.family)).toBe(true)
+  expect(sample.order).toBe('Anseriformes')
+  expect(sample.family).toBe('Anatidae')
+  expect(detail(birds.find(b => b.englishName === 'Rock Pigeon'))).toContain('Rock Dove')
+  expect(detail(birds.find(b => b.englishName === 'Chestnut Bunting'))).toContain('<em lang="la">Emberiza rutila</em>')
+  expect(detail(birds.find(b => b.englishName === 'Northern Forktail'))).not.toContain('White-crowned Forktail')
+})
+
+test('both interfaces show all names, alternatives and only supplied conservation data', () => {
+  for (const language of ['en', 'km'] as const) {
+    const html = detail(sample, language)
+    for (const name of [sample.englishName, sample.scientificName, sample.khmerName!, ...sample.khmerAlternatives!]) {
+      expect(html).toContain(name)
+    }
+    expect(html).toContain(labels[language].recorded)
+    expect(html).not.toContain('IUCN')
+    expect(detail({ ...sample, iucn: 'LC', occurrence: 'POTENTIAL' }, language)).toContain('IUCN LC')
+    expect(detail({ ...sample, occurrence: 'POTENTIAL' }, language)).toContain(labels[language].potential)
+  }
+})
+
+test('only reviewed overviews are displayed, indicating English fallback', () => {
+  const entry = { speciesId: sample.id, languageCode: 'en', overview: 'Sample text', reviewStatus: 'APPROVED' }
+  const rows = projectBirds({ ...master, descriptions: [entry,
+    { ...entry, languageCode: 'km', overview: 'Draft', reviewStatus: 'DRAFT' }] })
+  const bird = rows.find(b => b.id === sample.id)!
+  expect(bird.overview).toEqual({ en: 'Sample text' })
+  expect(detail(bird, 'km')).toContain('English')
+  expect(detail(bird, 'km')).toContain('Sample text')
+  expect(detail({ ...bird, overview: { ...bird.overview, km: 'សាកល្បង' } }, 'km')).toContain('សាកល្បង')
+})
+
+test('handles invalid routes, absent Khmer, photos and descriptions', () => {
+  expect(detail()).toContain(labels.en.missingBird)
+  expect(detail()).toContain('href="#directory"')
+  const html = detail(birds.find(b => b.englishName === 'Pied Avocet'))
+  expect(html).toContain(labels.en.noPhoto)
+  expect(html).toContain(labels.en.noOverview)
+  expect(html).not.toContain('lang="km"')
+  expect(html).not.toContain('<img')
+})
+
+test('initial gallery uses a preview and lazy thumbnails with attribution, deferring large images', () => {
+  const html = detail(readBirds([illustrated])[0])
+  expect(html).toContain(photo.preview)
+  expect(html).toContain(photo.thumbnail)
+  expect(html.match(/loading="lazy"/g)).toHaveLength(2)
+  expect(html).not.toContain(photo.large)
+  for (const field of Object.values(photo.rights)) expect(html).toContain(field)
+})
+
+test('rejects duplicate media, primary mismatch and non-local variant paths', () => {
+  expect(() => readBirds([{ ...illustrated, gallery: [photo, photo] }])).toThrow()
+  expect(() => readBirds([{ ...illustrated, thumbnail: photo.preview }])).toThrow()
+  for (const key of ['thumbnail', 'preview', 'large']) {
+    expect(() => readBirds([{ ...illustrated, gallery: [{ ...photo, [key]: '../private/image.webp' }] }])).toThrow()
+  }
+})

@@ -13,11 +13,18 @@ or open `/#directory`. Search by English, scientific, verified Khmer or unambigu
 historical name. Sort by eBird sequence or English name and combine family,
 occurrence and photo filters. The list shows 40 species at a time.
 
+Select a species or open `/#directory/<species-uuid>` using its catalogue ID.
+Use browser Back or **Back to directory** to restore the current list. Choose a
+thumbnail to change the preview. Open the preview for the large image, use
+the zoom controls and scroll to pan. Arrow keys change photos and Escape closes
+the viewer. Direct links opened in a new tab start with default directory filters.
+
 Vite generates the directory from the checked-in master and reads the optional
 [BETA-03A media package](docs/research/BETA-03A-Photo-Processing.md) under
 `private/bird-media`. Restart Vite after regenerating it. Only loopback development
-can show pending primary thumbnails. Static builds require an APPROVED primary
-photograph with photographer, copyright and licence. Missing photos use placeholders.
+can show pending photos. Static builds require APPROVED status, photographer,
+copyright and licence for each image. The primary photo appears first when
+eligible, otherwise the first eligible image is used. Missing photos use placeholders.
 Keep the build local pending [rights clearance](THIRD_PARTY_NOTICES.md).
 
 For **Identify**, run `npm run prepare:ai` to copy the approved local AI assets

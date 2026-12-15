@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
-import { normalizeName, type Bird } from '../../src/modules/bird/catalogue.ts'
+import { normalizeName, type Bird, type GalleryPhoto } from '../../src/modules/bird/catalogue.ts'
 import { khmerNames, type LocalName } from '../../src/modules/bird/names.ts'
 
 interface Master {
@@ -13,7 +13,9 @@ interface Master {
     legacyReferences: Array<{ englishName?: string, sourceId: string, decision?: string, relationship?: string }>
   }>
   genera: Array<{ id: string, familyId: string }>
-  families: Array<{ id: string, scientificName: string }>
+  families: Array<{ id: string, scientificName: string, orderId: string }>
+  orders: Array<{ id: string, scientificName: string }>
+  descriptions: Array<{ speciesId: string, languageCode: string, overview?: string | null, reviewStatus: string }>
   taxonomyHistory: Array<{ id: string, englishName: string, scientificName: string, relationship: string }>
   unresolved: Array<{ englishName: string }>
   names: LocalName[]
@@ -21,23 +23,29 @@ interface Master {
 }
 
 export function projectBirds(master: Master): Bird[] {
-  const families = new Map(master.families.map(f => [f.id, f.scientificName]))
+  const orders = new Map(master.orders.map(o => [o.id, o.scientificName]))
+  const families = new Map(master.families.map(f => [f.id, f]))
   const genera = new Map(master.genera.map(g => [g.id, families.get(g.familyId)]))
   const aliases = new Map<string, string | null>()
-  function add(name: string, id: string | null) {
+  const spelling = new Map<string, string>()
+  const scientific = new Set<string>()
+  function add(name: string, id: string | null, latin = false) {
     const key = normalizeName(name)
+    spelling.set(key, name)
+    if (latin) scientific.add(key)
     aliases.set(key, aliases.has(key) && aliases.get(key) !== id ? null : id)
   }
   for (const old of master.taxonomyHistory) {
     const id = old.relationship === 'SAME_CONCEPT' ? old.id : null
     add(old.englishName, id)
-    add(old.scientificName, id)
+    add(old.scientificName, id, true)
   }
   for (const old of master.unresolved) add(old.englishName, null)
   const localized = khmerNames(master.names)
   const rows = master.species.map(function project(bird): Bird {
     const family = genera.get(bird.genusId)
-    if (!family) throw new Error('Missing family')
+    const order = family && orders.get(family.orderId)
+    if (!family || !order) throw new Error('Missing family or order')
     if (bird.occurrenceStatus !== 'RECORDED' && bird.occurrenceStatus !== 'POTENTIAL') {
       throw new Error('Unknown occurrence')
     }
@@ -49,11 +57,20 @@ export function projectBirds(master: Master): Bird[] {
       }
     }
     const khmer = localized.get(bird.id)
+    const overview: Bird['overview'] = {}
+    for (const entry of master.descriptions) {
+      const lang = entry.languageCode
+      if (entry.speciesId === bird.id && (lang === 'en' || lang === 'km') &&
+          ['APPROVED', 'VERIFIED', 'PUBLISHED'].includes(entry.reviewStatus) && entry.overview?.trim()) {
+        overview[lang] = entry.overview.trim()
+      }
+    }
     const assessment = master.conservation?.find(c => c.speciesId === bird.id && c.authority === 'IUCN'
       && c.reviewStatus === 'VERIFIED' && c.sourceId)
     return {
       id: bird.id, englishName: bird.englishName, scientificName: bird.scientificName,
-      family, occurrence: bird.occurrenceStatus, sequence: bird.externalReferences.sequence,
+      family: family.scientificName, order, overview, gallery: [], historicalScientific: [],
+      occurrence: bird.occurrenceStatus, sequence: bird.externalReferences.sequence,
       khmerName: khmer?.primary,
       khmerAlternatives: khmer?.alternatives, aliases: [], iucn: assessment?.category,
     }
@@ -62,23 +79,26 @@ export function projectBirds(master: Master): Bird[] {
   for (const [name, id] of aliases) {
     const bird = id && byId.get(id)
     if (bird && name !== normalizeName(bird.englishName) && name !== normalizeName(bird.scientificName)) {
-      bird.aliases.push(name)
+      const list = scientific.has(name) ? bird.historicalScientific : bird.aliases
+      list.push(spelling.get(name) ?? name)
     }
   }
   return rows
 }
 
+interface Variant { path: string, sha256: string, bytes: number }
 interface Photo {
+  id: string
   speciesId: string
   primary: boolean
   type: string
   reviewStatus: string
-  rights: { photographer: string | null, copyright: string | null, license: string | null }
-  variants: { thumbnail: { path: string, sha256: string, bytes: number } }
+  rights: GalleryPhoto['rights']
+  variants: Record<'thumbnail' | 'preview' | 'large', Variant>
 }
 
-export function allowedPhoto(photo: Photo, local: boolean) {
-  if (photo.primary !== true || photo.type !== 'PHOTOGRAPH') return false
+export function allowedPhoto(photo: Pick<Photo, 'type' | 'reviewStatus' | 'rights' | 'primary'>, local: boolean) {
+  if (typeof photo.primary !== 'boolean' || photo.type !== 'PHOTOGRAPH') return false
   if (local && photo.reviewStatus === 'PENDING_REVIEW') return true
   const { photographer, copyright, license } = photo.rights
   return photo.reviewStatus === 'APPROVED'
@@ -99,6 +119,29 @@ function sortedKeys(_key: string, value: unknown) {
 const mediaRoot = 'private/bird-media/'
 const directory = 'directory/'
 
+type Files = Map<string, () => Buffer | undefined>
+
+// Development resolves only requested variants. A production build verifies each emitted file.
+function available(variant: Variant) {
+  if (!variant) return false
+  const { path, sha256, bytes } = variant
+  return /^[a-f0-9]{64}$/.test(sha256) && path === 'assets/' + sha256 + '.webp' &&
+    Number.isSafeInteger(bytes) && bytes > 0 && existsSync(mediaRoot + path)
+}
+
+function addVariant(files: Files, { sha256, path, bytes }: Variant) {
+  const name = sha256 + '.webp'
+  files.set(directory + name, function loadVariant() {
+    try {
+      const data = readFileSync(mediaRoot + path)
+      return data.length === bytes && hash(data) === sha256 ? data : undefined
+    } catch {
+      return undefined
+    }
+  })
+  return name
+}
+
 function directoryFiles(local: boolean) {
   const master: Master = JSON.parse(readFileSync('data/master/birds.json', 'utf8'))
   const release = JSON.parse(readFileSync('data/master/manifest.json', 'utf8'))
@@ -107,7 +150,7 @@ function directoryFiles(local: boolean) {
       release.datasetVersion !== master.datasetVersion || rows.length !== release.speciesCount) {
     throw new Error('Directory catalogue does not match the release')
   }
-  const files = new Map<string, Buffer>()
+  const files: Files = new Map()
   const manifest = mediaRoot + 'manifest.json'
   if (existsSync(manifest)) {
     try {
@@ -121,25 +164,34 @@ function directoryFiles(local: boolean) {
       for (const photo of body.media as Photo[]) {
         const bird = byId.get(photo.speciesId)
         if (!bird || !allowedPhoto(photo, local)) continue
-        const { path, sha256, bytes } = photo.variants.thumbnail
-        if (!/^[a-f0-9]{64}$/.test(sha256) || path !== 'assets/' + sha256 + '.webp') continue
-        if (!existsSync(mediaRoot + path)) continue
-        const data = readFileSync(mediaRoot + path)
-        if (data.length !== bytes || hash(data) !== sha256) continue
-        bird.thumbnail = sha256 + '.webp'
-        bird.credit = [photo.rights.photographer, photo.rights.copyright, photo.rights.license].filter(Boolean).join(' · ') || undefined
-        files.set(directory + bird.thumbnail, data)
+        const variants = photo.variants
+        if (!variants || ![variants.thumbnail, variants.preview, variants.large].every(available)) continue
+        const thumbnail = addVariant(files, variants.thumbnail)
+        const preview = addVariant(files, variants.preview)
+        const large = addVariant(files, variants.large)
+        const { photographer, copyright, license } = photo.rights
+        const item = { id: photo.id, thumbnail, preview, large, rights: { photographer, copyright, license } }
+        if (photo.primary) bird.gallery.unshift(item)
+        else bird.gallery.push(item)
+      }
+      for (const bird of rows) {
+        const first = bird.gallery[0]
+        if (!first) continue
+        bird.thumbnail = first.thumbnail
+        bird.credit = Object.values(first.rights).filter(Boolean).join(' · ') || undefined
       }
     } catch {
       files.clear()
       for (const bird of rows) {
+        bird.gallery = []
         delete bird.thumbnail
         delete bird.credit
       }
       console.warn('Directory media unavailable. Check the BETA-03A package.')
     }
   }
-  files.set(directory + 'birds.json', Buffer.from(JSON.stringify(rows)))
+  const index = Buffer.from(JSON.stringify(rows))
+  files.set(directory + 'birds.json', () => index)
   return files
 }
 
@@ -147,7 +199,7 @@ export function directoryPlugin(): Plugin {
   return {
     name: 'birdnet-directory',
     configureServer(server) {
-      let files: Map<string, Buffer> | undefined
+      let files: Files | undefined
       server.middlewares.use(function serveDirectory(req, res, next) {
         const file = req.url?.split('?')[0].slice(1)
         if (!file?.startsWith(directory)) return next()
@@ -156,7 +208,7 @@ export function directoryPlugin(): Plugin {
           return
         }
         files ??= directoryFiles(true)
-        const data = files.get(file)
+        const data = files.get(file)?.()
         if (!data) {
           res.writeHead(404).end()
           return
@@ -167,7 +219,9 @@ export function directoryPlugin(): Plugin {
       })
     },
     generateBundle() {
-      for (const [fileName, source] of directoryFiles(false)) {
+      for (const [fileName, load] of directoryFiles(false)) {
+        const source = load()
+        if (!source) throw new Error('Directory asset checksum mismatch')
         this.emitFile({ type: 'asset', fileName, source })
       }
     },

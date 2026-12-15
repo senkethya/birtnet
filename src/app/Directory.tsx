@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { findBirds, initialFilters, type Bird, type BirdRepository } from '../modules/bird/catalogue'
 import type { labels } from './labels'
 import { BirdNames } from '../shared/BirdNames'
 import { PerchedBird } from './PerchedBird'
+import { SpeciesDetail } from './SpeciesDetail'
 import './directory.css'
 
-type Copy = typeof labels[keyof typeof labels]
+export type Copy = typeof labels[keyof typeof labels]
+interface Screen { t: Copy, language: 'en' | 'km', detailId?: string }
 
-function BirdRow({ bird, t }: { bird: Bird, t: Copy }) {
+function BirdRow({ bird, t, remember }: { bird: Bird, t: Copy, remember: () => void }) {
   const [failed, setFailed] = useState(false)
   const photo = bird.thumbnail && !failed
   return (
@@ -18,7 +20,9 @@ function BirdRow({ bird, t }: { bird: Bird, t: Copy }) {
           : <PerchedBird />}
       </div>
       <div className="names">
-        <BirdNames bird={bird} />
+        <a className="species-link" href={'#directory/' + bird.id} onClick={remember}>
+          <BirdNames bird={bird} />
+        </a>
         {photo && bird.credit && <small>{bird.credit}</small>}
       </div>
       <span className="family" lang="la">{bird.family}</span>
@@ -34,9 +38,20 @@ function BirdRow({ bird, t }: { bird: Bird, t: Copy }) {
 
 const pageSize = 40
 
-function BirdList({ birds, t }: { birds: Bird[], t: Copy }) {
+function BirdList({ birds, t, detailId, language }: Screen & { birds: Bird[] }) {
+  const savedScroll = useRef(0)
+  function remember() {
+    savedScroll.current = window.scrollY
+  }
+  useLayoutEffect(() => {
+    if (detailId === undefined) window.scrollTo(0, savedScroll.current)
+  }, [detailId])
   const [filters, setFilters] = useState(initialFilters)
   const [limit, setLimit] = useState(pageSize)
+  if (detailId !== undefined) {
+    const bird = birds.find(row => row.id === detailId)
+    return <SpeciesDetail key={detailId} bird={bird} language={language} t={t} />
+  }
   const families = [...new Set(birds.map(bird => bird.family))].sort()
   const matches = findBirds(birds, filters)
 
@@ -52,6 +67,7 @@ function BirdList({ birds, t }: { birds: Bird[], t: Copy }) {
 
   return (
     <>
+      <h1>{t.directoryTitle}</h1>
       <div className="search">
         <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
           <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
@@ -88,7 +104,7 @@ function BirdList({ birds, t }: { birds: Bird[], t: Copy }) {
         <button className="button" onClick={reset}>{t.resetFilters}</button>
       </div>
       {matches.length ? <ul className="birds">
-        {matches.slice(0, limit).map(bird => <BirdRow key={bird.id} bird={bird} t={t} />)}
+        {matches.slice(0, limit).map(bird => <BirdRow key={bird.id} bird={bird} t={t} remember={remember} />)}
       </ul> : <div className="panel empty"><PerchedBird /><p>{t.noBirds}</p></div>}
       {limit < matches.length && <button className="button more"
         onClick={() => setLimit(limit + pageSize)}>{t.more}</button>}
@@ -96,7 +112,7 @@ function BirdList({ birds, t }: { birds: Bird[], t: Copy }) {
   )
 }
 
-export function Directory({ repository, t }: { repository: BirdRepository, t: Copy }) {
+export function Directory({ repository, t, language, detailId }: Screen & { repository: BirdRepository }) {
   const [birds, setBirds] = useState<Bird[]>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -117,9 +133,8 @@ export function Directory({ repository, t }: { repository: BirdRepository, t: Co
 
   return (
     <section className="directory">
-      <h1>{t.directoryTitle}</h1>
       {failed ? <div role="alert">{t.directoryError} <button className="button" onClick={retry}>{t.retry}</button></div>
-        : birds ? <BirdList birds={birds} t={t} /> : <p role="status">{t.loadingBirds}</p>}
+        : birds ? <BirdList birds={birds} t={t} language={language} detailId={detailId} /> : <p role="status">{t.loadingBirds}</p>}
     </section>
   )
 }

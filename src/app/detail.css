@@ -1,0 +1,105 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: var(--small);
+  text-decoration: none;
+  margin-bottom: var(--md);
+}
+.back:hover { text-decoration: underline; }
+.species-detail {
+  display: grid;
+  grid-template-areas: "identity" "gallery" "facts";
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lg);
+  align-items: start;
+}
+.identity { grid-area: identity; }
+.identity h1 { margin: 0 0 var(--xs); font-weight: 600; }
+.identity .bird-names em { font-size: var(--body); }
+.identity .statuses { justify-content: start; margin-top: var(--sm); }
+.facts { grid-area: facts; }
+.facts dl {
+  margin: 0 0 var(--lg);
+  padding-block: var(--md);
+  border-block: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--sm) var(--md);
+  font-size: var(--small);
+}
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.facts em { display: block; }
+.facts h2 { margin-bottom: var(--sm); }
+.gallery { grid-area: gallery; min-width: 0; }
+.photo-preview, .filmstrip button {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 0;
+  background: var(--subtle);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-preview {
+  position: relative;
+  width: 100%;
+  height: min(95vw, 60vh, 30rem);
+  cursor: zoom-in;
+  font: inherit;
+}
+.gallery img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: scale-down; }
+.photo-preview .icon {
+  position: absolute;
+  bottom: var(--sm);
+  right: var(--sm);
+  background: var(--surface);
+  border-radius: var(--radius);
+  width: 2.25rem;
+  padding: var(--sm);
+}
+.credit { font-size: var(--label); color: var(--muted); padding-block: var(--sm); }
+.filmstrip { display: flex; overflow-x: auto; gap: var(--sm); padding: var(--xs); }
+.filmstrip button { flex: none; width: 4.5rem; height: 4.5rem; }
+.filmstrip [aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.filmstrip button:focus-visible { outline-offset: -4px; }
+body:has(.viewer[open]) { overflow: hidden; }
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+.viewer-bar, .viewer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sm);
+  padding: var(--sm) var(--md);
+}
+.viewer-controls { justify-content: center; padding-inline: 0; }
+.viewer-controls span { font-variant-numeric: tabular-nums; min-width: 4rem; text-align: center; }
+.viewer .button { flex: none; width: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.viewer .credit { max-height: 20dvh; overflow: auto; text-align: center; padding: 0 var(--md) var(--md); }
+.stage { overflow: auto; overscroll-behavior: contain; background: var(--subtle); }
+.stage > div { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.stage .zoomed img { object-fit: contain; }
+@media (min-width: 48rem) {
+  .species-detail {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "gallery identity" "gallery facts";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--xl);
+  }
+}

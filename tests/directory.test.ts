@@ -83,16 +83,18 @@ describe('directory catalogue', () => {
     expect(() => readBirds([{ ...birds[0], thumbnail: 'https://example.org/a.webp' }])).toThrow()
   })
 
-  test('pending primary photos are local only, public photos require approval and credits', () => {
+  test('pending gallery photos are local only, public photos require approval and credits', () => {
     const photo = { speciesId: ids[0], primary: true, type: 'PHOTOGRAPH', reviewStatus: 'PENDING_REVIEW',
       rights: { photographer: 'Fixture', copyright: 'Fixture', license: 'Test' },
       variants: { thumbnail: { bytes: 1, path: 'fixture', sha256: 'fixture' } } }
     expect(allowedPhoto(photo, true)).toBe(true)
     expect(allowedPhoto(photo, false)).toBe(false)
-    expect(allowedPhoto({ ...photo, primary: false }, true)).toBe(false)
+    expect(allowedPhoto({ ...photo, primary: false }, true)).toBe(true)
+    expect(allowedPhoto({ ...photo, primary: false }, false)).toBe(false)
     expect(allowedPhoto({ ...photo, reviewStatus: 'REJECTED' }, true)).toBe(false)
     const approved = { ...photo, reviewStatus: 'APPROVED' }
     expect(allowedPhoto(approved, false)).toBe(true)
+    expect(allowedPhoto({ ...approved, primary: false }, false)).toBe(true)
     expect(allowedPhoto({ ...approved, rights: { ...photo.rights, license: null } }, false)).toBe(false)
   })
 })
