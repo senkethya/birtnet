@@ -1,5 +1,7 @@
 # BETA-01C — Cambodian catalogue and BioCLIP 2 text embeddings
 
+> Historical release. [BETA-01C.1](BETA-01C.1-eBird-Clements.md) supersedes the active taxonomy and embedding package. Use the commands below only with the 0.1.0 checkout.
+
 15 December 2026 · Dataset 0.1.0 · JSON schema version 1.0.0 · Internal Beta
 
 The [master](../../data/master/birds.json) contains 707 species in 349 genera, 93 families and 25 orders of Aves. The owner-approved v6 sections supply 654 recorded and 53 potential species after reconciliation. All 707 participate in the text package. Of those, 14 have a provisional legacy mapping. The [release manifest](../../data/master/manifest.json) binds the version, counts and canonical JSON digest.

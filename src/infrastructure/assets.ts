@@ -1,13 +1,13 @@
 import { checkUnit, dimensions, type Species, type SpeciesRepository } from '../modules/identification/service'
 
-// Pinned BETA-01C and BETA-01E release. JSON digests use JSON.stringify after parsing
+// Pinned BETA-01C.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
 // so line endings and whitespace do not affect the browser's integrity check.
 const hashes = {
   'encoder.onnx': 'e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b',
-  'text.f32': '3da23b73269d0e5ab2b408246acb2746a3c76c4b3baed974e92d2ee088474a66',
-  'birds.json': '939484d7cba34b647620e32db0c9254f04c08ea17781c22af8a0f8fbeec66434',
-  'dataset.json': '4794b4861a45f30a96a532809b86dc0213fc6cf66f501a9d3ae9e1062f8f2a61',
-  'embeddings.json': '7c81eec228961e378a286729afd2e2c42ba47a70b56b671ee8821c4db0708844',
+  'text.f32': '31ed97f9a5f504cb74144a81b1e160e090ea5d8dfe7978c1a69be12442ff94a1',
+  'birds.json': 'a35f8c27adf5829518a015384952eeffbd9aef94953641166104709ff7e3b704',
+  'dataset.json': '207cc6d6b06b148f061c192bcf00ad9525fa184371af79f956f83929746f92c5',
+  'embeddings.json': '7fb585472cc94378654210249d9ea64b784ee0540a553c9d297567223e1e6efb',
 }
 
 async function checked(name: keyof typeof hashes): Promise<ArrayBuffer> {
@@ -61,8 +61,8 @@ export const repository: SpeciesRepository = {
     const manifest = JSON.parse(decoder.decode(embeddings))
     if (manifest.datasetVersion !== release.datasetVersion || master.datasetVersion !== release.datasetVersion ||
         manifest.masterSha256 !== release.masterSha256 || manifest.sha256 !== hashes['text.f32'] ||
-        manifest.count !== release.speciesCount || manifest.count !== 707 || manifest.dimensions !== dimensions ||
-        binary.byteLength !== 707 * dimensions * 4 || manifest.dtype !== 'float32-le') {
+        manifest.count !== release.speciesCount || manifest.count !== 711 || manifest.dimensions !== dimensions ||
+        binary.byteLength !== 711 * dimensions * 4 || manifest.dtype !== 'float32-le') {
       throw new Error('Incompatible catalogue and vectors')
     }
     const species = joinRows(master.species, manifest.rows)

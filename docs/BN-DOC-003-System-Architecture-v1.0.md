@@ -6,6 +6,10 @@
 - Status: Agreed architecture baseline; implementation details subject to evaluation
 - References: BN-DOC-001 Project Foundation; BN-DOC-002 Business Requirements V1 Phase A; BN-DOC-004 Database and Data Design
 
+## BETA-01C.1 authority decision - 15 December 2026
+
+The official taxonomy is eBird/Clements v2026. Resolve species identity through the versioned concept crosswalk and permanent BirdNet UUIDs. Keep recorded and potential occurrence evidence independent of taxonomic scope. The client data package must bind the same master, embedding manifest, row IDs, dimensions and matrix digest. An authority or concept change requires a new package and integrity pins. No runtime taxonomy lookup is required. [Release 0.2.0](research/BETA-01C.1-eBird-Clements.md) is local pending integrated checklist verification and rights clearance.
+
 ## 1. Purpose and scope
 
 Build a mobile-first, multilingual bird directory and offline AI identification application for Cambodia and potential species. Identification remains free, without registration, email, location sharing or external AI inference APIs. Phase A is a static client application; observation collection, administration and server infrastructure belong to Phase B. Later versions introduce personal lists, alerts and paid birding intelligence.

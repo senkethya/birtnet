@@ -30,9 +30,9 @@ Maintain a consistent bird knowledge dataset for the directory, photo identifica
 
 ## 3. Source inventory and consolidation policy
 
-Original sources supplied by owner: `Illustration eBirds of Cambodia 666 with List v4.pdf` and `birds.json`. The PDF is the primary legacy catalogue reference; the JSON is a secondary prototype reference. Prior investigation reported main numbering to 666 and additional numbering to 54 (720 potential entries before reconciliation, not a verified species count). The legacy JSON contains four prototype records, including duplicated image links and incorrect reused descriptions. Preserve originals unchanged; do not assume their information, IDs or media associations are correct. Khmer extraction/encoding requires visual review. Taxonomic inconsistencies and occurrence status require verification. No full extraction, reconciliation or production ID assignment has yet been completed.
+Historical inventory before BETA-01C: `Illustration eBirds of Cambodia 666 with List v4.pdf` and `birds.json`. The PDF is the primary legacy catalogue reference; the JSON is a secondary prototype reference. Prior investigation reported main numbering to 666 and additional numbering to 54 (720 potential entries before reconciliation, not a verified species count). The legacy JSON contains four prototype records, including duplicated image links and incorrect reused descriptions. Preserve originals unchanged; do not assume their information, IDs or media associations are correct. Khmer extraction/encoding requires visual review. Taxonomic inconsistencies and occurrence status require verification. The approved v6 source supersedes the v4 estimate for the current master.
 
-Select a versioned authoritative taxonomy before consolidation; candidates include AviList and eBird/Clements. Preserve source spellings, source locators, legacy IDs and alternative names. Confirm recorded versus potential species with the owner and appropriate evidence; a model prediction must never promote occurrence status.
+The owner selected eBird/Clements v2026 as primary authority for dataset 0.2.0, schema 2.0.0. Retain AviList v2025b as the historical authority for the 707 previous records. See [migration decisions](research/BETA-01C.1-eBird-Clements.md) and [licensing limits](../THIRD_PARTY_NOTICES.md). Preserve source spellings, source locators, legacy IDs and alternative names. Confirm recorded versus potential species with the owner and appropriate evidence; a model prediction must never promote occurrence status.
 
 ## 4. Entity catalogue
 
@@ -61,6 +61,10 @@ Class Aves may be represented as a shared root rather than a separate collection
 ## 5. Taxonomy and identity
 
 Hierarchy: Aves → Order → Family → Genus → Species → Subspecies. Each independently identified taxon has a permanent internal UUID; reference vocabulary uses stable semantic keys. Never derive identity from array index, mutable name, URL slug or AI model class index. Retain IDs on ordinary name changes. Species splits and merges require explicit concept mapping and review rather than reusing an old ID for a different taxon. Preserve aliases and redirect old slugs as applicable. External identifiers are namespaced by authority and version.
+
+The active catalogue has 711 species (658 recorded, 53 potential) in 0.2.1. Pied Avocet has a new UUID and a 2026 occurrence source independent of the 0.1.0 crosswalk. externalReferences contains ebirdCode, sourceId, avibaseId, conceptSourceId and sequence. Sequence is release-specific. The taxonomyHistory array preserves legacy IDs, names, references and transitions. SAME_CONCEPT retains the UUID. SPLIT, MERGE and CONCEPT_CHANGE point to new UUIDs for changed limits. SOURCE_CORRECTION moves evidence while retaining the historical species identity. A historical parent can have multiple targets and must never resolve as an exact alias for one child. The crosswalk only lists active Cambodian targets.
+
+Use occurrenceEvidence for owner confirmations independent of the legacy section. Store a broader PDF row once and preserve the parent connection through history. A target may have no direct legacy row when separate owner evidence supports it. Changes to names and taxonomy should be reviewed against the official concept identifier and data source snapshots.
 
 Illustrative species record (not production data):
 
@@ -303,4 +307,4 @@ Catalogue UI and AI prototypes may use small validated fixtures before the full 
 
 ## 14. Open decisions and limitations
 
-Taxonomy authority/version, exact unique species count, source licensing, Khmer extraction review, split/merge mapping rules, detailed JSON Schemas, unknown/absence semantics, profile inheritance, physical database schema, model mapping and scoring remain unfinished. The logical design and multi-characteristic profile structure are agreed; the sample records and proposed normalization/manifest rules require implementation validation. No consolidated production dataset, permanent production IDs or database migration has been generated by this document.
+Integrated checklist verification, source licensing, Khmer extraction review, remaining concept decisions, detailed JSON Schemas, unknown/absence semantics, profile inheritance, physical database schema, model mapping and scoring remain unfinished. The logical design and multi-characteristic profile structure are agreed; the sample records and proposed normalization/manifest rules require implementation validation. No consolidated production dataset, permanent production IDs or database migration has been generated by this document.

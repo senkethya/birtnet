@@ -19,13 +19,62 @@ def unique(rows, field):
     return set(values)
 
 
+def validate_history(master):
+    history = master["taxonomyHistory"]
+    active = {b["id"]: b for b in master["species"]}
+    old_ids = unique(history, "id")
+    require(len(old_ids) == 707, "Incomplete 0.1.0 history")
+    unique([old["externalReferences"] for old in history], "avibaseId")
+    linked = []
+    for old in history:
+        uid = old["id"]
+        require(str(UUID(uid)) == uid and UUID(uid).version == 4, "Invalid historical UUID")
+        ref = old["externalReferences"]
+        require(ref["sourceId"] == "avilist-2025b", "Missing historical authority")
+        relation = old["relationship"]
+        targets = old["targetIds"]
+        require(targets and set(targets) <= active.keys(), "Missing mapping target")
+        linked.extend(targets)
+        if relation == "SAME_CONCEPT":
+            require(targets == [uid], "Changed stable UUID")
+            require(active[uid]["externalReferences"]["avibaseId"] == ref["avibaseId"],
+                    "Different concepts cannot be aliases")
+        else:
+            require(relation in ("SPLIT", "MERGE", "CONCEPT_CHANGE", "SOURCE_CORRECTION"),
+                    "Unknown relationship")
+            require(uid not in active and old["reason"], "Reused retired UUID or missing rationale")
+            require(relation == "SPLIT" or len(targets) == 1, "Unexpected multiple successors")
+            previous = {locator(r) for r in old["legacyReferences"]}
+            current = {locator(r) for target in targets for r in active[target]["legacyReferences"]}
+            require(previous == current, "Lost or reassigned source locator")
+            for target in targets:
+                require(target not in old_ids and active[target]["externalReferences"]["avibaseId"]
+                        != ref["avibaseId"], "Changed concept needs a new UUID")
+        require(all(active[t]["occurrenceStatus"] == old["occurrenceStatus"] for t in targets),
+                "Occurrence changed during migration")
+    # New country records have no predecessor in the 0.1.0 migration.
+    additions = {uid for uid, bird in active.items() if bird["externalReferences"]["ebirdCode"] == "pieavo1"}
+    require(not additions & old_ids and set(linked) == active.keys() - additions and
+            len(linked) == len(set(linked)) == 710, "Incomplete migration mapping")
+    if master["datasetVersion"] == "0.2.1":
+        require(len(additions) == 1, "Missing Pied Avocet")
+
+
+def locator(ref):
+    return ref["sourceId"], ref.get("section"), ref.get("page"), ref["number"]
+
+
 def validate(master):
     for field in ("schemaVersion", "datasetVersion"):
         require(re.fullmatch(r"\d+\.\d+\.\d+", master[field]), field)
-    require(master["schemaVersion"] == "1.0.0" and master["class"] == "Aves", "Unexpected schema")
+    require(master["schemaVersion"] == "2.0.0" and master["class"] == "Aves", "Unexpected schema")
     sources = {s["id"]: s for s in master["sources"]}
     unique(master["sources"], "id")
-    require(master["taxonomyVersion"] == "AviList " + sources["avilist-2025b"]["version"], "Taxonomy")
+    require(master["taxonomyVersion"] == "eBird/Clements v2026", "Taxonomy")
+    require(sources["avilist-2025b"]["version"] == "v2025b", "History source")
+    for source in ("ebird-2026", "ebird-names-2026"):
+        require(sources[source]["version"] == "v2026" and
+                re.fullmatch("[a-f0-9]{64}", sources[source]["sha256"]), "Source version")
     parent_ids = set()
     all_ids = set()
     for key, link in (("orders", None), ("families", "orderId"), ("genera", "familyId"),
@@ -44,10 +93,8 @@ def validate(master):
     unique(master["species"], "englishName")
     unique(master["species"], "slug")
     external = [s["externalReferences"] for s in master["species"]]
-    codes = [r for r in external if r["cornellCode"] is not None]
-    if codes:
-        unique(codes, "cornellCode")
-    for key in ("avibaseId", "sequence"):
+    validate_history(master)
+    for key in ("ebirdCode", "avibaseId", "sequence"):
         unique(external, key)
     references = list(master["unresolved"])
     for bird in master["species"]:
@@ -56,15 +103,40 @@ def validate(master):
         require(name.split()[0] == genera[bird["genusId"]], "Genus mismatch")
         require(bird["englishName"].strip() and bird["englishName"].isprintable(), "English name")
         require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", bird["slug"]), "Slug")
-        require(bird["externalReferences"]["sourceId"] == "avilist-2025b", "Missing authority")
+        external_ref = bird["externalReferences"]
+        require(external_ref["sourceId"] == "ebird-2026" and
+                external_ref["conceptSourceId"] == "ebird-names-2026", "Missing authority")
+        require(re.fullmatch("[a-z0-9]+", external_ref["ebirdCode"]) and
+                re.fullmatch("avibase-[0-9A-F]{8}", external_ref["avibaseId"]), "External ID")
         refs = bird["legacyReferences"]
         references.extend(refs)
         sections = {r["section"] for r in refs if r["sourceId"] == "owner-v6"}
-        require(sections in ({"main"}, {"additional"}), "Ambiguous or missing section")
-        status = "RECORDED" if sections == {"main"} else "POTENTIAL"
+        code = external_ref["ebirdCode"]
+        evidence = bird.get("occurrenceEvidence")
+        if code == "pieavo1":
+            require(not refs and evidence == {"sourceId": "koh-kapik-2026", "ebirdCode": code,
+                                              "status": "RECORDED", "year": 2026} and
+                    evidence["sourceId"] in sources, "Missing Pied Avocet occurrence evidence")
+            status = evidence["status"]
+        elif code in ("bluwht1", "bluwht2", "whcfor4"):
+            require(evidence == {"sourceId": "owner-2026-12-15", "ebirdCode": code,
+                                 "status": "RECORDED"} and evidence["sourceId"] in sources,
+                    "Missing owner confirmation")
+            status = evidence["status"]
+            require(sections == (set() if code == "bluwht1" else {"main"}), "Wrong source section")
+        else:
+            require(evidence is None and sections in ({"main"}, {"additional"}), "Source section")
+            status = "RECORDED" if sections == {"main"} else "POTENTIAL"
         require(bird["occurrenceStatus"] == status, "Unsupported occurrence")
         review = any(r.get("decision") for r in refs)
         require(bird["taxonomyStatus"] == ("PENDING_REVIEW" if review else "MATCHED"), "Review state")
+    by_code = {b["externalReferences"]["ebirdCode"]: b for b in master["species"]}
+    thrush = next((h for h in master["taxonomyHistory"]
+                   if h["externalReferences"]["avibaseId"] == "avibase-DE6C227D"), None)
+    require(thrush and thrush["relationship"] == "SPLIT" and
+            set(thrush["targetIds"]) == {by_code[c]["id"] for c in ("bluwht1", "bluwht2")} and
+            by_code["bluwht2"]["legacyReferences"][0].get("relationship") == "BROADER_PARENT",
+            "Whistling-thrush split")
     require(all(r.get("reason") for r in master["unresolved"]), "Missing review reason")
     locators = set()
     for ref in references:

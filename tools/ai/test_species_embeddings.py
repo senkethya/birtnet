@@ -17,13 +17,62 @@ class CatalogueTests(unittest.TestCase):
 
     def test_source_counts_and_missing_content(self):
         metadata = release_metadata(self.master)
-        self.assertEqual((metadata["recorded"], metadata["potential"]), (654, 53))
-        self.assertEqual(metadata["pendingReview"], 14)
+        self.assertEqual((metadata["recorded"], metadata["potential"]), (658, 53))
+        self.assertEqual(metadata["pendingReview"], 13)
         self.assertEqual(metadata["unresolved"], 3)
-        self.assertEqual(len(emb.candidates(self.master)), 707)
+        self.assertEqual(len(emb.candidates(self.master)), 711)
         self.assertEqual(len(self.master["media"]), 0)
         self.assertEqual(len(self.master["descriptions"]), 0)
         self.assertEqual(len(self.master["names"]), 0)
+
+    def test_taxonomy_history_and_splits(self):
+        active = {b["externalReferences"]["ebirdCode"]: b for b in self.master["species"]}
+        history = self.master["taxonomyHistory"]
+        self.assertEqual(len(history), 707)
+        self.assertEqual(sum(h["relationship"] == "SAME_CONCEPT" for h in history), 694)
+        for source, codes in (("Fork-tailed Swift", ["fotswi", "cooswi1"]),
+                              ("Siberian Stonechat", ["sibsto1", "stonec7"]),
+                              ("Blue Whistling Thrush", ["bluwht1", "bluwht2"]),
+                              ("White-crowned Forktail", ["whcfor4"]),
+                              ("House Swift", ["y00960"]),
+                              ("Striated Heron", ["strher1"])):
+            old = next(h for h in history if h["englishName"] == source)
+            self.assertEqual(set(old["targetIds"]), {active[c]["id"] for c in codes})
+            self.assertNotIn(old["id"], old["targetIds"])
+            self.assertTrue(all(active[c]["occurrenceStatus"] == "RECORDED" for c in codes))
+        self.assertEqual(active["bluwht1"]["scientificName"], "Myophonus caeruleus")
+        self.assertEqual(active["bluwht2"]["scientificName"], "Myophonus flavirostris")
+        self.assertEqual(active["fibflo3"]["id"], "ef3b85d1-ea41-4910-b232-2891380fce66")
+        self.assertEqual(active["fibflo3"]["scientificName"], "Dicaeum cambodianum")
+        self.assertNotEqual(active["fibflo3"]["id"], active["fibflo1"]["id"])
+
+    def test_reject_wrong_taxonomy_provenance(self):
+        data = copy.deepcopy(self.master)
+        by_code = {b["externalReferences"]["ebirdCode"]: b for b in data["species"]}
+        parent = next(h for h in data["taxonomyHistory"] if h["englishName"] == "Blue Whistling Thrush")
+        for record, field, bad in (
+            (parent, "relationship", "SAME_CONCEPT"),
+            (parent, "targetIds", [by_code["bluwht1"]["id"]]),
+            (by_code["bluwht1"], "occurrenceEvidence", None),
+            (by_code["fibflo3"]["externalReferences"], "ebirdCode", "fibflo1"),
+            (by_code["fibflo3"]["externalReferences"], "avibaseId", "avibase-00000000"),
+        ):
+            original = record[field]
+            record[field] = bad
+            with self.assertRaises(ValueError):
+                validate(data)
+            record[field] = original
+
+    def test_pied_avocet_is_a_new_record(self):
+        data = copy.deepcopy(self.master)
+        bird = next(b for b in data["species"] if b["externalReferences"]["ebirdCode"] == "pieavo1")
+        self.assertEqual(bird["scientificName"], "Recurvirostra avosetta")
+        self.assertEqual(bird["occurrenceStatus"], "RECORDED")
+        self.assertFalse(bird["legacyReferences"])
+        self.assertFalse(any(bird["id"] in old["targetIds"] for old in data["taxonomyHistory"]))
+        del bird["occurrenceEvidence"]
+        with self.assertRaisesRegex(ValueError, "occurrence evidence"):
+            validate(data)
 
     def test_invalid_taxa(self):
         data = copy.deepcopy(self.master)
@@ -46,7 +95,7 @@ class CatalogueTests(unittest.TestCase):
     def test_number_reuse_and_consolidation(self):
         refs = [b["legacyReferences"] for b in self.master["species"]]
         main = [[r for r in group if r["sourceId"] == "owner-v6"] for group in refs]
-        self.assertEqual(sum(len(group) == 2 for group in main), 3)
+        self.assertEqual(sum(len(group) == 2 for group in main), 1)
         self.assertEqual({r["page"] for group in main for r in group if r["number"] == 666},
                          {106, 131})
 
