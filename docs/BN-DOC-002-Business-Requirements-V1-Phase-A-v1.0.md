@@ -26,6 +26,8 @@ Phase A includes the bird directory, species details, multilingual support, phot
 
 ### 2.1 Directory and species details (BR-01–04)
 
+**Permanent name display rule (BR-03, BETA-03A.1).** Directory entries, identification results, future species details and checklists always show English first, verified Khmer when available, then the scientific name. Changing language affects interface labels and localized descriptions only. Omit missing Khmer without a label or translation. Search all these names, verified alternatives and unambiguous historical names in either language. Retain alternative Khmer names for future details. See [the reconciliation and owner review](research/BETA-03A.1-Khmer-Bird-Names.md).
+
 Proposed detail fields: English, Khmer and scientific names; family and taxonomy; recorded/potential status; main photo and gallery; general description; identification characteristics; male, female and juvenile differences where applicable; habitat, behaviour, diet, conservation status, migration/residency, general Cambodian distribution and similar species. External video and bird sound references are optional. These fields describe the intended content; incomplete records remain publishable. Exact observation coordinates and access directions are outside Phase A.
 
 Media must distinguish original photographs, appropriately licensed third-party photographs, AI-generated illustrations and placeholders. Illustrations must be reviewed for anatomical and plumage accuracy, labelled as illustrations and excluded from photographic evidence and model training/evaluation by default. The owner supplies the initial species list and original content. Third-party media requires appropriate rights.

@@ -78,3 +78,12 @@ em { font-style: italic; }
   font-weight: 600;
 }
 [role=alert] { background: var(--red); color: var(--ink); border-radius: var(--radius); padding: var(--md); margin-bottom: var(--md); }
+.bird-names { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.bird-names strong { font-weight: 600; line-height: 1.5; }
+.bird-names [lang="km"] {
+  font-family: "Noto Sans Khmer", "Khmer UI", system-ui, sans-serif;
+  font-size: var(--body);
+  font-weight: 400;
+  color: var(--muted);
+}
+.bird-names em { font-weight: 400; line-height: 1.5; }

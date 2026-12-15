@@ -64,9 +64,10 @@ main { padding-block: clamp(1.5rem, 4vw, 3rem); }
 ol { padding: 0; counter-reset: rank; margin-bottom: var(--md); }
 li { gap: var(--sm); border-bottom: 1px solid var(--line); padding-block: .75rem; }
 li::before { counter-increment: rank; content: counter(rank); color: var(--muted); }
-li em { display: block; }
+.match-name { min-width: 0; }
+.match-name .badge { margin-left: 0; }
 .potential { background: var(--yellow); }
-output { margin-left: auto; font: var(--small) monospace; white-space: nowrap; }
+output { flex-shrink: 0; margin-left: auto; font: var(--small) monospace; white-space: nowrap; }
 .caption { font-size: var(--label); text-align: right; }
 @media (max-width: 22rem) {
   .language .icon { display: none; }

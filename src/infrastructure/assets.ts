@@ -1,14 +1,15 @@
 import { validateRegion } from '../modules/identification/eligibility'
 import { checkUnit, dimensions, type Species, type SpeciesRepository } from '../modules/identification/service'
+import { khmerNames } from '../modules/bird/names'
 
-// Pinned BETA-01C.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
+// Pinned BETA-03A.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
 // so line endings and whitespace do not affect the browser's integrity check.
 const hashes = {
   'encoder.onnx': 'e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b',
   'text.f32': '31ed97f9a5f504cb74144a81b1e160e090ea5d8dfe7978c1a69be12442ff94a1',
-  'birds.json': 'a35f8c27adf5829518a015384952eeffbd9aef94953641166104709ff7e3b704',
-  'dataset.json': '207cc6d6b06b148f061c192bcf00ad9525fa184371af79f956f83929746f92c5',
-  'embeddings.json': '7fb585472cc94378654210249d9ea64b784ee0540a553c9d297567223e1e6efb',
+  'birds.json': 'b4bfc885c8fd5acac1c49f46ea05750b6183dbb446340f3010b47a8429690604',
+  'dataset.json': 'e1861f1451288e27ca5fccc625e8a8a89e19d3fe6c69454e742df4ffeff4bfbe',
+  'embeddings.json': '2034a721edeaa7867e45a37fa6b042be2737769f04a2dfdc84317012e2d647c8',
 }
 
 async function checked(name: keyof typeof hashes): Promise<ArrayBuffer> {
@@ -72,6 +73,7 @@ export const repository: SpeciesRepository = {
     const vectors = new Float32Array(binary.byteLength / 4)
     for (let i = 0; i < vectors.length; i++) vectors[i] = view.getFloat32(i * 4, true)
     for (let i = 0; i < vectors.length; i += dimensions) checkUnit(vectors.subarray(i, i + dimensions))
-    return { species, vectors }
+    const localized = khmerNames(master.names)
+    return { species: species.map(bird => ({ ...bird, khmerName: localized.get(bird.id)?.primary })), vectors }
   },
 }

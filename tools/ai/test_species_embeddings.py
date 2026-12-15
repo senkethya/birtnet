@@ -23,7 +23,16 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(len(emb.candidates(self.master)), 711)
         self.assertEqual(len(self.master["media"]), 0)
         self.assertEqual(len(self.master["descriptions"]), 0)
-        self.assertEqual(len(self.master["names"]), 0)
+        self.assertEqual(len(self.master["names"]), 669)
+        self.assertEqual(sum(row["preferred"] for row in self.master["names"]), 633)
+
+    def test_khmer_names_are_linked_to_their_source(self):
+        for field, value in (("name", "broken"), ("name", "\u1780\u17d2"), ("page", 1),
+                             ("sourceScientificName", "Wrong name"), ("preferred", False)):
+            data = copy.deepcopy(self.master)
+            data["names"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate(data)
 
     def test_taxonomy_history_and_splits(self):
         active = {b["externalReferences"]["ebirdCode"]: b for b in self.master["species"]}

@@ -5,6 +5,7 @@ export const dimensions = 768
 export interface Species {
   id: string
   englishName: string
+  khmerName?: string
   scientificName: string
   taxonomyStatus: 'MATCHED' | 'PENDING_REVIEW'
   occurrenceStatus: 'RECORDED' | 'POTENTIAL'

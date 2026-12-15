@@ -31,7 +31,7 @@ Default to System. The root colour scheme follows live device changes unless the
 
 Target WCAG AA contrast of at least 4.5:1 for normal text, 3:1 for large text and 3:1 for essential control boundaries and focus indicators. Provide a visible focus outline and keyboard access. Aim for touch targets at least 44 CSS pixels high, including clickable labels. Pair status colour with text. Announce progress and results politely and expose actionable errors as alerts.
 
-Use system fonts with local Khmer fallbacks. Keep English and Khmer labels together. Mark language changes, leave room for Khmer marks with 1.8 line height and use normal letter spacing. Fall back to verified English names marked with `lang="en"` when Khmer names are missing. Display scientific names in italics below common names. Keep scores aligned with equal-width digits.
+Use system fonts with local Khmer fallbacks. Keep English and Khmer labels together. Mark language changes, leave room for Khmer marks with 1.8 line height and use normal letter spacing. Always use [BirdNames](../src/shared/BirdNames.tsx) in directory rows, Identify results and future details and checklists. Show English first (600, lang en), verified Khmer second (400, lang km), then italic scientific name (400, lang la). Omit the entire Khmer line if absent. Neither interface language may hide a name. Only labels and localized descriptions follow language selection. Wrap names naturally with room for Khmer marks. Keep alternative names searchable and available for future details. Keep scores aligned with equal-width digits.
 
 ## Status and identification
 

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
 from uuid import UUID
 
@@ -56,12 +57,43 @@ def validate_history(master):
     additions = {uid for uid, bird in active.items() if bird["externalReferences"]["ebirdCode"] == "pieavo1"}
     require(not additions & old_ids and set(linked) == active.keys() - additions and
             len(linked) == len(set(linked)) == 710, "Incomplete migration mapping")
-    if master["datasetVersion"] == "0.2.1":
+    if master["datasetVersion"] in ("0.2.1", "0.2.2"):
         require(len(additions) == 1, "Missing Pied Avocet")
 
 
 def locator(ref):
     return ref["sourceId"], ref.get("section"), ref.get("page"), ref["number"]
+
+
+def validate_khmer(master):
+    species = {s["id"]: s for s in master["species"]}
+    primary = set()
+    owners = set()
+    seen = set()
+    for row in master["names"]:
+        if row["languageCode"] != "km":
+            continue
+        uid = row["speciesId"]
+        bird = species[uid]
+        term = row["name"]
+        require(unicodedata.normalize("NFC", term) == term and
+                re.fullmatch(r"[ក-ឳ][ក-ឳា-្]*(?:[ -][ក-ឳ][ក-ឳា-្]*)*", term)
+                and not re.search(r"្(?![ក-អ])", term), "Invalid Khmer spelling encoding")
+        require(row["reviewStatus"] == "VERIFIED" and bird["taxonomyStatus"] == "MATCHED"
+                and type(row["preferred"]) is bool and row["sourceId"] == "owner-v6"
+                and row["section"] == "main" and any(
+                    locator(ref) == locator(row) and not ref.get("relationship")
+                    and ref["scientificName"] == row["sourceScientificName"]
+                    for ref in bird["legacyReferences"]), "Incorrect Khmer source mapping")
+        require((uid, term) not in seen, "Duplicate Khmer name")
+        seen.add((uid, term))
+        owners.add(uid)
+        if row["preferred"]:
+            require(uid not in primary, "Duplicate primary Khmer name")
+            primary.add(uid)
+    require(owners == primary, "Missing preferred Khmer name")
+    if master["datasetVersion"] == "0.2.2":
+        require(len(primary) == 633 and len(seen) == 669, "Unexpected Khmer name coverage")
 
 
 def validate(master):
@@ -163,6 +195,7 @@ def validate(master):
                 require(row["languageCode"] in ("en", "km"), "Language")
             else:
                 require(row.get("rights"), "Missing media rights")
+    validate_khmer(master)
 
 
 def release_metadata(data):

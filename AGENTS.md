@@ -11,6 +11,8 @@ Investigate → plan → implement → test → fix → final test → review �
 ## Architecture
 React + Vite + TypeScript; mobile-first PWA. Layered modules, repository ports and independent inference adapters. JSON master, IndexedDB read store when needed; no server in Beta. Permanent species UUIDs, never names/array indices/model classes as identity. Preserve taxonomy and legacy provenance. AI runs locally; no external inference fallback or photo upload to server. On-demand model assets and explicit offline readiness. English and Khmer UI; missing content clearly falls back to English. Do not fabricate data or publish unlicensed assets.
 
+Use the shared BirdNames component for species in both languages. Always display English, available verified Khmer and italic scientific names together. Localize controls and descriptions independently. Preserve Khmer alternatives and PDF locators. Never infer a missing name or transfer a parent label across a split.
+
 For UI changes, follow [BN-DOC-008 UI/UX Design Guidelines](docs/BN-DOC-008-UI-UX-Design-Guidelines-v1.0.md) and reuse the shared native CSS tokens and controls.
 
 ## Completion report

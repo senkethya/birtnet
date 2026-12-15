@@ -1,7 +1,7 @@
 import { copyFile, mkdir } from 'node:fs/promises'
 
 const outputs = 'tools/ai/outputs'
-const embeddings = outputs + '/bioclip2-0.2.1'
+const embeddings = outputs + '/bioclip2-0.2.2'
 const files = {
   'birds.json': 'data/master/birds.json',
   'dataset.json': 'data/master/manifest.json',

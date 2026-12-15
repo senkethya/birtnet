@@ -3,6 +3,7 @@ import { initial, Runtime } from './runtime'
 import { candidateCount } from '../modules/identification/eligibility'
 import { saveTheme, isTheme, type Theme } from '../infrastructure/theme'
 import { PerchedBird } from './PerchedBird'
+import { BirdNames } from '../shared/BirdNames'
 import { labels } from './labels'
 
 function seconds(ms: number) {
@@ -154,9 +155,9 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
               <ol>
                 {result.matches.map(bird => (
                   <li key={bird.id}>
-                    <div lang="en"><strong>{bird.englishName}</strong>
+                    <div className="match-name">
+                      <BirdNames bird={bird} />
                       {bird.occurrenceStatus === 'POTENTIAL' && <small className="badge potential" lang={language}>{t.potential}</small>}
-                      <em>{bird.scientificName}</em>
                     </div>
                     <output>{bird.score.toFixed(6)}</output>
                   </li>
