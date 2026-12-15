@@ -6,3 +6,8 @@ Pillow
 numpy
 huggingface-hub
 psutil
+
+# FP32 graph export, validation and native CPU verification
+onnx
+onnxscript
+onnxruntime
