@@ -1,4 +1,4 @@
-/* global document, fetch, OffscreenCanvas, Blob */
+/* global getComputedStyle, document, fetch, OffscreenCanvas, Blob */
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import console from 'node:console'
@@ -149,9 +149,20 @@ try {
     async function identify() {
       await button('Identify').click()
       await results.first().or(page.getByRole('alert')).waitFor()
+      assert.equal(await results.count(), 3)
+      await page.locator('.more-matches').click()
       assert.equal(await results.count(), 5)
-      console.log(await results.first().locator('em').innerText(), await page.locator('ol + p').innerText())
-      return results.allTextContents()
+      const thumbnails = results.locator('.thumbnail img')
+      const placeholders = results.locator('.thumbnail .perched')
+      assert.equal(await thumbnails.count() + await placeholders.count(), 5)
+      for (const img of await thumbnails.all()) {
+        await img.scrollIntoViewIfNeeded()
+        await img.evaluate(el => el.decode())
+        assert.equal(await img.evaluate(el => getComputedStyle(el).objectFit), 'scale-down')
+      }
+      console.log('Reference photos', await thumbnails.count(), 'placeholders', await placeholders.count())
+      console.log(await results.first().locator('em').innerText(), await page.locator('.timings').innerText())
+      return results.locator('.bird-names, output').allTextContents()
     }
     const original = await identify()
     await button('Crop photo').click()
@@ -165,7 +176,7 @@ try {
     await button('Edit crop').click()
     await button('Reset crop').click()
     await button('Cancel').click()
-    assert.deepEqual(await results.allTextContents(), cropped)
+    assert.deepEqual(await results.locator('.bird-names, output').allTextContents(), cropped)
     await button('Use original').click()
     assert.equal(await results.count(), 0)
     assert.deepEqual(await identify(), original)

@@ -4,10 +4,10 @@ import type { Copy } from './Directory'
 import { PhotoGallery } from './PhotoGallery'
 import './detail.css'
 
-interface Props { bird?: Bird, language: 'en' | 'km', t: Copy }
+interface Props { fromResults?: boolean, bird?: Bird, language: 'en' | 'km', t: Copy }
 
-export function SpeciesDetail({ bird, language, t }: Props) {
-  const back = <a className="back" href="#directory">← {t.back}</a>
+export function SpeciesDetail({ bird, language, t, fromResults }: Props) {
+  const back = <a className="back" href={fromResults ? '#identify' : '#directory'}>← {fromResults ? t.backResults : t.back}</a>
   if (!bird) return <>{back}<h1>{t.missingBird}</h1></>
   const descriptionLanguage = bird.overview[language] ? language : bird.overview.en ? 'en' : 'km'
   const description = bird.overview[descriptionLanguage]

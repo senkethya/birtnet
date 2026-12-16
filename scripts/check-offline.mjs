@@ -49,13 +49,19 @@ async function waitStatus(page, status) {
   if (await page.locator('[role=alert]').count()) throw Error(await page.locator('[role=alert]').allTextContents())
 }
 
+function mib(bytes) {
+  return (bytes / 2 ** 20).toFixed(1)
+}
+
 async function identify(page) {
   await page.locator('input[type=file]').setInputFiles(file)
   await page.locator('.identify').click()
   await waitStatus(page, 'ready')
   await page.locator('ol li').first().waitFor()
+  assert.equal(await page.locator('ol li').count(), 3)
+  await page.locator('.more-matches').click()
   assert.equal(await page.locator('ol li').count(), 5)
-  console.log(await page.locator('.runtime [role=status]').innerText(), await page.locator('ol + p').innerText(),
+  console.log(await page.locator('.runtime [role=status]').innerText(), await page.locator('.timings').innerText(),
     await page.locator('ol li em').first().innerText())
   return page.locator('ol li').allTextContents()
 }
@@ -72,7 +78,7 @@ try {
   await page.locator('a[href="#identify"]').click()
   await waitStatus(page, 'idle')
   const install = page.locator('.model-actions .primary')
-  assert.ok((await install.innerText()).includes(expected.toLocaleString('en-US')))
+  assert.ok((await install.innerText()).includes(mib(expected) + ' MiB'))
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 })
     for (const mode of ['light', 'dark', 'system']) {
@@ -97,13 +103,18 @@ try {
   const first = page.waitForRequest(request => request.url().includes('encoder.onnx?install'))
   await install.click()
   await first
+  await page.locator('[data-status=downloading]').waitFor()
+  await page.locator('progress').waitFor()
   const partial = await page.locator('progress').evaluate(bar => bar.value)
   assert.ok(partial > 0 && partial < expected)
+  const transfer = await page.locator('.transfer').innerText()
+  assert.equal(transfer, Math.floor(partial * 100 / expected) + '% ' + mib(partial) + ' / ' + mib(expected) + ' MiB')
+  console.log('Displayed progress', transfer)
   await page.getByRole('button', { name: 'Cancel' }).click()
   releaseRequest()
   await waitStatus(page, 'idle')
   assert.equal(await page.evaluate(async () => !!await (await caches.open('birdnet-ai-v1')).match('/_ai/active')), false)
-  assert.ok((await install.innerText()).includes((expected - partial).toLocaleString('en-US')))
+  assert.ok((await install.innerText()).includes(mib(expected - partial) + ' MiB'))
   console.log('Cancellation passed after', partial, 'bytes. Retrying only missing files')
   assert.equal(downloads.at(-1), '/local-ai/encoder.onnx')
   await install.click()
@@ -114,7 +125,7 @@ try {
   assert.equal(new Set(downloads).size, release.files.length)
   const matches = await identify(page)
   await page.locator('a[href="#directory"]').click()
-  await page.locator('.species-link').first().click()
+  await page.locator('.birds .species-link').first().click()
   await page.locator('.species-detail').waitFor()
   await page.locator('a[href="#identify"]').click()
   await waitStatus(page, 'ready')
@@ -136,7 +147,45 @@ try {
   await reopened.locator('.identify').click()
   await waitStatus(reopened, 'ready')
   assert.equal(await reopened.locator('.runtime [role=status]').innerText(), loaded)
-  assert.equal(await reopened.locator('ol li').count(), 5)
+  const rows = reopened.locator('.suggestions li')
+  assert.equal(await rows.count(), 3)
+  await reopened.locator('.more-matches').click()
+  const cropped = await rows.allTextContents()
+  assert.equal(cropped.length, 5)
+  const names = await rows.locator('.bird-names').allTextContents()
+  const preview = reopened.locator('.crop-preview img')
+  const photo = await preview.getAttribute('src')
+  const geometry = await preview.getAttribute('style')
+  const link = rows.last().locator('.species-link')
+  const hash = await link.getAttribute('href')
+  assert.match(hash, /^#directory\/[\da-f-]{36}$/)
+  await link.click()
+  await reopened.locator('.species-detail').waitFor()
+  assert.ok(reopened.url().endsWith(hash))
+  await reopened.locator('.back[href="#identify"]').click()
+  await waitStatus(reopened, 'ready')
+  assert.equal(await reopened.locator('.runtime [role=status]').innerText(), loaded)
+  assert.deepEqual(await rows.allTextContents(), cropped)
+  assert.equal(await preview.getAttribute('src'), photo)
+  assert.equal(await preview.getAttribute('style'), geometry)
+  assert.ok(await link.evaluate(el => document.activeElement === el))
+  for (const width of [320, 768, 1280, 390]) {
+    await reopened.setViewportSize({ width, height: 844 })
+    for (const mode of ['light', 'dark', 'system']) {
+      await reopened.locator('nav select').selectOption(mode)
+      for (let i = 0; i < 2; i++) {
+        await reopened.locator('.language').click()
+        assert.deepEqual(await rows.locator('.bird-names').allTextContents(), names)
+        assert.equal(await reopened.evaluate(() => document.body.scrollWidth), width)
+      }
+    }
+  }
+  await reopened.locator('.more-matches').click()
+  assert.equal(await rows.count(), 3)
+  await reopened.getByRole('button', { name: 'None of these match' }).click()
+  assert.equal(await rows.count(), 0)
+  assert.equal(await preview.getAttribute('src'), photo)
+  assert.ok(await reopened.getByRole('button', { name: 'Edit crop' }).isEnabled())
   assert.equal(downloads.length, release.files.length + 1)
   assert.equal(new Set(downloads).size, release.files.length)
   assert.equal(await reopened.evaluate(() => document.body.scrollWidth), 390)

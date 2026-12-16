@@ -1,10 +1,11 @@
-import { useEffect, useState, type ChangeEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Installer, changed, initialInstall } from '../infrastructure/installer'
 import { initial, Runtime } from './runtime'
 import { candidateCount } from '../modules/identification/eligibility'
 import { saveTheme, isTheme, type Theme } from '../infrastructure/theme'
 import { PerchedBird } from './PerchedBird'
-import { BirdNames } from '../shared/BirdNames'
+import { Suggestions } from './Suggestions'
+import { downloadProgress, downloadSize } from './format'
 import { Directory } from './Directory'
 import { catalogue } from '../infrastructure/catalogue'
 import type { Crop, Size } from '../modules/identification/crop'
@@ -27,6 +28,9 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     setSessionOnly(!saveTheme(next))
   }
 
+  const photoSection = useRef<HTMLElement>(null)
+  const returnLink = useRef<HTMLAnchorElement | null>(null)
+  const [fromResults, setFromResults] = useState(false)
   const [route, setRoute] = useState(() => typeof window === 'undefined' ? '' : window.location.hash)
   const directory = route === '#directory' || route.startsWith('#directory/')
   const detailId = route.startsWith('#directory/') ? route.slice('#directory/'.length) : undefined
@@ -34,6 +38,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     const restoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
     function navigate() {
+      setFromResults(returnLink.current?.hash === window.location.hash)
       setRoute(window.location.hash)
       window.scrollTo(0, 0)
     }
@@ -43,6 +48,15 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
       window.history.scrollRestoration = restoration
     }
   }, [])
+
+  useLayoutEffect(() => {
+    const link = returnLink.current
+    if (!directory && link) {
+      link.focus({ preventScroll: true })
+      link.scrollIntoView({ block: 'center' })
+    }
+    if (!fromResults) returnLink.current = null
+  }, [directory, fromResults])
 
   const [language, setLanguage] = useState<'en' | 'km'>('en')
   const t = labels[language]
@@ -130,7 +144,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   }
 
   const display = phase ?? (status === 'idle' && installed ? 'installed' : status)
-  const amount = total.toLocaleString('en-US') + ' ' + t.bytes
+  const progress = downloadProgress(received, total)
 
   const error = invalid ? 'photo' : state.error
   return (
@@ -162,7 +176,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
       </header>
       <main className="container">
         {sessionOnly && <p role="status">{t.sessionOnly}</p>}
-        {directory && <Directory repository={catalogue} t={t} language={language} detailId={detailId} />}
+        {directory && <Directory repository={catalogue} t={t} language={language} detailId={detailId} fromResults={fromResults} />}
         <div hidden={directory}>
           <h1>{t.title}</h1>
           <p className="privacy">
@@ -178,10 +192,10 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                   {state.loadMs !== undefined && ' · ' + t.loaded + ' ' + seconds(state.loadMs)}
                 </p>
                 {state.fallback && state.loadMs !== undefined && <p>{t.fallback}</p>}
-                {transferring && total > 0 && <>
+                {phase === 'downloading' && (progress ? <>
                   <progress max={total} value={received} aria-label={t.downloading} />
-                  <p>{received.toLocaleString('en-US')} / {amount}</p>
-                </>}
+                  <p className="transfer"><strong>{progress.percentage}</strong> {progress.amount}</p>
+                </> : <progress aria-label={t.downloading} />)}
                 {update && !phase && <p className="badge">{t.update}</p>}
                 {installed && installation.retained === false && <p>{t.eviction}</p>}
                 {import.meta.env.DEV && installed && <p>{t.devOnly}</p>}
@@ -197,7 +211,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
               {!busy && !phase && <div className="model-actions">
                 {(!installed || update) && <button className="button primary" onClick={install}>
                   {installation.error ? t.retry : update ? t.installUpdate : t.install}
-                  {available && ' · ' + amount}
+                  {available && ' · ' + downloadSize(total)}
                 </button>}
                 {(installed || installation.stored) &&
                   <button className="button" onClick={remove}>{t.remove}</button>}
@@ -213,7 +227,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
           </div>
           {error && <p role="alert">{t[error]}</p>}
           <div className="workspace">
-            <section>
+            <section ref={photoSection} tabIndex={-1}>
               <h2>{t.photoTitle}</h2>
               {editing && image ? <CropEditor src={preview} image={image} crop={crop} t={t}
                 apply={applyCrop} cancel={() => setEditing(false)} /> : <>
@@ -247,20 +261,14 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
             <section aria-live="polite">
               <h2>{t.results}</h2>
               {result ? <>
-                <p className="caption">{t.score}</p>
-                <ol>
-                  {result.matches.map(bird => (
-                    <li key={bird.id}>
-                      <div className="match-name">
-                        <BirdNames bird={bird} />
-                        {bird.occurrenceStatus === 'POTENTIAL' && <small className="badge potential" lang={language}>{t.potential}</small>}
-                      </div>
-                      <output>{bird.score.toFixed(6)}</output>
-                    </li>
-                  ))}
-                </ol>
-                <p>{t.total} {seconds(result.totalMs)} · {t.inference} {seconds(result.inferenceMs)}</p>
-                <p>{t.note}</p>
+                <Suggestions t={t} matches={result.matches}
+                  onOpen={link => { returnLink.current = link }}
+                  onReject={() => {
+                    runtime.clearResult()
+                    photoSection.current?.focus({ preventScroll: true })
+                    photoSection.current?.scrollIntoView({ block: 'start' })
+                  }} />
+                <p className="timings">{t.total} {seconds(result.totalMs)} · {t.inference} {seconds(result.inferenceMs)}</p>
               </> : <div className="empty panel"><PerchedBird /><p>{status === 'running' ? t.running : t.empty}</p></div>}
             </section>
           </div>

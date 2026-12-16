@@ -3,28 +3,21 @@ import { findBirds, initialFilters, type Bird, type BirdRepository } from '../mo
 import type { labels } from './labels'
 import { BirdNames } from '../shared/BirdNames'
 import { PerchedBird } from './PerchedBird'
+import { BirdSummary } from './BirdSummary'
 import { SpeciesDetail } from './SpeciesDetail'
 import './directory.css'
 
 export type Copy = typeof labels[keyof typeof labels]
-interface Screen { t: Copy, language: 'en' | 'km', detailId?: string }
+interface Screen { t: Copy, language: 'en' | 'km', detailId?: string, fromResults?: boolean }
 
 function BirdRow({ bird, t, remember }: { bird: Bird, t: Copy, remember: () => void }) {
-  const [failed, setFailed] = useState(false)
-  const photo = bird.thumbnail && !failed
   return (
     <li>
-      <div className="thumbnail">
-        {photo ? <img loading="lazy" decoding="async" alt=""
-          src={import.meta.env.BASE_URL + 'directory/' + bird.thumbnail} onError={() => setFailed(true)} />
-          : <PerchedBird />}
-      </div>
-      <div className="names">
+      <BirdSummary bird={bird}>
         <a className="species-link" href={'#directory/' + bird.id} onClick={remember}>
           <BirdNames bird={bird} />
         </a>
-        {photo && bird.credit && <small>{bird.credit}</small>}
-      </div>
+      </BirdSummary>
       <span className="family" lang="la">{bird.family}</span>
       <div className="statuses">
         {bird.occurrence === 'RECORDED'
@@ -38,7 +31,7 @@ function BirdRow({ bird, t, remember }: { bird: Bird, t: Copy, remember: () => v
 
 const pageSize = 40
 
-function BirdList({ birds, t, detailId, language }: Screen & { birds: Bird[] }) {
+function BirdList({ birds, t, detailId, language, fromResults }: Screen & { birds: Bird[] }) {
   const savedScroll = useRef(0)
   function remember() {
     savedScroll.current = window.scrollY
@@ -50,7 +43,7 @@ function BirdList({ birds, t, detailId, language }: Screen & { birds: Bird[] }) 
   const [limit, setLimit] = useState(pageSize)
   if (detailId !== undefined) {
     const bird = birds.find(row => row.id === detailId)
-    return <SpeciesDetail key={detailId} bird={bird} language={language} t={t} />
+    return <SpeciesDetail key={detailId} bird={bird} language={language} t={t} fromResults={fromResults} />
   }
   const families = [...new Set(birds.map(bird => bird.family))].sort()
   const matches = findBirds(birds, filters)
@@ -112,7 +105,7 @@ function BirdList({ birds, t, detailId, language }: Screen & { birds: Bird[] }) 
   )
 }
 
-export function Directory({ repository, t, language, detailId }: Screen & { repository: BirdRepository }) {
+export function Directory({ repository, t, language, detailId, fromResults }: Screen & { repository: BirdRepository }) {
   const [birds, setBirds] = useState<Bird[]>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -134,7 +127,7 @@ export function Directory({ repository, t, language, detailId }: Screen & { repo
   return (
     <section className="directory">
       {failed ? <div role="alert">{t.directoryError} <button className="button" onClick={retry}>{t.retry}</button></div>
-        : birds ? <BirdList birds={birds} t={t} language={language} detailId={detailId} /> : <p role="status">{t.loadingBirds}</p>}
+        : birds ? <BirdList birds={birds} t={t} language={language} detailId={detailId} fromResults={fromResults} /> : <p role="status">{t.loadingBirds}</p>}
     </section>
   )
 }

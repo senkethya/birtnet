@@ -37,12 +37,20 @@ Use system fonts with local Khmer fallbacks. Keep English and Khmer labels toget
 
 | Shared background | Runtime or occurrence use |
 | --- | --- |
-| `--green` light green | Ready |
+| `--green` light green | Ready, or the highest-ranked normal suggestion by position alone. |
 | `--yellow` yellow | Loading or running. A separate Potential badge marks occurrence. |
 | `--orange` orange | Retrying with a different provider |
 | `--red` red | Error requiring attention |
 
-Use separate labels and mappings for AI, Cambodian occurrence and IUCN conservation status. A conservation badge must use a verified IUCN category from its own source. Shared colour tokens have no biological or numerical meaning. Never infer threat from similarity, occurrence or model state. Keep raw cosine values neutral, with six decimals, without percentages or confidence bands. A prediction is a possible match.
+Use separate labels and mappings for AI, Cambodian occurrence and IUCN conservation status. A conservation badge must use a verified IUCN category from its own source. Shared colour tokens have no biological or numerical meaning. Never infer threat from similarity, occurrence or model state. A prediction is a possible match.
+
+### Identification and installation
+
+Use numbered rows with all available names, a lazy primary thumbnail at its original aspect ratio and available credit. Use the neutral Directory placeholder if no permitted image loads. Apply the same publication rules as Directory. Show three suggestions initially and allow expansion to five. Use green for the leading recorded, resolved suggestion and neutral alternatives. Flag potential or unresolved entries for expert verification if eligible. Never imply reliability by colour.
+
+Label visual similarity “Match score” and explain that it gives no probability of correctness. Show one decimal place (0.734 becomes 73.4%). Use text for negative similarity or unavailable values. Keep raw scores for diagnostics. Open details by UUID and focus the originating link on return. “None of these match” clears suggestions locally and returns to the photo controls.
+
+Show required and transferred sizes with one decimal place in MiB, using KiB or B for smaller totals. Use a native progress bar and whole percentages rounded down from exact bytes. Keep unknown totals indeterminate. Show verification separately and reserve Installed for successful integrity checks. Localize controls, warnings and explanations in English and Khmer.
 
 Show the on-device privacy message before photo selection. Load the model only on request. Keep the candidate count visible, with potential species opt-in and explicitly labelled. Clear old results when the scope or photo changes. Use the existing eligibility rules before ranking.
 

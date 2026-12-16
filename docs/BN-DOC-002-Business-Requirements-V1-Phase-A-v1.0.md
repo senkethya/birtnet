@@ -37,11 +37,13 @@ Media must distinguish original photographs, appropriately licensed third-party 
 1. User uploads or captures a single image and optionally crops it.
 2. Application preprocesses the image and runs the downloaded model locally.
 3. Map candidates to permanent species IDs and apply [Cambodian eligibility](research/BETA-01C.2-Cambodian-Eligibility.md) before scoring. Exclude unsupported recorded entries, unresolved mappings and unknown IDs in every mode. Keep owner-classified potentials opt-in and visibly labelled even where eBird lists the species. Clear previous results on mode change. Rank the eligible scores in descending order.
-4. If the highest score is below 70%, show up to five best candidates. If the highest score is at least 70%, show only candidates scoring at least 70%, up to five. Provide access to alternative matches.
-5. Display species names, available images, occurrence status and model scores; link to species details. Users may reject results or select a candidate. Never automatically confirm a species.
+4. Show the first three eligible suggestions or fewer if fewer exist. Allow expansion to the full ranked list of up to five and collapse without rerunning identification. Keep ties in model order. Never confirm a species automatically.
+5. Show all available names, a permitted primary thumbnail or placeholder and a Match score. Flag potential species for expert verification. Link to details by permanent UUID and restore the photo, crop, results, expansion and loaded session on return. “None of these match” returns to photo selection or cropping locally without collecting feedback.
 6. Handle unavailable models, invalid images, no bird, unknown/out-of-catalogue species and insufficient evidence without presenting a forced identification. Exact rejection mechanisms require evaluation.
 
-The 70% threshold is the initial business preference, configurable and subject to model evaluation. Scores are not necessarily calibrated probabilities; label them as model scores unless calibrated. For normalized scores, multiple candidates above 70% may be impossible. Illustrative acceptance cases: scores 85, 65, 40 → initially show only 85; scores 69, 60, 50, 40, 30, 20 → show the first five; score exactly 70 → include it. Test candidate mapping, ordering, ties, empty results and fewer than five candidates. Automatic detection/cropping is optional, subject to model capability; multi-photo identification is deferred.
+A Match score expresses visual similarity. Display nonnegative cosine similarity as a percentage with one decimal place. It gives no calibrated probability of correct identification. Do not apply score thresholds or normalize across candidates. Label negative similarity in words and invalid values as unavailable. Test candidate mapping, ordering, ties, empty results and fewer than five candidates. Multi-photo identification is deferred.
+
+Before installation or retry, show the remaining download size in MiB. Show measured byte progress and a separate verification state. Only integrity-checked installations can be used.
 
 ### 2.3 Description chatbot (BR-06)
 

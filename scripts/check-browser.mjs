@@ -1,4 +1,4 @@
-/* global document, crossOriginIsolated, navigator, fetch, btoa */
+/* global window, document, crossOriginIsolated, navigator, fetch, btoa */
 import { Buffer } from 'node:buffer'
 import console from 'node:console'
 import process from 'node:process'
@@ -77,6 +77,17 @@ try {
   page.on('console', msg => {
     if (['warning', 'error'].includes(msg.type())) console.error(msg.text().slice(0, 240))
   })
+  // Check the worker's original ordered scores without exposing them in the UI.
+  await page.addInitScript(() => {
+    window.Worker = class extends window.Worker {
+      constructor(...args) {
+        super(...args)
+        this.addEventListener('message', ({ data }) => {
+          if (data?.type === 'result') window.lastMatches = data.matches
+        })
+      }
+    }
+  })
   await page.goto(origin)
   const load = page.getByRole('button', { name: /^Install model/ })
   await load.waitFor()
@@ -101,16 +112,25 @@ try {
     await identify.click()
     await page.locator('li').first().or(alert).waitFor()
     if (await alert.count()) throw Error(await alert.innerText())
+    const raw = await page.evaluate(() => window.lastMatches)
+    assert.equal(raw.length, 5)
+    const links = page.locator('.suggestions .species-link')
+    const ids = () => links.evaluateAll(items => items.map(a => a.hash.split('/')[1]))
+    assert.deepEqual(await ids(), raw.slice(0, 3).map(m => m.id))
+    await page.locator('.more-matches').click()
+    assert.deepEqual(await ids(), raw.map(m => m.id))
     const names = await page.locator('li em').allTextContents()
-    const scores = (await page.locator('li output').allTextContents()).map(Number)
+    const scores = raw.map(m => m.score)
+    assert.deepEqual(await page.locator('li output').allTextContents(),
+      scores.map(score => score < 0 ? 'Negative similarity' : (score * 100).toFixed(1) + '%'))
     assert.equal(names.length, 5)
     assert.equal(scores.length, 5)
     assert.equal(await page.evaluate(() => document.body.scrollWidth), 390)
     if (compare) {
-      const tensor = built ? undefined : await comparePixels(page.locator('img'))
+      const tensor = built ? undefined : await comparePixels(page.locator('.picker img'))
       reportParity(tensor, reference[index], names, scores)
     }
-    console.log(await page.locator('.runtime [role=status]').innerText(), names, scores, await page.locator('ol + p').innerText())
+    console.log(await page.locator('.runtime [role=status]').innerText(), names, scores, await page.locator('.timings').innerText())
   }
   assert.deepEqual(errors, [])
   assert.deepEqual(violations, [])

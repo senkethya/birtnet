@@ -1,5 +1,5 @@
 header { border-bottom: 1px solid var(--line); }
-nav, .brand, .privacy, .runtime, ol li { display: flex; align-items: center; }
+nav, .brand, .privacy, .runtime { display: flex; align-items: center; }
 nav { gap: var(--sm); flex-wrap: wrap; min-height: 4.25rem; font-size: var(--small); }
 .brand { font-size: var(--heading); letter-spacing: -.04em; gap: var(--xs); margin-right: auto; }
 .brand svg { width: 2rem; }
@@ -75,14 +75,42 @@ main { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .empty { text-align: center; min-height: 14rem; }
 .perched { width: 8rem; color: var(--muted); }
 .empty p { max-width: 18rem; }
-ol { padding: 0; counter-reset: rank; margin-bottom: var(--md); }
-ol li { gap: var(--sm); border-bottom: 1px solid var(--line); padding-block: .75rem; }
-ol li::before { counter-increment: rank; content: counter(rank); color: var(--muted); }
-.match-name { min-width: 0; }
-.match-name .badge { margin-left: 0; }
+.suggestions { padding: 0; counter-reset: rank; margin-block: var(--md); }
+.suggestions li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--md);
+  padding: var(--sm);
+  border-radius: var(--radius);
+}
+.suggestions li + li { margin-top: var(--xs); }
+.suggestions li::before {
+  counter-increment: rank;
+  content: counter(rank);
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 50%;
+  width: 1.6rem;
+  line-height: 1.6rem;
+  font-size: var(--label);
+  text-align: center;
+  pointer-events: none;
+}
+.suggestions .thumbnail { grid-row: auto; }
+.suggestions .best { background: var(--green); }
+.suggestions .badge { margin: var(--xs) 0 0; white-space: normal; }
 .potential { background: var(--yellow); }
-output { flex-shrink: 0; margin-left: auto; font: var(--small) monospace; white-space: nowrap; }
-.caption { font-size: var(--label); text-align: right; }
+.score { margin-top: var(--xs); font-size: var(--small); }
+.score output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.result-actions { display: flex; flex-wrap: wrap; gap: var(--sm); }
+.timings { margin-top: var(--sm); }
+.transfer { font-variant-numeric: tabular-nums; }
+.transfer strong { margin-right: var(--sm); color: var(--ink); }
 @media (max-width: 22rem) {
   .language .icon { display: none; }
   .brand { font-size: 1.1rem; }
