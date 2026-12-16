@@ -1,0 +1,119 @@
+# AI-A03.1 — One-shot image recognition
+
+One reference per species improved first choices from **21 to 37 of 49** at both 75% and 100% image weight. Ten of the 16 fixes were Blue Pittas. V02 got 38 right, but fixed different photographs. These are exploratory, photo-weighted results with possible encounter leakage. No weight or reference has been validated for deployment.
+
+## Master research scorecard
+
+### Historical exploratory set · 84 photos
+
+Preserved from AI-A02.4 and AI-A02.5. This population includes photos now reserved or excluded. Compare methods only within a table.
+
+| Architecture | Top-1 | Top-3 | Top-5 |
+|---|---:|---:|---:|
+| Original BioCLIP | 50.0% | 76.2% | 88.1% |
+| BioCLIP + pooled characteristics | 67.9% | 83.3% | 90.5% |
+| BioCLIP + combined characteristics | 76.2% | 90.5% | 94.0% |
+
+### Frozen exploratory holdout · 49 photos across six species
+
+Split SHA-256 `38deb42758e34c71c26a6220aac94ace76408bcebb66af7f040213755622c82a`. Keep these queries fixed in future rows. Percent weights refer to the second layer. MRR averages 1 / true rank across the complete list. Fixes and losses count first-choice changes against taxonomy. The last column counts Blue → Fairy and Fairy → Blue errors.
+
+| Architecture | Top-1 | Top-3 | Top-5 | MRR | Fixed | Lost | Blue ↔ Fairy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original BioCLIP | 42.9% | 75.5% | 91.8% | 0.6209 | 0 | 0 | 10 / 0 |
+| Combined characteristics V02 50% | 77.6% | 93.9% | 98.0% | 0.8600 | 17 | 0 | 0 / 0 |
+| One-shot E01 10% | 63.3% | 89.8% | 95.9% | 0.7659 | 10 | 0 | 1 / 0 |
+| One-shot E02 25% | 67.3% | 89.8% | 95.9% | 0.7863 | 12 | 0 | 0 / 0 |
+| One-shot E03 50% | 73.5% | 95.9% | 98.0% | 0.8433 | 15 | 0 | 0 / 0 |
+| One-shot E04 75% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
+| One-shot E05 100% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
+| BioCLIP + three-shot | Future | Future | Future | — | — | — | — |
+| BioCLIP + five-shot | Future | Future | Future | — | — | — | — |
+| BioCLIP → Characteristics → Few-shot | Future | Future | Future | — | — | — | — |
+| BioCLIP → Few-shot → Characteristics | Future | Future | Future | — | — | — | — |
+| BioCLIP + joint characteristic and image scoring | Future | Future | Future | — | — | — | — |
+
+### Per-species accuracy
+
+Cells give Top-1 / Top-3 / Top-5 correct counts out of n.
+
+| Species | n | Taxonomy | V02 | E01 | E02 | E03 | E04 | E05 |
+|---|---:|---|---|---|---|---|---|---|
+| Black-backed Dwarf-Kingfisher | 5 | 4/5/5 | 4/5/5 | 4/5/5 | 4/5/5 | 4/5/5 | 4/5/5 | 4/5/5 |
+| Banded Kingfisher | 14 | 5/8/11 | 10/13/13 | 6/12/12 | 7/12/12 | 8/13/13 | 8/13/13 | 8/13/13 |
+| Stork-billed Kingfisher | 4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 |
+| Blue Pitta | 15 | 4/14/15 | 14/15/15 | 13/15/15 | 14/15/15 | 14/15/15 | 14/15/15 | 14/15/15 |
+| Bar-bellied Pitta | 7 | 0/2/6 | 2/5/7 | 0/4/7 | 0/4/7 | 2/6/7 | 3/6/7 | 3/6/7 |
+| Fairy Pitta | 4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 | 4/4/4 |
+
+Original retrieval across 623 eligible UUIDs reached 45/49 at five (91.8%), 48/49 at ten (98.0%) and 49/49 at twenty (100%). Only ten enter stage two. Banded #24 ranked 14th and stayed there. Eight further first choices were locked by uncovered winners (#0, 15, 20, 28, 51, 65, 66, 71). This caps first-choice accuracy here at 40/49. Only #31 had fewer than two covered candidates and was already correct.
+
+- E01 corrected #18 and nine Blue Pittas. E02 added #27 and the remaining Blue → Fairy error (#56). E03 added #22, 68 and 69. E04 added #67. E05 changed two E04 shortlist orders without affecting correct ranks. No tested reranker lowered any true rank relative to taxonomy.
+- V02 also fixed all ten Blue → Fairy errors, both additional Banded cases #19 and #25 that image scoring left with Stork-billed, and Bar-bellied #70. It missed #68 and #69 where E04/E05 succeeded. Banded reached 8/14 with one shot versus 10/14 with V02. Bar-bellied went from 0/7 to 3/7 versus 2/7 with V02.
+- All four Stork-billed and all four Fairy first choices stayed correct throughout. The small samples and shared scenes limit conclusions about the reverse confusion direction.
+
+### Reference separation
+
+For diagnosis only, compare each query against all six references, including retrieval misses. Rival is the maximum among the other five, gap is correct minus rival. These means describe the six references, not margins over 623 species. Only retrieved scores enter the reranker.
+
+| Species | Retrieved at 5/10/20 | Mean correct | Mean rival | Mean gap |
+|---|---|---:|---:|---:|
+| all | 45/48/49 | 0.9059 | 0.8131 | 0.0928 |
+| Black-backed Dwarf-Kingfisher | 5/5/5 | 0.9282 | 0.8442 | 0.0840 |
+| Banded Kingfisher | 11/13/14 | 0.8539 | 0.8044 | 0.0495 |
+| Stork-billed Kingfisher | 4/4/4 | 0.9184 | 0.8156 | 0.1029 |
+| Blue Pitta | 15/15/15 | 0.9482 | 0.8037 | 0.1445 |
+| Bar-bellied Pitta | 6/7/7 | 0.8716 | 0.8165 | 0.0551 |
+| Fairy Pitta | 4/4/4 | 0.9492 | 0.8312 | 0.1181 |
+
+## Frozen dataset review
+
+The local split.csv and split.json identify each source by full path and SHA-256, species UUID, name, group, role, exclusions and review flags. Indices below are zero-based in review-1 UUID order, then inventory-2 manifest order. Both inputs are pinned by digest. The split was written before computing image similarities. I chose a visible, relatively unobstructed bird with a recognizable profile from each pool by thumbnail inspection without consulting predictions for selection. No reselection followed scoring.
+
+| Species | Pool including selected | Selected | Evaluation | Excluded |
+|---|---|---:|---|---|
+| Black-backed Dwarf-Kingfisher | 5–9 | 7 | 0–4 | — |
+| Banded Kingfisher | 10–14 | 13 | 15–28 | — |
+| Stork-billed Kingfisher | 29, 32–35 | 34 | 30–31, 36–37 | — |
+| Blue Pitta | 42–47 | 43 | 38–40, 48–59 | 41 |
+| Bar-bellied Pitta | 60–64 | 63 | 65–71 | — |
+| Fairy Pitta | 77, 79–83 | 82 | 72, 74–76 | 73, 78 |
+
+All 84 source hashes matched and were unique. Six selected, 26 reserves, 49 evaluation, three excluded. Removed from scoring only were the alternate edits of Fairy #74 and #79 and Blue #41 with a potentially shared rock scene. Blue #57–58 are similar frames kept together in evaluation, so correlated examples can overweight a single encounter. The Dwarf perch burst and Banded branch sequence stayed in their respective pools.
+
+**Owner review needed.** No flagged camera sequence or visual pair crosses pool and evaluation. Stork-billed and Bar-bellied consist entirely of screenshots. Their sequence flags reflect screen capture times, so visually distinct frames were split provisionally (20 and 35 cross-links respectively). Verify originals, edit history and encounter provenance, including the Dwarf and Banded screenshots. Blue and Fairy series may share a location, individual or session despite camera number gaps. Similar scenery can raise image agreement without proving bird recognition. A reused crop can nearly reproduce its original vector. This split holds out files, with no guarantee of independent encounters or unseen data from previous studies.
+
+## How the comparison works
+
+Zero-shot BioCLIP uses text to represent a species. One-shot adds one labelled image as an example. The existing INT8 encoder has already mapped each photo to 768 numbers. No parameters are learned. Unit length removes magnitude, so cosine(q,v) = (q · v) / (‖q‖ ‖v‖) = q · v. Pose, background and how large the bird appears can all influence similarity. Cosines and blends are uncalibrated rankings, never probabilities.
+
+1. AI-A02.4 recomputes B = q · taxonomy for all 623 candidates. Keep the ten highest scores in descending order.
+2. For covered slots, V02 uses C = q · combined text and S = 0.5B + 0.5C. Each independent image experiment uses R = q · reference and S = (1 − w)B + wR. No characteristics enter the image blend.
+3. Stably sort covered UUIDs by S within their original occupied positions. Uncovered slots and ranks below ten remain fixed. Even E05 depends on taxonomy retrieval.
+
+```python
+# q and reference are cached unit vectors
+R = float(q @ reference)
+w = 0.25
+S = (1 - w) * B + w * R
+# Scores for retrieved covered species only
+final = stage.rerank(initial, taxonomy, reference_scores, w)
+```
+
+Future three- and five-shot tests can preselect additional pool members without changing queries, then compare a normalized centroid (sum vectors and divide by its norm) against individual prototypes. Several frames of one bird may add little variety. Keep image-only, characteristics-first, image-first and joint experiments separate. Two 50% blends give 0.25B + 0.25C + 0.50R with characteristics first and 0.25B + 0.50C + 0.25R with images first. Match effective coefficients and candidate access before attributing differences to order. With fixed candidates and equal coefficients, pure linear blends are identical apart from rounding. No hybrid was run.
+
+## Local replay
+
+From tools/ai in PowerShell, use the existing environment and unchanged local photo paths, production package, AI-A02.1 inventory-2, review-1.json, control-4 and traits-2, and AI-A02.5 run-1 V02.npz and cases.json. Use a fresh run name each time.
+
+```powershell
+./.venv/Scripts/python.exe -B a03_split.py
+./.venv/Scripts/python.exe -B a03.py replay-2
+./.venv/Scripts/python.exe -B -m unittest discover
+```
+
+Private outputs under `outputs/ai-a03-1/` stay ignored. The split step verifies files and rejects changed assignments. The evaluator reads the frozen split and cache without re-encoding. Each run has summary.json with counts and means, and cases.json with split digest, UUID names, selected photo records, configuration pairs (evidence type, weight) and query records. For each query, order gives original rank by one-based position, taxonomy stores B, initial is the intermediate Top-10, evidence stores C and R by UUID, and results stores combined scores, final Top-10 and true rank. Append the unchanged tail of order to recover full final rankings. Uncovered scores remain B.
+
+## Verification
+
+All 47 AI tests passed. Both runs reproduced control-4 ranks and Top-5 scores within 1e-12 and the prior V02 shortlist results with characteristic agreement within 1e-7. Verified cached norms and explicit cosine agreement within 1e-5, all 343 ranking records against a separate fixed-slot calculation, and identical case and summary bytes across run-1 and repeat-1. No new encoding, training, model changes or production integration.
