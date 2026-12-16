@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dac458cd-899d-4228-980e-b8740ca49966",
+    "englishName": "Black-backed Dwarf-Kingfisher",
+    "scientificName": "Ceyx erithaca",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  },
+  {
+    "id": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+    "englishName": "Banded Kingfisher",
+    "scientificName": "Lacedo pulchella",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  },
+  {
+    "id": "bdf83bd2-f475-46a3-90f0-49913aeb93dd",
+    "englishName": "Stork-billed Kingfisher",
+    "scientificName": "Pelargopsis capensis",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  },
+  {
+    "id": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+    "englishName": "Blue Pitta",
+    "scientificName": "Hydrornis cyaneus",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  },
+  {
+    "id": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+    "englishName": "Bar-bellied Pitta",
+    "scientificName": "Hydrornis elliotii",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  },
+  {
+    "id": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+    "englishName": "Fairy Pitta",
+    "scientificName": "Pitta nympha",
+    "status": "draft",
+    "sources": [],
+    "general": [],
+    "male": [],
+    "female": [],
+    "juvenile": []
+  }
+]
