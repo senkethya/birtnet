@@ -1,3 +1,4 @@
+import { offlinePlugin } from './scripts/data/offline.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { directoryPlugin } from './scripts/data/directory.ts'
@@ -8,7 +9,7 @@ const headers = {
 }
 
 export default defineConfig({
-  plugins: [react(), directoryPlugin()],
+  plugins: [react(), directoryPlugin(), offlinePlugin()],
   optimizeDeps: { include: ['onnxruntime-web/webgpu'] },
   worker: { format: 'es' },
   server: {

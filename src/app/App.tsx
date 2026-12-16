@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react'
+import { Installer, changed, initialInstall } from '../infrastructure/installer'
 import { initial, Runtime } from './runtime'
 import { candidateCount } from '../modules/identification/eligibility'
 import { saveTheme, isTheme, type Theme } from '../infrastructure/theme'
@@ -47,6 +48,11 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   const t = labels[language]
   const [state, setState] = useState(initial)
   const [runtime] = useState(() => new Runtime(setState))
+  const [installation, setInstallation] = useState(initialInstall)
+  const [installer] = useState(() => new Installer(setInstallation))
+  const { phase, installed, available, total, received } = installation
+  const update = installed && available && changed(installed, available)
+  const transferring = phase === 'downloading' || phase === 'verifying'
   const [includePotential, setIncludePotential] = useState(false)
   const [gpu, setGpu] = useState(false)
   const [file, setFile] = useState<File>()
@@ -59,6 +65,19 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   const busy = status !== 'ready' && status !== 'idle'
 
   useEffect(() => () => runtime.reset(), [runtime])
+  useEffect(() => {
+    if (directory) {
+      installer.cancel()
+      return
+    }
+    function inspect() { void installer.inspect() }
+    inspect()
+    window.addEventListener('online', inspect)
+    return () => window.removeEventListener('online', inspect)
+  }, [directory, installer])
+  useEffect(() => {
+    if (!directory && (state.error === 'assets' || state.error === 'runtime')) void installer.inspect()
+  }, [directory, installer, state.error])
   useEffect(() => {
     if (!file) return
     const url = URL.createObjectURL(file)
@@ -98,10 +117,20 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     setEditing(false)
   }
 
-  function changeRuntime() {
-    if (status === 'idle') runtime.load(gpu ? 'webgpu' : 'wasm')
-    else runtime.reset()
+  function remove() {
+    runtime.reset()
+    void installer.remove()
   }
+
+  function install() {
+    if (available) {
+      runtime.reset()
+      void installer.install()
+    } else void installer.inspect()
+  }
+
+  const display = phase ?? (status === 'idle' && installed ? 'installed' : status)
+  const amount = total.toLocaleString('en-US') + ' ' + t.bytes
 
   const error = invalid ? 'photo' : state.error
   return (
@@ -144,17 +173,35 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
             <section className="runtime" aria-label="BioCLIP 2">
               <div>
                 <strong>BioCLIP 2 <small className="badge">INT8</small></strong>
-                <p role="status"><span className="indicator" data-status={status} />{t[status]} · {status === 'idle' ? t.size : state.provider.toUpperCase()}
+                <p role="status"><span className="indicator" data-status={display} />{t[display]}
+                  {status !== 'idle' && ' · ' + state.provider.toUpperCase()}
                   {state.loadMs !== undefined && ' · ' + t.loaded + ' ' + seconds(state.loadMs)}
                 </p>
                 {state.fallback && state.loadMs !== undefined && <p>{t.fallback}</p>}
+                {transferring && total > 0 && <>
+                  <progress max={total} value={received} aria-label={t.downloading} />
+                  <p>{received.toLocaleString('en-US')} / {amount}</p>
+                </>}
+                {update && !phase && <p className="badge">{t.update}</p>}
+                {installed && installation.retained === false && <p>{t.eviction}</p>}
+                {import.meta.env.DEV && installed && <p>{t.devOnly}</p>}
+                {installation.error && <p role="alert">
+                  {update && installation.error === 'corrupt' ? t.updateFailed : t[installation.error]}
+                </p>}
               </div>
               {status === 'idle' && <label className="check gpu">
                 <input type="checkbox" checked={gpu} onChange={e => setGpu(e.target.checked)} /> WebGPU
               </label>}
-              <button className={status === 'idle' ? 'button primary' : 'button'} onClick={changeRuntime}>
-                {status === 'idle' ? t.load : busy ? t.cancel : t.reset}
-              </button>
+              {(transferring || busy) && <button className="button"
+                onClick={() => transferring ? installer.cancel() : runtime.reset()}>{t.cancel}</button>}
+              {!busy && !phase && <div className="model-actions">
+                {(!installed || update) && <button className="button primary" onClick={install}>
+                  {installation.error ? t.retry : update ? t.installUpdate : t.install}
+                  {available && ' · ' + amount}
+                </button>}
+                {(installed || installation.stored) &&
+                  <button className="button" onClick={remove}>{t.remove}</button>}
+              </div>}
             </section>
             <label className="check scope">
               <input type="checkbox" checked={includePotential} disabled={busy}
@@ -191,8 +238,8 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                   </button>
                   {crop && <button className="button" disabled={busy} onClick={() => applyCrop()}>{t.original}</button>}
                 </div>}
-                <button className="button primary identify" disabled={!file || !image || status !== 'ready'}
-                  onClick={() => file && runtime.identify(file, includePotential, crop)}>
+                <button className="button primary identify" disabled={!file || !image || busy || !installed || !!phase}
+                  onClick={() => file && runtime.identify(file, includePotential, crop, gpu ? 'webgpu' : 'wasm')}>
                   {status === 'running' ? t.running : t.identify}
                 </button>
               </>}

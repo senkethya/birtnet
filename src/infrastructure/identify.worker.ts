@@ -1,7 +1,7 @@
 import type { Crop } from '../modules/identification/crop'
 import { IdentificationService, type Match } from '../modules/identification/service'
 import { photoTensor } from '../modules/identification/preprocess'
-import { modelBytes, repository } from './assets'
+import { installedAssets } from './assets'
 import { createEncoder, type Provider } from './onnx'
 
 export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean, crop?: Crop }
@@ -15,8 +15,7 @@ let service: IdentificationService | undefined
 async function handle(request: Request): Promise<Response> {
   if (request.type === 'load') {
     if (service) return { type: 'ready' }
-    const data = await repository.load()
-    const bytes = await modelBytes()
+    const { data, bytes } = await installedAssets()
     try {
       service = new IdentificationService(await createEncoder(bytes, request.provider), data)
       return { type: 'ready' }

@@ -57,8 +57,8 @@ if (!built) await server.listen()
 const origin = new URL(server.resolvedUrls.local[0]).origin
 let browser
 try {
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  browser = await chromium.launchPersistentContext('', { channel: 'chrome', viewport: { width: 390, height: 844 } })
+  const page = await browser.newPage()
   page.setDefaultTimeout(260000)
   const errors = []
   const violations = []
@@ -78,16 +78,16 @@ try {
     if (['warning', 'error'].includes(msg.type())) console.error(msg.text().slice(0, 240))
   })
   await page.goto(origin)
-  const load = page.getByRole('button', { name: 'Load model' })
+  const load = page.getByRole('button', { name: /^Install model/ })
   await load.waitFor()
   assert.equal(models, 0)
-  console.log(browser.version(), { built, gpu }, await page.evaluate(() => ({
+  console.log(browser.browser()?.version(), { built, gpu }, await page.evaluate(() => ({
     isolated: crossOriginIsolated, gpu: !!navigator.gpu, width: document.body.scrollWidth,
   })))
   if (gpu) await page.getByRole('checkbox', { name: 'WebGPU' }).check()
   await load.click()
   await page.waitForFunction(() => document.querySelector('[role=alert]') ||
-    document.querySelector('[role=status]')?.innerText.startsWith('Ready'))
+    document.querySelector('[role=status]')?.innerText.startsWith('Installed'))
   console.log(await page.locator('.runtime').innerText())
   const alert = page.getByRole('alert')
   if (await alert.count()) throw Error(await alert.innerText())
@@ -110,18 +110,18 @@ try {
       const tensor = built ? undefined : await comparePixels(page.locator('img'))
       reportParity(tensor, reference[index], names, scores)
     }
-    console.log(names, scores, await page.locator('ol + p').innerText())
+    console.log(await page.locator('.runtime [role=status]').innerText(), names, scores, await page.locator('ol + p').innerText())
   }
   assert.deepEqual(errors, [])
   assert.deepEqual(violations, [])
-  assert.equal(models, gpu && (await page.locator('.runtime').innerText()).includes('unavailable') ? 2 : 1)
+  assert.equal(models, 1)
   console.log({ models, violations })
-  await page.getByRole('button', { name: 'Unload' }).click()
+  await page.getByRole('button', { name: 'Remove model' }).click()
   await load.waitFor()
-  await page.route('**/local-ai/embeddings.json', route => route.fulfill({ json: { corrupt: true } }))
+  await page.route('**/local-ai/embeddings.json?install', route => route.fulfill({ json: { corrupt: true } }))
   await load.click()
-  assert.match(await alert.innerText(), /incompatible/)
-  await load.waitFor()
+  assert.match(await alert.innerText(), /interrupted|damaged/)
+  await page.getByRole('button', { name: /^Retry/ }).waitFor()
 } finally {
   await browser?.close()
   await server.close()

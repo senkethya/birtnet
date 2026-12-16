@@ -31,7 +31,9 @@ eligible, otherwise the first eligible image is used. Missing photos use placeho
 Keep the build local pending [rights clearance](THIRD_PARTY_NOTICES.md).
 
 For **Identify**, run `npm run prepare:ai` to copy the approved local AI assets
-and select **Load model** in the app.
+and follow the [offline installation instructions](docs/research/BETA-02C-Offline-Installation.md).
+Use **Install model** to approve the displayed download. The first **Identify**
+request initializes the model automatically. Use the production build for offline restarts.
 You can identify the full image immediately or select **Crop photo**. Drag any
 corner to resize freely and drag inside the rectangle to move it. With a handle
 focused, arrow keys adjust one original pixel and Shift with an arrow adjusts ten.

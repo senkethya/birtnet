@@ -2,31 +2,26 @@ import { validateRegion } from '../modules/identification/eligibility'
 import { checkUnit, dimensions, type Species, type SpeciesRepository } from '../modules/identification/service'
 import { khmerNames } from '../modules/bird/names'
 
-// Pinned BETA-03A.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
-// so line endings and whitespace do not affect the browser's integrity check.
-const hashes = {
-  'encoder.onnx': 'e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b',
-  'text.f32': '31ed97f9a5f504cb74144a81b1e160e090ea5d8dfe7978c1a69be12442ff94a1',
-  'birds.json': 'b4bfc885c8fd5acac1c49f46ea05750b6183dbb446340f3010b47a8429690604',
-  'dataset.json': 'e1861f1451288e27ca5fccc625e8a8a89e19d3fe6c69454e742df4ffeff4bfbe',
-  'embeddings.json': '2034a721edeaa7867e45a37fa6b042be2737769f04a2dfdc84317012e2d647c8',
-}
+import { active, cacheName, hashes, revision, sha256, source, type Name } from './release'
 
-async function checked(name: keyof typeof hashes): Promise<ArrayBuffer> {
-  const url = new URL(import.meta.env.BASE_URL + 'local-ai/' + name, location.origin)
-  const response = await fetch(url, { mode: 'same-origin', redirect: 'error' })
-  if (!response.ok) throw new Error('Missing ' + name)
+type Read = ReturnType<typeof source>
+
+async function checked(name: Name, read: Read): Promise<ArrayBuffer> {
+  const response = await read(name)
   const data = name.endsWith('.json')
     ? new TextEncoder().encode(JSON.stringify(await response.json())).buffer
     : await response.arrayBuffer()
-  const digest = await crypto.subtle.digest('SHA-256', data)
-  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
-  if (hash !== hashes[name]) throw new Error('Checksum mismatch for ' + name)
+  if (await sha256(data) !== hashes[name]) throw new Error('Checksum mismatch for ' + name)
   return data
 }
 
-export async function modelBytes() {
-  return new Uint8Array(await checked('encoder.onnx'))
+export async function installedAssets() {
+  const cache = await caches.open(cacheName)
+  const release = await active(cache)
+  if (!release) throw new Error('Missing installation')
+  const read = source(cache, release)
+  const data = await repository(read).load()
+  return { data, bytes: new Uint8Array(await checked('encoder.onnx', read)) }
 }
 
 interface Row {
@@ -51,17 +46,18 @@ export function joinRows(catalogue: Species[], rows: Row[]) {
   })
 }
 
-export const repository: SpeciesRepository = {
-  async load() {
+export function repository(read: Read): SpeciesRepository {
+  return { async load() {
     const [birds, dataset, embeddings, binary] = await Promise.all([
-      checked('birds.json'), checked('dataset.json'), checked('embeddings.json'), checked('text.f32'),
+      checked('birds.json', read), checked('dataset.json', read), checked('embeddings.json', read), checked('text.f32', read),
     ])
     // Deserialize only after matching the exact reviewed documents, including all prompt and row data.
     const decoder = new TextDecoder()
     const master = JSON.parse(decoder.decode(birds))
     const release = JSON.parse(decoder.decode(dataset))
     const manifest = JSON.parse(decoder.decode(embeddings))
-    if (manifest.datasetVersion !== release.datasetVersion || master.datasetVersion !== release.datasetVersion ||
+    if (manifest.model !== 'imageomics/bioclip-2' || manifest.revision !== revision ||
+        manifest.datasetVersion !== release.datasetVersion || master.datasetVersion !== release.datasetVersion ||
         manifest.masterSha256 !== release.masterSha256 || manifest.sha256 !== hashes['text.f32'] ||
         manifest.count !== release.speciesCount || manifest.count !== 711 || manifest.dimensions !== dimensions ||
         binary.byteLength !== 711 * dimensions * 4 || manifest.dtype !== 'float32-le') {
@@ -75,5 +71,5 @@ export const repository: SpeciesRepository = {
     for (let i = 0; i < vectors.length; i += dimensions) checkUnit(vectors.subarray(i, i + dimensions))
     const localized = khmerNames(master.names)
     return { species: species.map(bird => ({ ...bird, khmerName: localized.get(bird.id)?.primary })), vectors }
-  },
+  } }
 }

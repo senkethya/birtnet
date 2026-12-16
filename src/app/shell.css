@@ -103,3 +103,10 @@ output { flex-shrink: 0; margin-left: auto; font: var(--small) monospace; white-
   .runtime { gap: var(--lg); }
   .scope { border: none; border-left: 1px solid var(--line); padding: 0 0 0 var(--xl); }
 }
+.runtime { flex-wrap: wrap; }
+.runtime progress { width: 100%; }
+.runtime [role=alert] { margin-block: var(--sm); }
+.runtime .model-actions { display: flex; flex-wrap: wrap; gap: var(--sm); flex: 1 0 100%; }
+.model-actions .button { max-width: 100%; }
+[data-status="installed"] { background: var(--green); }
+[data-status="downloading"], [data-status="verifying"] { background: var(--yellow); }

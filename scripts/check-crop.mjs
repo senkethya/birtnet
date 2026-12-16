@@ -13,8 +13,8 @@ await server.listen()
 const origin = new URL(server.resolvedUrls.local[0]).origin
 let browser
 try {
-  browser = await chromium.launch({ channel: 'chrome' })
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  browser = await chromium.launchPersistentContext('', { channel: 'chrome', viewport: { width: 390, height: 844 }, hasTouch: true })
+  const page = await browser.newPage()
   const session = await page.context().newCDPSession(page)
   const errors = []
   let loads = 0
@@ -142,7 +142,9 @@ try {
     await page.setViewportSize({ width: 390, height: 844 })
     await picker.setInputFiles(file)
     await button('Crop photo').waitFor()
-    await button('Load model').click()
+    await page.getByRole('button', { name: /^Install model/ }).click()
+    await page.locator('[data-status="installed"], [role=alert]').first().waitFor()
+    assert.equal(await page.locator('[role=alert]').count(), 0, await page.locator('.runtime').innerText())
     const results = page.locator('ol li')
     async function identify() {
       await button('Identify').click()

@@ -88,7 +88,12 @@ export class Runtime {
     }
   }
 
-  identify(file: File, includePotential = false, crop?: Crop) {
+  identify(file: File, includePotential = false, crop?: Crop, provider: Provider = 'wasm') {
+    if (this.state.status === 'idle') {
+      this.pending = { type: 'identify', file, includePotential, crop }
+      this.load(provider)
+      return
+    }
     if (this.state.status !== 'ready' || !this.worker) return
     this.pending = { type: 'identify', file, includePotential, crop }
     this.publish({ ...this.state, status: 'running', error: undefined, result: undefined })

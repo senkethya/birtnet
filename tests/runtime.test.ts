@@ -68,3 +68,20 @@ test('asset mismatch stops loading and a hung runtime can retry', () => {
   expect(current().error).toBe('runtime')
   expect(workers[1].terminate).toHaveBeenCalledOnce()
 })
+
+test('first request initializes once, queues its crop and reuses the ready worker', () => {
+  const { runtime, workers, reply } = fixture()
+  const file = new File([], 'first')
+  const crop = { x: 0, y: 17, width: 100, height: 80 }
+  runtime.identify(file, true, crop)
+  runtime.identify(new File([], 'duplicate'))
+  expect(workers).toHaveLength(1)
+  expect(workers[0].postMessage).toHaveBeenCalledOnce()
+  reply({ type: 'ready' })
+  expect(workers[0].postMessage).toHaveBeenLastCalledWith({ type: 'identify', file, includePotential: true, crop })
+  reply({ type: 'result', matches: [], inferenceMs: 10, totalMs: 20 })
+  runtime.identify(file)
+  expect(workers).toHaveLength(1)
+  expect(workers[0].postMessage).toHaveBeenCalledTimes(3)
+  runtime.reset()
+})
