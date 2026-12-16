@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { validateResearch } from '../src/infrastructure/research'
-import { displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
+import { aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
 import { rank, rankCandidates, type Species } from '../src/modules/identification/service'
 import type { Bird } from '../src/modules/bird/catalogue'
 
 const scores: Scores = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map((taxonomy, i) => ({
-  id: String(i), taxonomy, original: i + 1, covered: i !== 1, referenceId: null,
+  id: String(i), taxonomy, original: i + 1, covered: i !== 1, referenceId: null, analysis: null,
   characteristic: i === 1 ? null : i / 5, reference: i === 1 ? null : -i / 5,
 }))
 
@@ -22,13 +22,24 @@ test('only covered slots move, zero is available and a perfect outsider stays ou
   }
 })
 
-const folder = 'tools/ai/outputs/ai-a03-1/'
+test('three scores distinguish centroid normalization from averaging', () => {
+  const q = Float32Array.of(1, 0)
+  const refs = [q, Float32Array.of(0, 1), Float32Array.of(0, -1)]
+    .map((vector, index) => ({ vector, index, referenceId: String(index) }))
+  const result = aggregate(q, refs)
+  expect(result.prototype).toBeCloseTo(1)
+  expect(result.maximum).toBe(1)
+  expect(result.mean).toBeCloseTo(1 / 3)
+  expect(() => aggregate(q, refs.slice(1))).toThrow()
+})
+
+const folder = 'tools/ai/outputs/ai-a03-2/'
 const asset = folder + 'private/vectors.json'
 function json(path: string) {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
-test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and seven configurations', async () => {
+test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and 22 configurations', async () => {
   const master = json('public/local-ai/birds.json')
   const manifest = json('public/local-ai/embeddings.json')
   const birds = new Map<string, Species>(master.species.map((b: Species) => [b.id, b]))
@@ -51,6 +62,17 @@ test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and seven
     for (const r of base.filter(r => r.covered)) {
       expect(r.reference).toBeCloseTo(c.diagnostic[r.id], 7)
       if (r.original <= 10) expect(r.characteristic).toBeCloseTo(c.evidence.characteristic[r.id], 7)
+    }
+    for (const method of ['prototype', 'maximum', 'mean'] as const) {
+      for (const weight of [10, 25, 50, 75, 100]) {
+        const rows = rerank(base, 'three', 10, weight / 100, method)
+        const saved = c.results[method + '-' + weight]
+        expect(rows.map(r => r.id)).toEqual([...saved.final, ...c.order.slice(10)])
+        for (const r of rows.filter(r => r.covered)) {
+          expect(r.three).toBeCloseTo(c.three[r.id][method], 10)
+          if (r.shortlist) expect(r.combined).toBeCloseTo(saved.combined[r.id], 10)
+        }
+      }
     }
     for (const [i, label] of ['baseline', 'V02', 'E01', 'E02', 'E03', 'E04', 'E05'].entries()) {
       const rows = rerank(base, i === 0 ? 'taxonomy' : i === 1 ? 'characteristic' : 'reference',

@@ -1,11 +1,11 @@
 import region from '../../data/occurrence/cambodia.json'
 import type { Bird } from '../modules/bird/catalogue'
-import type { Profile } from '../modules/identification/research'
+import type { Profile, Reference } from '../modules/identification/research'
 import { checkUnit, dimensions } from '../modules/identification/service'
 import { hashes, revision, sha256 } from './release'
 import { catalogue } from './catalogue'
 
-const checksum = '2a23f71cadc3f1fa29bcbdf83e8f64b462a5afd7e0ccf59e27d8a5d236211f1e'
+const checksum = '3ece972a7f5a07767c70b70c95afc4d27fafcf0cf807245d754b47b318059fdf'
 
 function vector(encoded: string) {
   const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0))
@@ -17,15 +17,15 @@ function vector(encoded: string) {
 }
 
 interface Bundle {
-  meta: Record<'version' | 'model' | 'revision' | 'encoder' | 'embeddings' | 'master' | 'dataset' | 'split', string>
-  rows: (Omit<Profile, 'characteristic' | 'reference'> & { characteristic: string, reference: string })[]
+  meta: Record<'version' | 'selection' | 'model' | 'revision' | 'encoder' | 'embeddings' | 'master' | 'dataset' | 'split', string>
+  rows: (Omit<Profile, 'characteristic' | 'references'> & { characteristic: string, references: Reference<string>[] })[]
 }
 
 export async function validateResearch(bytes: ArrayBuffer, birds: Bird[]) {
   if (await sha256(bytes) !== checksum) throw Error('Unexpected research package')
   const { meta, rows }: Bundle = JSON.parse(new TextDecoder().decode(bytes))
   const byId = new Map(birds.map(b => [b.id, b]))
-  if (meta.version !== 'AI-A03.1.1' || meta.model !== 'imageomics/bioclip-2' ||
+  if (meta.version !== 'AI-A03.2' || meta.model !== 'imageomics/bioclip-2' ||
       meta.revision !== revision || meta.encoder !== hashes['encoder.onnx'] ||
       meta.embeddings !== hashes['text.f32'] || meta.master !== region.masterSha256 ||
       meta.dataset !== '0.2.2' || byId.size !== 711 || rows.length !== 6 ||
@@ -35,10 +35,13 @@ export async function validateResearch(bytes: ArrayBuffer, birds: Bird[]) {
   const profiles = new Map<string, Profile>()
   for (const row of rows) {
     if (profiles.has(row.id) || !region.verifiedRecorded.includes(row.id) ||
-        byId.get(row.id)?.scientificName !== row.scientificName || !/^[a-f0-9]{64}$/.test(row.referenceId)) {
+        byId.get(row.id)?.scientificName !== row.scientificName || row.references.length !== 3 ||
+        new Set(row.references.map(r => r.referenceId)).size !== 3 ||
+        row.references.some(r => !/^[a-f0-9]{64}$/.test(r.referenceId))) {
       throw Error('Invalid research identity')
     }
-    profiles.set(row.id, { ...row, characteristic: vector(row.characteristic), reference: vector(row.reference) })
+    const references = row.references.map(r => ({ ...r, vector: vector(r.vector) }))
+    profiles.set(row.id, { ...row, characteristic: vector(row.characteristic), references })
   }
   return { meta: { ...meta, checksum }, profiles, birds, byId }
 }
@@ -53,7 +56,7 @@ export type ResearchData = Awaited<ReturnType<typeof loadResearch>>
 
 export async function downloadCase(file: File, record: object) {
   const photoSha256 = await sha256(await file.arrayBuffer())
-  const json = JSON.stringify({ schemaVersion: 1, timestamp: new Date().toISOString(), photoSha256, ...record }, null, 2)
+  const json = JSON.stringify({ schemaVersion: 2, timestamp: new Date().toISOString(), photoSha256, ...record }, null, 2)
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
   link.download = 'birdnet-case-' + photoSha256.slice(0, 12) + '.json'
@@ -65,12 +68,12 @@ const weightKey = 'birdnet.research.weights'
 export function readWeights() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(weightKey) ?? '{}')
-    const { characteristic, reference } = saved
-    if ([characteristic, reference].every(n => Number.isInteger(n) && n >= 0 && n <= 100)) {
-      return { characteristic: Number(characteristic), reference: Number(reference) }
+    const { characteristic, reference, three = 75 } = saved
+    if ([characteristic, reference, three].every(n => Number.isInteger(n) && n >= 0 && n <= 100)) {
+      return { characteristic: Number(characteristic), reference: Number(reference), three: Number(three) }
     }
   } catch { /* Storage may be disabled. Keep the page defaults. */ }
-  return { characteristic: 50, reference: 75 }
+  return { characteristic: 50, reference: 75, three: 75 }
 }
 
 export function rememberWeights(weights: ReturnType<typeof readWeights>) {

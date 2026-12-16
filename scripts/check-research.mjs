@@ -6,7 +6,7 @@ import console from 'node:console'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
-const root = 'tools/ai/outputs/ai-a03-1/'
+const root = 'tools/ai/outputs/ai-a03-2/'
 const fixture = JSON.parse(readFileSync(root + 'run-1/cases.json')).cases.find(c => c.photo.index === 38)
 const query = JSON.parse(readFileSync(root + 'private/queries.json'))[fixture.photo.sha256]
 const server = await createServer({ server: { host: '127.0.0.1', port: 5192, watch: null } })
@@ -48,10 +48,10 @@ try {
     const { profiles } = await loadResearch()
     const image = new Float32Array(Uint8Array.from(atob(query), c => c.charCodeAt(0)).buffer)
     const scores = measure(fixture.order.map(id => ({ id, score: fixture.taxonomy[id] })), image, profiles)
-    return [['characteristic', .5], ['reference', .75]].map(([method, w]) =>
-      rerank(scores, method, 10, w).slice(0, 10).map(r => r.id))
+    return [['characteristic', .5], ['reference', .75], ...['prototype', 'maximum', 'mean'].map(m => ['three', .75, m])]
+      .map(([method, w, m]) => rerank(scores, method, 10, w, m).slice(0, 10).map(r => r.id))
   }, { query, fixture })
-  assert.deepEqual(parity, [fixture.results.V02.final, fixture.results.E04.final])
+  assert.deepEqual(parity, ['V02', 'E04', 'prototype-75', 'maximum-75', 'mean-75'].map(k => fixture.results[k].final))
   console.log('Browser fixture parity passed')
   await page.getByRole('button', { name: /^Install model/ }).click()
   await page.getByText(/^Installed/).first().waitFor({ timeout: 240000 })
@@ -78,7 +78,7 @@ try {
   await page.locator('.inspect').filter({ hasText: 'Blue Pitta' }).click()
   await page.locator('.investigation img').scrollIntoViewIfNeeded()
   await page.waitForFunction(() => document.querySelector('.investigation img')?.naturalWidth > 0)
-  await page.locator('summary').click()
+  await page.getByText('Characteristics · V02').click()
   await page.locator('.inspect').filter({ hasText: 'Rufous-headed Robin' }).click()
   await page.getByText('Reference preview unavailable').waitFor()
   assert.equal(await page.locator('.investigation img').count(), 0)
@@ -105,6 +105,28 @@ try {
   assert.equal(record.notes, 'Local case')
   assert.equal(record.candidates.length, 623)
   assert.equal(record.activeWeightPercent, 75)
+  assert.equal(record.referenceCount, 1)
+  await controls.first().selectOption('three')
+  await slider.press('ArrowLeft')
+  await page.locator('.inspect').filter({ hasText: 'Blue Pitta' }).click()
+  const selector = page.getByLabel('Reference representation')
+  await page.locator('.lab-references').scrollIntoViewIfNeeded()
+  await page.waitForFunction(() => [...document.querySelectorAll('.lab-references img')].filter(i => i.naturalWidth).length === 3)
+  for (const rep of ['prototype', 'maximum', 'mean']) {
+    await selector.selectOption(rep)
+    const pending = page.waitForEvent('download')
+    await page.getByText('Export JSON').click()
+    const three = JSON.parse(readFileSync(await (await pending).path()))
+    assert.equal(three.referenceCount, 3)
+    assert.equal(three.representation, rep)
+    assert.equal(three.activeWeightPercent, 74)
+    const row = three.candidates.find(r => r.id === fixture.expected)
+    assert.equal(row.analysis.individual.length, 3)
+    assert.equal(row.analysis.individual[0].score, row.reference)
+    assert.equal(row.three, row.analysis[rep])
+    assert.equal(row.taxonomy, record.candidates.find(r => r.id === row.id).taxonomy)
+  }
+  console.log('Three representations, previews and exports passed')
   const outsider = record.candidates.find(row => !row.shortlist)
   const outsiderName = await page.evaluate(async id => {
     const { loadResearch } = await import('/src/infrastructure/research.ts')

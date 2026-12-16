@@ -22,7 +22,7 @@ export default defineConfig({
           return
         }
         try {
-          const data = await readFile('tools/ai/outputs/ai-a03-1/private/' + file)
+          const data = await readFile('tools/ai/outputs/ai-a03-2/private/' + file)
           response.setHeader('Cache-Control', 'no-store')
           response.setHeader('Content-Type', file.endsWith('.json') ? 'application/json' : 'image/webp')
           response.end(data)

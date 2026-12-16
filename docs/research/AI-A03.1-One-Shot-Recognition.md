@@ -27,11 +27,27 @@ Split SHA-256 `38deb42758e34c71c26a6220aac94ace76408bcebb66af7f040213755622c82a`
 | One-shot E03 50% | 73.5% | 95.9% | 98.0% | 0.8433 | 15 | 0 | 0 / 0 |
 | One-shot E04 75% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
 | One-shot E05 100% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
-| BioCLIP + three-shot | Future | Future | Future | — | — | — | — |
+| Three-shot V01 prototype 10% | 65.3% | 87.8% | 95.9% | 0.7710 | 11 | 0 | 1 / 0 |
+| Three-shot V01 prototype 25% | 69.4% | 91.8% | 98.0% | 0.8038 | 13 | 0 | 0 / 0 |
+| Three-shot V01 prototype 50% | 75.5% | 95.9% | 98.0% | 0.8535 | 16 | 0 | 0 / 0 |
+| Three-shot V01 prototype 75% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
+| Three-shot V01 prototype 100% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
+| Three-shot V02 max 10% | 63.3% | 89.8% | 95.9% | 0.7659 | 10 | 0 | 1 / 0 |
+| Three-shot V02 max 25% | 73.5% | 91.8% | 98.0% | 0.8345 | 15 | 0 | 0 / 0 |
+| Three-shot V02 max 50% | 75.5% | 95.9% | 98.0% | 0.8569 | 16 | 0 | 0 / 0 |
+| Three-shot V02 max 75% | 77.6% | 98.0% | 98.0% | 0.8722 | 17 | 0 | 0 / 0 |
+| Three-shot V02 max 100% | 77.6% | 98.0% | 98.0% | 0.8722 | 17 | 0 | 0 / 0 |
+| Three-shot V03 mean 10% | 65.3% | 87.8% | 95.9% | 0.7710 | 11 | 0 | 1 / 0 |
+| Three-shot V03 mean 25% | 67.3% | 89.8% | 95.9% | 0.7863 | 12 | 0 | 0 / 0 |
+| Three-shot V03 mean 50% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
+| Three-shot V03 mean 75% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
+| Three-shot V03 mean 100% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
 | BioCLIP + five-shot | Future | Future | Future | — | — | — | — |
 | BioCLIP → Characteristics → Few-shot | Future | Future | Future | — | — | — | — |
 | BioCLIP → Few-shot → Characteristics | Future | Future | Future | — | — | — | — |
 | BioCLIP + joint characteristic and image scoring | Future | Future | Future | — | — | — | — |
+
+See [AI-A03.2](AI-A03.2-Three-Shot-Recognition.md) for the frozen three-shot choices, paired differences and per-species results.
 
 ### Per-species accuracy
 
@@ -100,7 +116,7 @@ S = (1 - w) * B + w * R
 final = stage.rerank(initial, taxonomy, reference_scores, w)
 ```
 
-Future three- and five-shot tests can preselect additional pool members without changing queries, then compare a normalized centroid (sum vectors and divide by its norm) against individual prototypes. Several frames of one bird may add little variety. Keep image-only, characteristics-first, image-first and joint experiments separate. Two 50% blends give 0.25B + 0.25C + 0.50R with characteristics first and 0.25B + 0.50C + 0.25R with images first. Match effective coefficients and candidate access before attributing differences to order. With fixed candidates and equal coefficients, pure linear blends are identical apart from rounding. No hybrid was run.
+Future five-shot tests can preselect additional pool members without changing queries, then compare a normalized centroid (sum vectors and divide by its norm) against individual prototypes. Several frames of one bird may add little variety. Keep image-only, characteristics-first, image-first and joint experiments separate. Two 50% blends give 0.25B + 0.25C + 0.50R with characteristics first and 0.25B + 0.50C + 0.25R with images first. Match effective coefficients and candidate access before attributing differences to order. With fixed candidates and equal coefficients, pure linear blends are identical apart from rounding. No hybrid was run.
 
 ## Local replay
 

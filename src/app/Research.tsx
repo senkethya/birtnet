@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { readWeights, rememberWeights, downloadCase, loadResearch, type ResearchData } from '../infrastructure/research'
 import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
 import type { Crop } from '../modules/identification/crop'
-import { counts, displayRows, measure, rerank, type Column, type Method, type Prediction } from '../modules/identification/research'
+import { counts, displayRows, measure, rerank, type Column, type Method, type Prediction, type Representation } from '../modules/identification/research'
 import { BirdNames } from '../shared/BirdNames'
 import { BirdSummary } from './BirdSummary'
 import type { State } from './runtime'
@@ -12,6 +12,8 @@ type Language = 'en' | 'km'
 const copy = {
   en: {
     method: 'Method', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
+    three: 'Three-shot', representation: 'Reference representation', prototype: 'Normalized mean prototype',
+    maximum: 'Maximum similarity', mean: 'Mean similarity', photo: 'Reference photo',
     weight: 'Enhancement weight', retrieval: 'Retrieve', display: 'Display', all: 'All', top: 'Top',
     original: 'Original', enhanced: 'Enhanced', movement: 'Move', combined: 'Combined', species: 'Species',
     covered: 'Coverage', shortlist: 'Shortlist', yes: 'Yes', no: 'No', changed: 'First choice changed',
@@ -27,6 +29,8 @@ const copy = {
   },
   km: {
     method: 'វិធីសាស្ត្រ', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
+    three: 'រូបយោងបី', representation: 'វិធីបញ្ចូលរូបយោង', prototype: 'វ៉ិចទ័រមធ្យមប្រវែងមួយ',
+    maximum: 'ភាពស្រដៀងអតិបរមា', mean: 'ភាពស្រដៀងមធ្យម', photo: 'រូបយោង',
     weight: 'ទម្ងន់បន្ថែម', retrieval: 'ទាញយក', display: 'បង្ហាញ', all: 'ទាំងអស់', top: 'កំពូល',
     original: 'ដើម', enhanced: 'ក្រោយកែ', movement: 'បម្រែបម្រួល', combined: 'ពិន្ទុរួម', species: 'ប្រភេទ',
     covered: 'មានទិន្នន័យ', shortlist: 'បញ្ជីខ្លី', yes: 'បាទ/ចាស', no: 'ទេ', changed: 'ជម្រើសដំបូងបានផ្លាស់ប្តូរ',
@@ -42,7 +46,11 @@ const copy = {
   },
 }
 type Labels = typeof copy.en
-const columns: Column[] = ['original', 'enhanced', 'taxonomy', 'characteristic', 'reference', 'combined', 'movement']
+const standard: Column[] = ['original', 'enhanced', 'taxonomy', 'characteristic', 'reference', 'combined', 'movement']
+
+function columnsFor(rows: Prediction[]): Column[] {
+  return rows.some(r => r.three !== null) ? [...standard.slice(0, 5), 'three', 'combined', 'movement'] : standard
+}
 
 function value(row: Prediction, column: Column) {
   const n = row[column]
@@ -53,13 +61,14 @@ function value(row: Prediction, column: Column) {
 
 function Preview({ id, t }: { id?: string, t: Labels }) {
   const [failed, setFailed] = useState(false)
-  return id && !failed ? <img loading="lazy" src={'/_research/' + id + '.webp'} alt={t.reference}
+  return id && !failed ? <img loading="lazy" src={'/_research/' + id + '.webp'} alt={t.photo}
     onError={() => setFailed(true)} /> : <p>{t.missing}</p>
 }
 
 function Investigation({ bird, data, rows, t, selected = false }: {
   bird: Bird, data: ResearchData, rows: Prediction[], t: Labels, selected?: boolean
 }) {
+  const columns = columnsFor(rows)
   const row = rows.find(r => r.id === bird.id)
   const profile = data.profiles.get(bird.id)
   return <div className="investigation">
@@ -70,9 +79,16 @@ function Investigation({ bird, data, rows, t, selected = false }: {
       {!row.shortlist && <p>{t.outside}</p>}
     </> : <p>{t.excluded}</p>}
     {selected && <>
-      <Preview key={bird.id} id={profile?.referenceId} t={t} />
+      {row?.analysis ? <div className="lab-references">
+        {row.analysis.individual.slice(0, row.three === null ? 1 : 3).map(ref =>
+          <figure key={ref.referenceId}>
+            <Preview id={ref.referenceId} t={t} />
+            <figcaption>{t.photo} #{ref.index} · <strong>{ref.score.toFixed(5)}</strong>
+              <details><summary>SHA-256</summary>{ref.referenceId}</details>
+            </figcaption>
+          </figure>)}
+      </div> : <p>{t.missing}</p>}
       {profile && <>
-        <p>{t.reference} #{profile.index} · SHA-256 {profile.referenceId}</p>
         <details><summary>{t.characteristic} · V02</summary>
           {Object.entries(profile.descriptions).map(([group, lines]) =>
             <div key={group}><strong>{t[group as keyof Labels]}</strong><p lang="en">{lines.join(' ')}</p></div>)}
@@ -86,12 +102,14 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
   rows: Prediction[], data: ResearchData, display: number, t: Labels, selected: string, select: (id: string) => void
 }) {
   const [sort, setSort] = useState<{ key: Column, asc: boolean }>({ key: 'enhanced', asc: true })
-  const visible = displayRows(rows, display, sort.key, sort.asc)
+  const columns = columnsFor(rows)
+  const current = columns.includes(sort.key) ? sort : { key: 'enhanced' as const, asc: true }
+  const visible = displayRows(rows, display, current.key, current.asc)
   function heading(key: Column) {
-    const active = sort.key === key
-    return <th key={key} aria-sort={active ? (sort.asc ? 'ascending' : 'descending') : undefined}>
-      <button onClick={() => setSort({ key, asc: active ? !sort.asc : key === 'original' || key === 'enhanced' })}>
-        {t[key]} {active ? sort.asc ? '↑' : '↓' : '↕'}
+    const active = current.key === key
+    return <th key={key} aria-sort={active ? (current.asc ? 'ascending' : 'descending') : undefined}>
+      <button onClick={() => setSort({ key, asc: active ? !current.asc : key === 'original' || key === 'enhanced' })}>
+        {t[key]} {active ? current.asc ? '↑' : '↓' : '↕'}
       </button>
     </th>
   }
@@ -157,6 +175,7 @@ export default function Research({ file, crop, result, language }: Props) {
   const [data, setData] = useState<ResearchData>()
   const [failed, setFailed] = useState(false)
   const [method, setMethod] = useState<Method>('characteristic')
+  const [representation, setRepresentation] = useState<Representation>('prototype')
   const [weights, setWeights] = useState(readWeights)
   const [k, setK] = useState(20)
   const [display, setDisplay] = useState(50)
@@ -173,9 +192,9 @@ export default function Research({ file, crop, result, language }: Props) {
   const experiment = useMemo(() => {
     if (!scores) return
     const start = performance.now()
-    const rows = rerank(scores, method, k, weight / 100)
+    const rows = rerank(scores, method, k, weight / 100, representation)
     return { rows, ms: performance.now() - start }
-  }, [scores, method, k, weight])
+  }, [scores, method, k, weight, representation])
   if (failed) return <p role="alert">{t.setup}</p>
   if (!data) return <p role="status">{t.loading}</p>
   const rows = experiment?.rows
@@ -193,6 +212,8 @@ export default function Research({ file, crop, result, language }: Props) {
   async function save(expected: string | null, notes: string, conditions: string) {
     if (!file || !rows || !data) throw Error('Missing result')
     await downloadCase(file, { assets: data.meta, crop: crop ?? null, method, retrieval: k,
+      referenceCount: method === 'three' ? 3 : method === 'reference' ? 1 : 0,
+      representation: method === 'three' ? representation : null,
       weightsPercent: weights, activeWeightPercent: weight, expectedSpeciesId: expected,
       expectedEligible: expected ? rows.some(row => row.id === expected) : null,
       notes, conditions, candidates: rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
@@ -205,10 +226,18 @@ export default function Research({ file, crop, result, language }: Props) {
           <option value="taxonomy">{t.taxonomy}</option>
           <option value="characteristic">{t.characteristic}</option>
           <option value="reference">{t.reference}</option>
+          <option value="three">{t.three}</option>
         </select></label>
         {count(t.retrieval, k, setK)}
         {count(t.display, display, setDisplay)}
       </div>
+      {method === 'three' && <label>{t.representation}
+        <select className="input" value={representation} onChange={e => setRepresentation(e.target.value as Representation)}>
+          <option value="prototype">{t.prototype}</option>
+          <option value="maximum">{t.maximum}</option>
+          <option value="mean">{t.mean}</option>
+        </select>
+      </label>}
       {method !== 'taxonomy' && <label>{t.weight} · {weight}%
         <input type="range" min="0" max="100" value={weight}
           onChange={e => setWeights({ ...weights, [method]: Number(e.target.value) })} />
