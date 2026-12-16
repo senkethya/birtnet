@@ -34,6 +34,9 @@ export class Runtime {
 
   private send(request: Request) {
     this.timer = window.setTimeout(() => this.failed(), 120000)
+    if (import.meta.env.DEV && request.type === 'identify' && window.location?.pathname === '/research/identify') {
+      request.research = true
+    }
     this.worker!.postMessage(request)
   }
 

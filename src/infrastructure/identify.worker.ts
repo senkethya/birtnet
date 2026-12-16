@@ -4,10 +4,10 @@ import { photoTensor } from '../modules/identification/preprocess'
 import { installedAssets } from './assets'
 import { createEncoder, type Provider } from './onnx'
 
-export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean, crop?: Crop }
+export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean, crop?: Crop, research?: boolean }
 export type Response =
   | { type: 'ready' }
-  | { type: 'result', matches: Match[], inferenceMs: number, totalMs: number }
+  | { type: 'result', matches: Match[], image?: Float32Array, inferenceMs: number, totalMs: number }
   | { type: 'error', reason: 'assets' | 'runtime' | 'photo' }
 
 let service: IdentificationService | undefined
@@ -27,7 +27,7 @@ async function handle(request: Request): Promise<Response> {
   const pixels = await photoTensor(request.file, request.crop)
   if (!service) return { type: 'error', reason: 'runtime' }
   try {
-    const result = await service.identify(pixels, request.includePotential)
+    const result = await service.identify(pixels, request.includePotential, import.meta.env.DEV && request.research)
     return { type: 'result', ...result, totalMs: performance.now() - start }
   } catch {
     return { type: 'error', reason: 'runtime' }

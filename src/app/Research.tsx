@@ -1,0 +1,233 @@
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { readWeights, rememberWeights, downloadCase, loadResearch, type ResearchData } from '../infrastructure/research'
+import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
+import type { Crop } from '../modules/identification/crop'
+import { counts, displayRows, measure, rerank, type Column, type Method, type Prediction } from '../modules/identification/research'
+import { BirdNames } from '../shared/BirdNames'
+import { BirdSummary } from './BirdSummary'
+import type { State } from './runtime'
+import './research.css'
+
+type Language = 'en' | 'km'
+const copy = {
+  en: {
+    method: 'Method', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
+    weight: 'Enhancement weight', retrieval: 'Retrieve', display: 'Display', all: 'All', top: 'Top',
+    original: 'Original', enhanced: 'Enhanced', movement: 'Move', combined: 'Combined', species: 'Species',
+    covered: 'Coverage', shortlist: 'Shortlist', yes: 'Yes', no: 'No', changed: 'First choice changed',
+    eligible: 'Eligible', inference: 'Inference', timing: 'Reranking', expected: 'Expected species',
+    selected: 'Selected species', search: 'Search all 711 species', clear: 'Clear', notes: 'Research notes',
+    conditions: 'Plumage or photo conditions', save: 'Export JSON', failure: 'Unable to export this case.',
+    missing: 'Reference preview unavailable', excluded: 'Excluded by the default identification policy. No rank.',
+    outside: 'Outside the shortlist. Reranking cannot move this species.', predictions: 'Prediction comparison',
+    help: 'Cosine similarity · — means unavailable. Only covered shortlist positions can move. Combined scores do not determine global order.',
+    ready: 'Ready for a photo', cached: 'Scores cached', profiles: 'Research species',
+    setup: 'Check the local catalogue and run a03_ui.py, then reload.', loading: 'Checking research assets…',
+    general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
+  },
+  km: {
+    method: 'វិធីសាស្ត្រ', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
+    weight: 'ទម្ងន់បន្ថែម', retrieval: 'ទាញយក', display: 'បង្ហាញ', all: 'ទាំងអស់', top: 'កំពូល',
+    original: 'ដើម', enhanced: 'ក្រោយកែ', movement: 'បម្រែបម្រួល', combined: 'ពិន្ទុរួម', species: 'ប្រភេទ',
+    covered: 'មានទិន្នន័យ', shortlist: 'បញ្ជីខ្លី', yes: 'បាទ/ចាស', no: 'ទេ', changed: 'ជម្រើសដំបូងបានផ្លាស់ប្តូរ',
+    eligible: 'មានសិទ្ធិ', inference: 'ពេលវិភាគ', timing: 'ពេលរៀបចំណាត់ថ្នាក់', expected: 'ប្រភេទរំពឹងទុក',
+    selected: 'ប្រភេទដែលបានជ្រើស', search: 'ស្វែងរកទាំង ៧១១ ប្រភេទ', clear: 'សម្អាត', notes: 'កំណត់ត្រាស្រាវជ្រាវ',
+    conditions: 'សម្បុររោម ឬលក្ខខណ្ឌរូបថត', save: 'នាំចេញ JSON', failure: 'មិនអាចនាំចេញបានទេ។',
+    missing: 'គ្មានរូបយោង', excluded: 'មិនស្ថិតក្នុងបញ្ជីកំណត់។ គ្មានចំណាត់ថ្នាក់។',
+    outside: 'នៅក្រៅបញ្ជីខ្លី។ មិនអាចផ្លាស់ប្តូរចំណាត់ថ្នាក់បានទេ។', predictions: 'ប្រៀបធៀបលទ្ធផល',
+    help: 'ភាពស្រដៀងកូស៊ីនុស · — គ្មានទិន្នន័យ។ ផ្លាស់ប្ដូរតែប្រភេទមានទិន្នន័យក្នុងបញ្ជីខ្លី។ ពិន្ទុរួមមិនកំណត់លំដាប់ទាំងមូលទេ។',
+    ready: 'រង់ចាំរូបថត', cached: 'រក្សាពិន្ទុរួច', profiles: 'ប្រភេទស្រាវជ្រាវ',
+    setup: 'ពិនិត្យបញ្ជី និងដំណើរការ a03_ui.py រួចផ្ទុកឡើងវិញ។', loading: 'កំពុងពិនិត្យទិន្នន័យ…',
+    general: 'ទូទៅ', male: 'ឈ្មោល', female: 'ញី', juvenile: 'មិនទាន់ពេញវ័យ', none: 'រកមិនឃើញ',
+  },
+}
+type Labels = typeof copy.en
+const columns: Column[] = ['original', 'enhanced', 'taxonomy', 'characteristic', 'reference', 'combined', 'movement']
+
+function value(row: Prediction, column: Column) {
+  const n = row[column]
+  if (n === null) return '—'
+  if (column === 'movement') return n > 0 ? '+' + n : n
+  return column === 'original' || column === 'enhanced' ? n : n.toFixed(5)
+}
+
+function Preview({ id, t }: { id?: string, t: Labels }) {
+  const [failed, setFailed] = useState(false)
+  return id && !failed ? <img loading="lazy" src={'/_research/' + id + '.webp'} alt={t.reference}
+    onError={() => setFailed(true)} /> : <p>{t.missing}</p>
+}
+
+function Investigation({ bird, data, rows, t, selected = false }: {
+  bird: Bird, data: ResearchData, rows: Prediction[], t: Labels, selected?: boolean
+}) {
+  const row = rows.find(r => r.id === bird.id)
+  const profile = data.profiles.get(bird.id)
+  return <div className="investigation">
+    <BirdNames bird={bird} />
+    {row ? <>
+      <p>{t.eligible} · {t.shortlist} {row.shortlist ? t.yes : t.no} · {t.covered} {row.covered ? t.yes : t.no}</p>
+      <dl>{columns.map(col => <div key={col}><dt>{t[col]}</dt><dd>{value(row, col)}</dd></div>)}</dl>
+      {!row.shortlist && <p>{t.outside}</p>}
+    </> : <p>{t.excluded}</p>}
+    {selected && <>
+      <Preview key={bird.id} id={profile?.referenceId} t={t} />
+      {profile && <>
+        <p>{t.reference} #{profile.index} · SHA-256 {profile.referenceId}</p>
+        <details><summary>{t.characteristic} · V02</summary>
+          {Object.entries(profile.descriptions).map(([group, lines]) =>
+            <div key={group}><strong>{t[group as keyof Labels]}</strong><p lang="en">{lines.join(' ')}</p></div>)}
+        </details>
+      </>}
+    </>}
+  </div>
+}
+
+const Comparison = memo(function Comparison({ rows, data, display, t, selected, select }: {
+  rows: Prediction[], data: ResearchData, display: number, t: Labels, selected: string, select: (id: string) => void
+}) {
+  const [sort, setSort] = useState<{ key: Column, asc: boolean }>({ key: 'enhanced', asc: true })
+  const visible = displayRows(rows, display, sort.key, sort.asc)
+  function heading(key: Column) {
+    const active = sort.key === key
+    return <th key={key} aria-sort={active ? (sort.asc ? 'ascending' : 'descending') : undefined}>
+      <button onClick={() => setSort({ key, asc: active ? !sort.asc : key === 'original' || key === 'enhanced' })}>
+        {t[key]} {active ? sort.asc ? '↑' : '↓' : '↕'}
+      </button>
+    </th>
+  }
+  return <section className="lab-table">
+    <h2>{t.predictions} · {visible.length} / {rows.length}</h2>
+    <p>{t.help}</p>
+    <div className="table-scroll" tabIndex={0}>
+      <table aria-label={t.predictions}>
+        <thead><tr>{columns.slice(0, 2).map(heading)}<th>{t.species}</th>{columns.slice(2).map(heading)}
+          <th>{t.covered}</th><th>{t.shortlist}</th></tr></thead>
+        <tbody>{visible.map(row => {
+          const bird = data.byId.get(row.id)!
+          return <tr key={row.id} data-selected={selected === row.id}>
+            <td>{row.original}</td><td>{row.enhanced}</td>
+            <td><button className="inspect" aria-pressed={selected === row.id} onClick={() => select(row.id)}>
+              <BirdSummary bird={bird}><BirdNames bird={bird} /></BirdSummary>
+            </button></td>
+            {columns.slice(2).map(key => <td key={key}>{value(row, key)}</td>)}
+            <td>{row.covered ? t.yes : t.no}</td><td>{row.shortlist ? t.yes : t.no}</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </div>
+  </section>
+})
+
+function CaseForm({ data, rows, t, save }: {
+  data: ResearchData, rows: Prediction[], t: Labels,
+  save: (expected: string | null, notes: string, conditions: string) => Promise<void>
+}) {
+  const [query, setQuery] = useState('')
+  const [expected, setExpected] = useState<Bird>()
+  const [notes, setNotes] = useState('')
+  const [conditions, setConditions] = useState('')
+  const [error, setError] = useState(false)
+  const matches = useMemo(() => query.trim() ? findBirds(data.birds, { ...initialFilters, query }) : [], [data, query])
+  async function submit() {
+    setError(false)
+    try { await save(expected?.id ?? null, notes, conditions) } catch { setError(true) }
+  }
+  return <section>
+    <h2>{t.expected}</h2>
+    {expected ? <>
+      <button className="button" onClick={() => setExpected(undefined)}>{t.clear}</button>
+      <Investigation bird={expected} rows={rows} data={data} t={t} />
+    </> : <>
+      <input type="search" className="input" aria-label={t.search} placeholder={t.search} value={query}
+        onChange={e => setQuery(e.target.value)} />
+      {query && <div className="lab-search">{matches.length ? matches.map(b =>
+        <button key={b.id} onClick={() => { setExpected(b); setQuery('') }}><BirdNames bird={b} /></button>) : t.none}</div>}
+    </>}
+    <label>{t.conditions}<input className="input" value={conditions} onChange={e => setConditions(e.target.value)} /></label>
+    <label>{t.notes}<textarea className="input" rows={2} value={notes} onChange={e => setNotes(e.target.value)} /></label>
+    <button className="button primary" onClick={submit}>{t.save}</button>
+    {error && <p role="alert">{t.failure}</p>}
+  </section>
+}
+
+interface Props { file?: File, crop?: Crop, result?: State['result'], language: Language }
+
+export default function Research({ file, crop, result, language }: Props) {
+  const t = copy[language]
+  const [data, setData] = useState<ResearchData>()
+  const [failed, setFailed] = useState(false)
+  const [method, setMethod] = useState<Method>('characteristic')
+  const [weights, setWeights] = useState(readWeights)
+  const [k, setK] = useState(20)
+  const [display, setDisplay] = useState(50)
+  const [selection, setSelection] = useState<{ input?: Float32Array, id: string }>()
+  const investigation = useRef<HTMLElement>(null)
+  useEffect(() => rememberWeights(weights), [weights])
+  useEffect(() => {
+    let active = true
+    loadResearch().then(value => { if (active) setData(value) }, () => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [])
+  const scores = useMemo(() => result?.image && data && measure(result.matches, result.image, data.profiles), [result, data])
+  const weight = method === 'taxonomy' ? 0 : weights[method]
+  const experiment = useMemo(() => {
+    if (!scores) return
+    const start = performance.now()
+    const rows = rerank(scores, method, k, weight / 100)
+    return { rows, ms: performance.now() - start }
+  }, [scores, method, k, weight])
+  if (failed) return <p role="alert">{t.setup}</p>
+  if (!data) return <p role="status">{t.loading}</p>
+  const rows = experiment?.rows
+  const first = rows?.find(row => row.original === 1)
+  const active = rows?.find(row => selection?.input === result?.image && row.id === selection?.id) ?? rows?.[0]
+  function inspect(id: string) {
+    setSelection({ input: result?.image, id })
+    investigation.current?.focus()
+  }
+  function count(label: string, n: number, change: (value: number) => void) {
+    return <label>{label}<select className="input" value={n} onChange={e => change(Number(e.target.value))}>
+      {counts.map(v => <option key={v} value={v}>{v === 623 ? t.all : t.top} {v}</option>)}
+    </select></label>
+  }
+  async function save(expected: string | null, notes: string, conditions: string) {
+    if (!file || !rows || !data) throw Error('Missing result')
+    await downloadCase(file, { assets: data.meta, crop: crop ?? null, method, retrieval: k,
+      weightsPercent: weights, activeWeightPercent: weight, expectedSpeciesId: expected,
+      expectedEligible: expected ? rows.some(row => row.id === expected) : null,
+      notes, conditions, candidates: rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
+  }
+  return <>
+    <section className="experiment">
+      <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
+      <div className="lab-controls">
+        <label>{t.method}<select className="input" value={method} onChange={e => setMethod(e.target.value as Method)}>
+          <option value="taxonomy">{t.taxonomy}</option>
+          <option value="characteristic">{t.characteristic}</option>
+          <option value="reference">{t.reference}</option>
+        </select></label>
+        {count(t.retrieval, k, setK)}
+        {count(t.display, display, setDisplay)}
+      </div>
+      {method !== 'taxonomy' && <label>{t.weight} · {weight}%
+        <input type="range" min="0" max="100" value={weight}
+          onChange={e => setWeights({ ...weights, [method]: Number(e.target.value) })} />
+      </label>}
+      <p>{t.eligible} 623 · {t.profiles} {data.profiles.size} {rows && <>· {t.shortlist} {rows.filter(r => r.covered && r.shortlist).length}/{k}</>}</p>
+      {rows && first && <div className="lab-leaders">
+        <div>{t.original}<BirdNames bird={data.byId.get(first.id)!} /></div>
+        <div>{t.enhanced}<BirdNames bird={data.byId.get(rows[0].id)!} /></div>
+        <p>{t.changed} · {first.id === rows[0].id ? t.no : t.yes}</p>
+        <p>{t.inference} {result?.inferenceMs.toFixed(1)} ms · {t.timing} {experiment?.ms.toFixed(3)} ms</p>
+      </div>}
+      <p className="lab-version">BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
+    </section>
+    {rows && active && <>
+      <Comparison rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />
+      <section ref={investigation} tabIndex={-1}><h2>{t.selected}</h2>
+        <Investigation bird={data.byId.get(active.id)!} rows={rows} data={data} t={t} selected />
+      </section>
+      <CaseForm data={data} rows={rows} t={t} save={save} />
+    </>}
+  </>
+}

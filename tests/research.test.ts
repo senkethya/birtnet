@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { expect, test } from 'vitest'
+import { validateResearch } from '../src/infrastructure/research'
+import { displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
+import { rank, rankCandidates, type Species } from '../src/modules/identification/service'
+import type { Bird } from '../src/modules/bird/catalogue'
+
+const scores: Scores = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map((taxonomy, i) => ({
+  id: String(i), taxonomy, original: i + 1, covered: i !== 1, referenceId: null,
+  characteristic: i === 1 ? null : i / 5, reference: i === 1 ? null : -i / 5,
+}))
+
+test('only covered slots move, zero is available and a perfect outsider stays outside', () => {
+  const rows = rerank(scores, 'characteristic', 5, .75)
+  expect(rows.map(r => r.original)).toEqual([5, 2, 4, 3, 1, 6])
+  expect(rows[0].combined).toBeCloseTo(.725)
+  expect(rows[5].combined).toBe(.4)
+  expect(rows[1].characteristic).toBeNull()
+  expect(displayRows(rows, 5, 'characteristic', true).map(r => r.original)).toEqual([1, 3, 4, 5, 2])
+  for (const method of ['taxonomy', 'reference', 'characteristic'] as const) {
+    expect(rerank(scores, method, 6, method === 'characteristic' ? 0 : 1).every(r => !r.movement)).toBe(true)
+  }
+})
+
+const folder = 'tools/ai/outputs/ai-a03-1/'
+const asset = folder + 'private/vectors.json'
+function json(path: string) {
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and seven configurations', async () => {
+  const master = json('public/local-ai/birds.json')
+  const manifest = json('public/local-ai/embeddings.json')
+  const birds = new Map<string, Species>(master.species.map((b: Species) => [b.id, b]))
+  const species = manifest.rows.map((r: { speciesId: string }) => birds.get(r.speciesId)!)
+  const vectors = new Float32Array(Uint8Array.from(readFileSync('public/local-ai/text.f32')).buffer)
+  const bytes = Uint8Array.from(readFileSync(asset)).buffer
+  const { profiles } = await validateResearch(bytes, master.species as Bird[])
+  new Uint8Array(bytes)[0] ^= 1
+  await expect(validateResearch(bytes, master.species)).rejects.toThrow()
+  const fixtures = json(folder + 'private/queries.json')
+  const cases = json(folder + 'run-1/cases.json').cases
+  expect(cases.length).toBe(49)
+  for (const c of cases) {
+    const image = new Float32Array(Uint8Array.from(Buffer.from(fixtures[c.photo.sha256], 'base64')).buffer)
+    const matches = rankCandidates(image, { species, vectors })
+    expect(matches).toHaveLength(623)
+    expect(rank(image, { species, vectors })).toEqual(matches.slice(0, 5))
+    const base = measure(matches, image, profiles)
+    expect(base.map(r => r.id)).toEqual(c.order)
+    for (const r of base.filter(r => r.covered)) {
+      expect(r.reference).toBeCloseTo(c.diagnostic[r.id], 7)
+      if (r.original <= 10) expect(r.characteristic).toBeCloseTo(c.evidence.characteristic[r.id], 7)
+    }
+    for (const [i, label] of ['baseline', 'V02', 'E01', 'E02', 'E03', 'E04', 'E05'].entries()) {
+      const rows = rerank(base, i === 0 ? 'taxonomy' : i === 1 ? 'characteristic' : 'reference',
+        10, [0, .5, .1, .25, .5, .75, 1][i])
+      const saved = c.results[label]
+      expect(rows.map(r => r.id)).toEqual([...saved.final, ...c.order.slice(10)])
+      for (const row of rows.slice(0, 10)) expect(row.combined).toBeCloseTo(saved.combined[row.id], 7)
+    }
+  }
+})

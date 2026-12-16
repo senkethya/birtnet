@@ -35,7 +35,7 @@ export function checkUnit(vector: Float32Array) {
 }
 
 // Both inputs are checked unit vectors. Stable sort preserves manifest order on ties.
-export function rank(image: Float32Array, { species, vectors }: Embeddings, includePotential = false): Match[] {
+export function rankCandidates(image: Float32Array, { species, vectors }: Embeddings, includePotential = false): Match[] {
   checkUnit(image)
   if (!species.length || vectors.length !== species.length * dimensions) {
     throw new Error('Invalid matrix')
@@ -49,16 +49,23 @@ export function rank(image: Float32Array, { species, vectors }: Embeddings, incl
     for (let i = 0; i < dimensions; i++) score += image[i] * vectors[offset + i]
     matches.push({ ...bird, score })
   }
-  return matches.sort((a, b) => b.score - a.score).slice(0, 5)
+  return matches.sort((a, b) => b.score - a.score)
+}
+
+export function rank(image: Float32Array, data: Embeddings, includePotential = false) {
+  return rankCandidates(image, data, includePotential).slice(0, 5)
 }
 
 export class IdentificationService {
   constructor(private encoder: ImageEncoder, private data: Embeddings) {}
 
-  async identify(pixels: Float32Array, includePotential = false) {
+  async identify(pixels: Float32Array, includePotential = false, research = false) {
     const start = performance.now()
     const image = await this.encoder.encode(pixels)
     const inferenceMs = performance.now() - start
+    if (import.meta.env.DEV && research) {
+      return { matches: rankCandidates(image, this.data), image, inferenceMs }
+    }
     return { matches: rank(image, this.data, includePotential), inferenceMs }
   }
 }

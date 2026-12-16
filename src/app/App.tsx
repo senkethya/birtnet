@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Installer, changed, initialInstall } from '../infrastructure/installer'
 import { initial, Runtime } from './runtime'
 import { candidateCount } from '../modules/identification/eligibility'
@@ -12,11 +12,14 @@ import type { Crop, Size } from '../modules/identification/crop'
 import { CropEditor, CropPreview } from './CropEditor'
 import { labels } from './labels'
 
+const Research = import.meta.env.DEV ? lazy(() => import('./Research')) : null
+
 function seconds(ms: number) {
   return (ms / 1000).toFixed(2) + ' s'
 }
 
 export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
+  const research = import.meta.env.DEV && typeof window !== 'undefined' && window.location.pathname === '/research/identify'
   const [theme, setTheme] = useState(initialTheme)
   const [sessionOnly, setSessionOnly] = useState(false)
 
@@ -144,7 +147,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   }
 
   const display = phase ?? (status === 'idle' && installed ? 'installed' : status)
-  const comparing = !!result?.matches.length && !editing
+  const comparing = !research && !!result?.matches.length && !editing
   const progress = downloadProgress(received, total)
 
   const error = invalid ? 'photo' : state.error
@@ -159,8 +162,9 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
             </svg>BirdNet
           </strong>
           <div className="pages">
-            <a href="#identify" aria-current={!directory ? 'page' : undefined}>{t.identify}</a>
-            <a href="#directory" aria-current={directory ? 'page' : undefined}>{t.directory}</a>
+            <a href={research ? "/#identify" : "#identify"} aria-current={!research && !directory ? 'page' : undefined}>{t.identify}</a>
+            <a href={research ? "/#directory" : "#directory"} aria-current={directory ? 'page' : undefined}>{t.directory}</a>
+            {import.meta.env.DEV && <a href="/research/identify" aria-current={research ? 'page' : undefined}>AI Research</a>}
           </div>
           <button className="button language" lang={language === 'en' ? 'km' : 'en'} onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}>
             <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -175,11 +179,11 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
           </select>
         </nav>
       </header>
-      <main className="container">
+      <main className={research ? "container lab" : "container"}>
         {sessionOnly && <p role="status">{t.sessionOnly}</p>}
         {directory && <Directory repository={catalogue} t={t} language={language} detailId={detailId} fromResults={fromResults} />}
         <div hidden={directory}>
-          <h1>{t.title}</h1>
+          <h1>{import.meta.env.DEV && research ? 'AI Research' : t.title}</h1>
           <p className="privacy">
             <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             {t.private}
@@ -218,13 +222,13 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                   <button className="button" onClick={remove}>{t.remove}</button>}
               </div>}
             </section>
-            <label className="check scope">
+            {!research && <label className="check scope">
               <input type="checkbox" checked={includePotential} disabled={busy}
                 onChange={changeScope} />
               <span>{t.includePotential}
                 <span className="count">{candidateCount(includePotential)} {t.eligible}</span>
               </span>
-            </label>
+            </label>}
           </div>
           {error && <p role="alert">{t[error]}</p>}
           <div className={comparing ? 'workspace comparing' : 'workspace'}>
@@ -253,13 +257,17 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                   </button>
                   {crop && <button className="button" disabled={busy} onClick={() => applyCrop()}>{t.original}</button>}
                 </div>}
-                <button className="button primary identify" disabled={!file || !image || busy || !installed || !!phase}
+                <button className="button primary identify" disabled={!!(research && result) || !file || !image || busy || !installed || !!phase}
                   onClick={() => file && runtime.identify(file, includePotential, crop, gpu ? 'webgpu' : 'wasm')}>
                   {status === 'running' ? t.running : t.identify}
                 </button>
               </>}
             </section>
-            {result ? (
+            {import.meta.env.DEV && research && Research ? (
+              <Suspense fallback={<p role="status">Loading research tools…</p>}>
+                <Research file={file} crop={crop} result={result} language={language} />
+              </Suspense>
+            ) : result ? (
               <Suggestions t={t} matches={result.matches} editing={editing}
                 onOpen={link => { returnLink.current = link }}
                 onReject={() => {

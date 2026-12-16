@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { offlinePlugin } from './scripts/data/offline.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -9,7 +10,28 @@ const headers = {
 }
 
 export default defineConfig({
-  plugins: [react(), directoryPlugin(), offlinePlugin()],
+  plugins: [react(), directoryPlugin(), offlinePlugin(), {
+    name: 'birdnet-local-research',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/_research', async (request, response) => {
+        const file = request.url?.slice(1) ?? ''
+        const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(request.socket.remoteAddress ?? '')
+        if (!local || !/^(vectors\.json|[a-f0-9]{64}\.webp)$/.test(file)) {
+          response.writeHead(404).end()
+          return
+        }
+        try {
+          const data = await readFile('tools/ai/outputs/ai-a03-1/private/' + file)
+          response.setHeader('Cache-Control', 'no-store')
+          response.setHeader('Content-Type', file.endsWith('.json') ? 'application/json' : 'image/webp')
+          response.end(data)
+        } catch {
+          response.writeHead(404).end()
+        }
+      })
+    },
+  }],
   optimizeDeps: { include: ['onnxruntime-web/webgpu'] },
   worker: { format: 'es' },
   server: {

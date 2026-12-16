@@ -1,0 +1,40 @@
+.container.lab { width: min(100% - 2 * var(--md), 88rem); }
+.lab .settings { grid-template-columns: 1fr; margin-block: var(--md); padding: var(--md); }
+.lab .workspace { gap: var(--lg); }
+.lab .workspace > section { min-width: 0; }
+.lab .workspace h2 { margin-bottom: var(--sm); }
+.lab .workspace label:not(.picker) { display: grid; gap: var(--xs); font-size: var(--small); margin-block: var(--sm); }
+.lab .workspace .input, .lab input[type=range] { width: 100%; min-width: 0; }
+.lab textarea, .lab input.input { cursor: text; }
+.lab input[type=range] { margin: 0; min-height: 36px; }
+.lab-controls, .lab-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sm); }
+.lab-controls label:first-child, .lab-leaders p, .lab-table { grid-column: 1 / -1; }
+.lab-leaders { margin-block: var(--md); padding-block: var(--md); border-block: 1px solid var(--line); }
+.lab-leaders > div { color: var(--muted); font-size: var(--label); }
+.lab-leaders .bird-names { margin-top: var(--xs); color: var(--ink); font-size: var(--body); }
+.lab-version { font-size: var(--label); margin-top: var(--sm); }
+.table-scroll, .lab-search { max-height: 55vh; overflow: auto; margin-top: var(--sm); }
+.lab table { width: 100%; border-spacing: 0; font-size: var(--label); font-variant-numeric: tabular-nums; }
+.lab th, .lab td { text-align: right; padding: var(--xs) var(--sm); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.lab th { position: sticky; top: 0; background: var(--subtle); z-index: 1; }
+.lab th:nth-child(3) { text-align: left; }
+.lab table button, .lab-search button {
+  color: inherit; font: inherit; text-align: inherit; padding: 0; background: none; border: none; cursor: pointer; min-height: 44px;
+}
+.lab .inspect { display: grid; grid-template-columns: 3rem minmax(12rem, 1fr); align-items: center; gap: var(--sm); text-align: left; white-space: normal; width: 100%; }
+.lab tr[data-selected=true], .lab-search button:hover { background: var(--quiet); }
+.lab tr:hover { background: var(--subtle); }
+.lab .inspect:hover strong, .lab th button:hover { text-decoration: underline; }
+.lab-search { max-height: 14rem; }
+.lab-search button { display: block; width: 100%; padding: var(--sm); }
+.investigation { display: grid; gap: var(--sm); margin-block: var(--sm); }
+.investigation img { max-width: 100%; max-height: 16rem; }
+.investigation dl { display: flex; flex-wrap: wrap; gap: var(--md); margin: 0; font-variant-numeric: tabular-nums; }
+.investigation dt { font-size: var(--label); color: var(--muted); }
+.investigation dd { margin: 0; }
+.investigation summary { cursor: pointer; padding-block: var(--sm); }
+@media (min-width: 55rem) {
+  .lab .workspace { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .lab-controls { grid-template-columns: 2fr 1fr 1fr; }
+  .lab-controls label:first-child { grid-column: auto; }
+}

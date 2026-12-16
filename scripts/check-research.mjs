@@ -1,0 +1,144 @@
+/* global window, document, atob */
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { URL } from 'node:url'
+import console from 'node:console'
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+const root = 'tools/ai/outputs/ai-a03-1/'
+const fixture = JSON.parse(readFileSync(root + 'run-1/cases.json')).cases.find(c => c.photo.index === 38)
+const query = JSON.parse(readFileSync(root + 'private/queries.json'))[fixture.photo.sha256]
+const server = await createServer({ server: { host: '127.0.0.1', port: 5192, watch: null } })
+await server.listen()
+const origin = new URL(server.resolvedUrls.local[0]).origin
+let browser
+try {
+  browser = await chromium.launchPersistentContext('', { channel: 'chrome', viewport: { width: 1366, height: 900 } })
+  const page = await browser.newPage()
+  page.setDefaultTimeout(45000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  await browser.route('**/*', route => {
+    const request = route.request()
+    if (new URL(request.url()).origin === origin && request.method() === 'GET') return route.continue()
+    errors.push('Unexpected outbound request')
+    return route.abort()
+  })
+  await page.addInitScript(() => {
+    window.runs = 0
+    window.Worker = class extends window.Worker {
+      postMessage(data, ...args) {
+        if (data.type === 'identify') window.runs++
+        super.postMessage(data, ...args)
+      }
+    }
+  })
+  await page.goto(origin)
+  await page.getByText('AI Research', { exact: true }).click()
+  await page.locator('.experiment').waitFor()
+  const controls = page.locator('.lab-controls select')
+  const slider = page.locator('input[type=range]')
+  const table = page.locator('tbody tr')
+  assert.deepEqual(await controls.evaluateAll(items => items.map(s => s.value)), ['characteristic', '20', '50'])
+  assert.equal(await slider.inputValue(), '50')
+  const parity = await page.evaluate(async ({ query, fixture }) => {
+    const { loadResearch } = await import('/src/infrastructure/research.ts')
+    const { measure, rerank } = await import('/src/modules/identification/research.ts')
+    const { profiles } = await loadResearch()
+    const image = new Float32Array(Uint8Array.from(atob(query), c => c.charCodeAt(0)).buffer)
+    const scores = measure(fixture.order.map(id => ({ id, score: fixture.taxonomy[id] })), image, profiles)
+    return [['characteristic', .5], ['reference', .75]].map(([method, w]) =>
+      rerank(scores, method, 10, w).slice(0, 10).map(r => r.id))
+  }, { query, fixture })
+  assert.deepEqual(parity, [fixture.results.V02.final, fixture.results.E04.final])
+  console.log('Browser fixture parity passed')
+  await page.getByRole('button', { name: /^Install model/ }).click()
+  await page.getByText(/^Installed/).first().waitFor({ timeout: 240000 })
+  await page.locator('input[type=file]').setInputFiles(fixture.photo.path)
+  const identify = page.locator('button.identify')
+  await identify.click()
+  await table.first().waitFor({ timeout: 200000 })
+  assert.equal(await table.count(), 50)
+  await controls.nth(0).selectOption('reference')
+  assert.equal(await slider.inputValue(), '75')
+  await slider.press('ArrowRight')
+  await controls.nth(0).selectOption('taxonomy')
+  assert.equal(await slider.count(), 0)
+  await controls.nth(0).selectOption('characteristic')
+  assert.equal(await slider.inputValue(), '50')
+  await controls.nth(0).selectOption('reference')
+  assert.equal(await slider.inputValue(), '76')
+  await slider.press('ArrowLeft')
+  await controls.nth(1).selectOption('10')
+  await controls.nth(2).selectOption('623')
+  await table.nth(622).waitFor()
+  await page.locator('th button').first().click()
+  assert.equal(await table.first().locator('td').first().innerText(), '1')
+  await page.locator('.inspect').filter({ hasText: 'Blue Pitta' }).click()
+  await page.locator('.investigation img').scrollIntoViewIfNeeded()
+  await page.waitForFunction(() => document.querySelector('.investigation img')?.naturalWidth > 0)
+  await page.locator('summary').click()
+  await page.locator('.inspect').filter({ hasText: 'Rufous-headed Robin' }).click()
+  await page.getByText('Reference preview unavailable').waitFor()
+  assert.equal(await page.locator('.investigation img').count(), 0)
+  const search = page.locator('input[type=search]')
+  const excluded = await page.evaluate(async () => {
+    const { loadResearch } = await import('/src/infrastructure/research.ts')
+    const { birds } = await loadResearch()
+    return birds.find(b => b.occurrence === 'POTENTIAL').englishName
+  })
+  await search.fill(excluded)
+  await page.locator('.lab-search button').filter({ hasText: excluded }).first().click()
+  await page.getByText(/Excluded by/).waitFor()
+  await page.getByText('Clear', { exact: true }).click()
+  await search.fill('Blue Pitta')
+  await page.locator('.lab-search button').first().click()
+  await controls.nth(1).selectOption('5')
+  await controls.nth(1).selectOption('10')
+  await page.locator('textarea').fill('Local case')
+  const download = page.waitForEvent('download')
+  await page.getByText('Export JSON').click()
+  const record = JSON.parse(readFileSync(await (await download).path()))
+  assert.equal(record.photoSha256, fixture.photo.sha256)
+  assert.equal(record.expectedSpeciesId, fixture.expected)
+  assert.equal(record.notes, 'Local case')
+  assert.equal(record.candidates.length, 623)
+  assert.equal(record.activeWeightPercent, 75)
+  const outsider = record.candidates.find(row => !row.shortlist)
+  const outsiderName = await page.evaluate(async id => {
+    const { loadResearch } = await import('/src/infrastructure/research.ts')
+    return (await loadResearch()).byId.get(id).englishName
+  }, outsider.id)
+  await page.getByText('Clear', { exact: true }).click()
+  await search.fill(outsiderName)
+  await page.locator('.lab-search button').filter({ hasText: outsiderName }).first().click()
+  await page.getByText(/Outside the shortlist/).last().waitFor()
+  assert.ok(!JSON.stringify(record).includes('data:image'))
+  const delta = Math.max(...record.candidates.map(r => Math.abs(r.taxonomy - fixture.taxonomy[r.id])))
+  console.log('Chrome', browser.browser()?.version(), 'inference ms', record.inferenceMs, 'max taxonomy delta', delta,
+    'Top 10 agreement by position', record.candidates.slice(0, 10).filter((r, i) => r.id === fixture.results.E04.final[i]).length)
+  for (const theme of ['light', 'dark']) {
+    await page.locator('nav select').selectOption(theme)
+    await page.setViewportSize({ width: theme === 'dark' ? 375 : 1366, height: 840 })
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme)
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
+  }
+  await page.locator('.language').click()
+  await page.getByText('នាំចេញ JSON').waitFor()
+  await page.locator('.language').click()
+  assert.equal(await page.evaluate(() => window.runs), 1)
+  await page.getByText('Crop photo', { exact: true }).click()
+  await page.locator('.crop-handle.nw').press('Shift+ArrowRight')
+  await page.getByText('Apply crop').click()
+  await identify.click()
+  await table.first().waitFor()
+  await page.getByText('Use original').click()
+  assert.equal(await table.count(), 0)
+  assert.equal(await page.evaluate(() => window.runs), 2)
+  assert.deepEqual(errors, [])
+  console.log('Controls, cached inference, investigations, export, themes, mobile and crop passed')
+} finally {
+  await browser?.close()
+  await server.close()
+}
