@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import master from '../data/master/birds.json'
-import { projectBirds } from '../scripts/data/directory'
+import release from '../data/master/manifest.json'
+import knowledge from '../data/master/knowledge.json'
+import { projectBirds, withKnowledge } from '../scripts/data/directory'
 import { SpeciesDetail } from '../src/app/SpeciesDetail'
 import { labels } from '../src/app/labels'
 import { readBirds } from '../src/infrastructure/catalogue'
@@ -77,5 +79,34 @@ test('rejects duplicate media, primary mismatch and non-local variant paths', ()
   expect(() => readBirds([{ ...illustrated, thumbnail: photo.preview }])).toThrow()
   for (const key of ['thumbnail', 'preview', 'large']) {
     expect(() => readBirds([{ ...illustrated, gallery: [{ ...photo, [key]: '../private/image.webp' }] }])).toThrow()
+  }
+})
+
+test('knowledge is bound to the release and changes require a new checksum', () => {
+  expect(projectBirds(withKnowledge(master, release, knowledge))).toHaveLength(711)
+  expect(() => withKnowledge(master, { ...release, masterSha256: 'different' }, knowledge)).toThrow()
+  expect(() => withKnowledge(master, release, { ...knowledge, sources: [{ id: 'unbound' }] })).toThrow()
+})
+
+test('detail uses latest verified assessment independently of translations and gallery rights', () => {
+  const species = master.species.find(row => row.id === sample.id)!
+  const record = {
+    speciesId: species.id, scientificName: species.scientificName, avibaseId: species.externalReferences.avibaseId,
+    authority: 'IUCN', category: 'LC', assessmentDate: '2023-01-01', sourceId: 'fixture', reviewStatus: 'VERIFIED',
+  }
+  const conservation = [
+    { ...record, assessmentDate: '2024-01-01', category: 'NT' }, record,
+    { ...record, assessmentDate: '2025-01-01', category: 'EN', reviewStatus: 'PENDING_REVIEW' },
+  ]
+  const entry = { speciesId: sample.id, languageCode: 'en', overview: 'Synthetic sample', reviewStatus: 'VERIFIED' }
+  const descriptions = [entry, { ...entry, languageCode: 'km', overview: 'សាកល្បង' }]
+  const rows = projectBirds({ ...master, descriptions, conservation })
+  const bird = { ...rows.find(row => row.id === sample.id)!, gallery: illustrated.gallery }
+  for (const language of ['en', 'km'] as const) {
+    const html = detail(bird, language)
+    expect(html).toContain(language === 'km' ? 'សាកល្បង' : 'Synthetic sample')
+    expect(html).toContain('IUCN NT')
+    expect(html).not.toContain('IUCN EN')
+    for (const credit of Object.values(photo.rights)) expect(html).toContain(credit)
   }
 })

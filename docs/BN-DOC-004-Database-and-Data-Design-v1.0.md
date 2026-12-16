@@ -218,6 +218,8 @@ Each researched record or relevant section should retain source references, auth
 
 ## 10. Master and published data layout
 
+[BETA-03D.1](research/BETA-03D.1-Content-Enrichment.md) groups the knowledge collections below in one versioned `data/master/knowledge.json` component. It uses the existing BirdDescription, BirdConservation, IdentificationProfile, ReferenceTerm and DataSource design. Keep the base catalogue unchanged during content imports. The knowledge digest is independent and bound to the reviewed release.
+
 ```text
 data/
   sources/original/

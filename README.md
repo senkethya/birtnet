@@ -19,6 +19,9 @@ thumbnail to change the preview. Open the preview for the large image, use
 the zoom controls and scroll to pan. Arrow keys change photos and Escape closes
 the viewer. Direct links opened in a new tab start with default directory filters.
 
+Use the [content enrichment workflow](docs/research/BETA-03D.1-Content-Enrichment.md)
+to validate and import sourced descriptions, conservation assessments and structured profiles.
+
 Vite generates the directory from the checked-in master and reads the optional
 [BETA-03A media package](docs/research/BETA-03A-Photo-Processing.md) under
 `private/bird-media`. Restart Vite after regenerating it. Only loopback development

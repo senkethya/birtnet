@@ -4,12 +4,30 @@ import type { Plugin } from 'vite'
 import { normalizeName, type Bird, type GalleryPhoto } from '../../src/modules/bird/catalogue.ts'
 import { khmerNames, type LocalName } from '../../src/modules/bird/names.ts'
 
-interface Master {
+interface Release {
   datasetVersion: string
+  taxonomyVersion: string
+  schemaVersion: string
+  masterSha256: string
+}
+
+interface Assessment {
+  speciesId: string
+  authority: string
+  category: string
+  assessmentDate: string
+  reviewStatus: string
+  sourceId: string
+  scientificName: string
+  avibaseId: string
+}
+
+interface Master extends Omit<Release, 'masterSha256'> {
+  sources: Array<{ id: string }>
   species: Array<Pick<Bird, 'id' | 'englishName' | 'scientificName'> & {
     genusId: string
     occurrenceStatus: string
-    externalReferences: { sequence: number }
+    externalReferences: { sequence: number, avibaseId: string }
     legacyReferences: Array<{ englishName?: string, sourceId: string, decision?: string, relationship?: string }>
   }>
   genera: Array<{ id: string, familyId: string }>
@@ -19,7 +37,42 @@ interface Master {
   taxonomyHistory: Array<{ id: string, englishName: string, scientificName: string, relationship: string }>
   unresolved: Array<{ englishName: string }>
   names: LocalName[]
-  conservation?: Array<{ speciesId: string, authority: string, category: string, reviewStatus: string, sourceId: string }>
+  conservation?: Assessment[]
+}
+
+interface Knowledge extends Release {
+  contentVersion: string
+  sources: Master['sources']
+  descriptions: Array<Master['descriptions'][number] & { sourceIds: string[] }>
+  conservation: Assessment[]
+  identificationProfiles: unknown[]
+  referenceTerms: unknown[]
+}
+
+// Only the reviewed read model enters the browser. Keep profile data and provenance in the master.
+export function withKnowledge(master: Master, release: Release, knowledge: Knowledge): Master {
+  const { contentVersion, ...body } = knowledge
+  if (body.masterSha256 !== release.masterSha256 || body.datasetVersion !== master.datasetVersion ||
+      body.schemaVersion !== master.schemaVersion || body.taxonomyVersion !== master.taxonomyVersion ||
+      contentVersion !== hash(JSON.stringify(body, sortedKeys)) ||
+      master.descriptions.length || master.conservation?.length) {
+    throw new Error('Incompatible or modified catalogue knowledge')
+  }
+  const sources = new Set([...master.sources, ...body.sources].map(s => s.id))
+  const species = new Map(master.species.map(b => [b.id, b]))
+  for (const row of body.descriptions) {
+    if (!species.has(row.speciesId) || !row.sourceIds.length || !row.sourceIds.every(id => sources.has(id))) {
+      throw new Error('Invalid description reference')
+    }
+  }
+  for (const row of body.conservation) {
+    const bird = species.get(row.speciesId)
+    if (!bird || bird.scientificName !== row.scientificName || bird.externalReferences.avibaseId !== row.avibaseId ||
+        !sources.has(row.sourceId) || !row.assessmentDate) {
+      throw new Error('Invalid assessment reference')
+    }
+  }
+  return { ...master, descriptions: body.descriptions, conservation: body.conservation }
 }
 
 export function projectBirds(master: Master): Bird[] {
@@ -41,6 +94,24 @@ export function projectBirds(master: Master): Bird[] {
     add(old.scientificName, id, true)
   }
   for (const old of master.unresolved) add(old.englishName, null)
+  const assessments = new Map<string, Assessment>()
+  for (const assessment of master.conservation ?? []) {
+    if (assessment.authority !== 'IUCN' || assessment.reviewStatus !== 'VERIFIED' || !assessment.sourceId) continue
+    const previous = assessments.get(assessment.speciesId)
+    if (!previous || assessment.assessmentDate > previous.assessmentDate) {
+      assessments.set(assessment.speciesId, assessment)
+    }
+  }
+  const overviews = new Map<string, Bird['overview']>()
+  for (const entry of master.descriptions) {
+    const lang = entry.languageCode
+    if ((lang === 'en' || lang === 'km') && entry.overview?.trim() &&
+        ['APPROVED', 'VERIFIED', 'PUBLISHED'].includes(entry.reviewStatus)) {
+      const overview = overviews.get(entry.speciesId) ?? {}
+      overview[lang] = entry.overview.trim()
+      overviews.set(entry.speciesId, overview)
+    }
+  }
   const localized = khmerNames(master.names)
   const rows = master.species.map(function project(bird): Bird {
     const family = genera.get(bird.genusId)
@@ -57,16 +128,8 @@ export function projectBirds(master: Master): Bird[] {
       }
     }
     const khmer = localized.get(bird.id)
-    const overview: Bird['overview'] = {}
-    for (const entry of master.descriptions) {
-      const lang = entry.languageCode
-      if (entry.speciesId === bird.id && (lang === 'en' || lang === 'km') &&
-          ['APPROVED', 'VERIFIED', 'PUBLISHED'].includes(entry.reviewStatus) && entry.overview?.trim()) {
-        overview[lang] = entry.overview.trim()
-      }
-    }
-    const assessment = master.conservation?.find(c => c.speciesId === bird.id && c.authority === 'IUCN'
-      && c.reviewStatus === 'VERIFIED' && c.sourceId)
+    const overview = overviews.get(bird.id) ?? {}
+    const assessment = assessments.get(bird.id)
     return {
       id: bird.id, englishName: bird.englishName, scientificName: bird.scientificName,
       family: family.scientificName, order, overview, gallery: [], historicalScientific: [],
@@ -145,11 +208,12 @@ function addVariant(files: Files, { sha256, path, bytes }: Variant) {
 function directoryFiles(local: boolean) {
   const master: Master = JSON.parse(readFileSync('data/master/birds.json', 'utf8'))
   const release = JSON.parse(readFileSync('data/master/manifest.json', 'utf8'))
-  const rows = projectBirds(master)
   if (hash(JSON.stringify(master, sortedKeys)) !== release.masterSha256 ||
-      release.datasetVersion !== master.datasetVersion || rows.length !== release.speciesCount) {
+      release.datasetVersion !== master.datasetVersion || master.species.length !== release.speciesCount) {
     throw new Error('Directory catalogue does not match the release')
   }
+  const knowledge = JSON.parse(readFileSync('data/master/knowledge.json', 'utf8'))
+  const rows = projectBirds(withKnowledge(master, release, knowledge))
   const files: Files = new Map()
   const manifest = mediaRoot + 'manifest.json'
   if (existsSync(manifest)) {

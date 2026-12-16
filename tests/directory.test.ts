@@ -59,7 +59,8 @@ describe('directory catalogue', () => {
       { speciesId: ids[1], name: 'បក្សីសាកល្បង', languageCode: 'km', reviewStatus: 'PENDING_REVIEW' },
     ]
     const conservation = ids.slice(0, 3).map((speciesId, i) => ({
-      speciesId, authority: 'IUCN', category: 'LC', sourceId: i === 2 ? '' : 'fixture',
+      scientificName: master.species[i].scientificName, avibaseId: master.species[i].externalReferences.avibaseId,
+      assessmentDate: '2025-01-01', speciesId, authority: 'IUCN', category: 'LC', sourceId: i === 2 ? '' : 'fixture',
       reviewStatus: i === 1 ? 'PENDING_REVIEW' : 'VERIFIED',
     }))
     const projected = projectBirds({ ...master, names, conservation })
