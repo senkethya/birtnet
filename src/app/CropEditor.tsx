@@ -23,7 +23,7 @@ interface Drag {
 }
 
 function frame({ width, height }: Size) {
-  return { width: 'min(100%, ' + width + 'px, ' + 60 * width / height + 'vh)', aspectRatio: width + '/' + height }
+  return { width: 'min(100%, ' + width + 'px, calc(var(--frame-limit, 60vh) * ' + width / height + '))', aspectRatio: width + '/' + height }
 }
 
 // Clip the original object URL for display only. Inference always reads the File.

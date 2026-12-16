@@ -114,7 +114,7 @@ try {
     if (await alert.count()) throw Error(await alert.innerText())
     const raw = await page.evaluate(() => window.lastMatches)
     assert.equal(raw.length, 5)
-    const links = page.locator('.suggestions .species-link')
+    const links = page.locator('.suggestions .details-link')
     const ids = () => links.evaluateAll(items => items.map(a => a.hash.split('/')[1]))
     assert.deepEqual(await ids(), raw.slice(0, 3).map(m => m.id))
     await page.locator('.more-matches').click()

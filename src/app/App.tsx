@@ -144,6 +144,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   }
 
   const display = phase ?? (status === 'idle' && installed ? 'installed' : status)
+  const comparing = !!result?.matches.length && !editing
   const progress = downloadProgress(received, total)
 
   const error = invalid ? 'photo' : state.error
@@ -226,7 +227,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
             </label>
           </div>
           {error && <p role="alert">{t[error]}</p>}
-          <div className="workspace">
+          <div className={comparing ? 'workspace comparing' : 'workspace'}>
             <section ref={photoSection} tabIndex={-1}>
               <h2>{t.photoTitle}</h2>
               {editing && image ? <CropEditor src={preview} image={image} crop={crop} t={t}
@@ -258,19 +259,20 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                 </button>
               </>}
             </section>
-            <section aria-live="polite">
-              <h2>{t.results}</h2>
-              {result ? <>
-                <Suggestions t={t} matches={result.matches}
-                  onOpen={link => { returnLink.current = link }}
-                  onReject={() => {
-                    runtime.clearResult()
-                    photoSection.current?.focus({ preventScroll: true })
-                    photoSection.current?.scrollIntoView({ block: 'start' })
-                  }} />
+            {result ? (
+              <Suggestions t={t} matches={result.matches} editing={editing}
+                onOpen={link => { returnLink.current = link }}
+                onReject={() => {
+                  runtime.clearResult()
+                  photoSection.current?.focus({ preventScroll: true })
+                  photoSection.current?.scrollIntoView({ block: 'start' })
+                }}>
                 <p className="timings">{t.total} {seconds(result.totalMs)} · {t.inference} {seconds(result.inferenceMs)}</p>
-              </> : <div className="empty panel"><PerchedBird /><p>{status === 'running' ? t.running : t.empty}</p></div>}
-            </section>
+              </Suggestions>
+            ) : <section aria-live="polite">
+              <h2>{t.results}</h2>
+              <div className="empty panel"><PerchedBird /><p>{status === 'running' ? t.running : t.empty}</p></div>
+            </section>}
           </div>
         </div>
       </main>

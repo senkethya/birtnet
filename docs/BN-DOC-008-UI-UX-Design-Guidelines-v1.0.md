@@ -23,7 +23,7 @@ Use [foundation.css](../src/app/foundation.css) for tokens and reusable controls
 | Inputs | Use `.input` for labelled fields and selects, `.check` for checkbox labels. Keep the file input accessible by keyboard. |
 | Badges | Use `.badge` for short text. Add a semantic class for a specific status. |
 
-Start with one column. Keep model controls, photograph and results in reading order. From 44rem show the feature navigation and place results beside the photo. From 55rem place candidate settings beside runtime controls. Wrap long text. Never truncate a species name to fit a score.
+Start with one column. Keep model controls, photograph and results in reading order. From 44rem show the feature navigation and place the initial results area beside the photo. Use the comparison layout once matches are available. From 55rem place candidate settings beside runtime controls. Wrap long text. Never truncate a species name to fit a score.
 
 ## Themes and accessibility
 
@@ -53,6 +53,14 @@ Label visual similarity “Match score” and explain that it gives no probabili
 Show required and transferred sizes with one decimal place in MiB, using KiB or B for smaller totals. Use a native progress bar and whole percentages rounded down from exact bytes. Keep unknown totals indeterminate. Show verification separately and reserve Installed for successful integrity checks. Localize controls, warnings and explanations in English and Khmer.
 
 Show the on-device privacy message before photo selection. Load the model only on request. Keep the candidate count visible, with potential species opt-in and explicitly labelled. Clear old results when the scope or photo changes. Use the existing eligibility rules before ranking.
+
+### Side-by-side comparison
+
+After identification, select the first ranked species. Keep two equal image panels side by side at every width. The left shows the user's original photo or applied crop. The right shows the selected species' permitted primary preview, credit and all available names. Centre whole images without stretching or cropping to fill. Place suggestions underneath on small screens and alongside when space permits. Use the full editing area while adjusting a crop.
+
+Make the row a keyboard-accessible comparison control with a pressed state and a visible ink outline. Keep the rank highlight independent. Provide a separate “View details” link at the end of each row. Changing selection updates the reference immediately without running AI again. Start each species at its primary photo and never show a previous species' image while loading. Use a localized neutral placeholder when no photo is available.
+
+For multiple images, show previous and next buttons and the current position. Request large images only in the full-screen viewer. Keep the same photo when closing the viewer. Returning from details restores the source, crop, rankings, expansion, selected species and reference position. A new source clears the comparison.
 
 ## Photography requirements
 

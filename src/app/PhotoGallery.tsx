@@ -73,7 +73,7 @@ function Viewer({ bird, t, index, select, close }: ViewerProps) {
   </dialog>
 }
 
-export function PhotoGallery({ bird, t }: GalleryProps) {
+export function PhotoGallery({ bird, t, comparison = false }: GalleryProps & { comparison?: boolean }) {
   const [index, select] = useState(0)
   const [open, setOpen] = useState(false)
   const photo = bird.gallery[index]
@@ -86,8 +86,15 @@ export function PhotoGallery({ bird, t }: GalleryProps) {
         <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
       </svg>
     </button>
+    {comparison && bird.gallery.length > 1 && <div className="photo-steps">
+      <button className="button" aria-label={t.previous}
+        onClick={() => select((index + bird.gallery.length - 1) % bird.gallery.length)}>‹</button>
+      <span aria-live="polite">{index + 1}/{bird.gallery.length}</span>
+      <button className="button" aria-label={t.next}
+        onClick={() => select((index + 1) % bird.gallery.length)}>›</button>
+    </div>}
     <Credit rights={photo.rights} t={t} />
-    {bird.gallery.length > 1 && <div className="filmstrip">
+    {!comparison && bird.gallery.length > 1 && <div className="filmstrip">
       {bird.gallery.map((item, i) => <button key={item.id} aria-label={t.gallery + ' ' + (i + 1)}
         aria-pressed={index === i} onClick={() => select(i)}>
         <Photograph lazy file={item.thumbnail} name="" t={t} />

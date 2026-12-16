@@ -1,4 +1,4 @@
-/* global getComputedStyle, document, fetch, OffscreenCanvas, Blob */
+/* global window, getComputedStyle, document, fetch, OffscreenCanvas, Blob */
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import console from 'node:console'
@@ -27,6 +27,15 @@ try {
     }
     if (url.pathname.endsWith('/encoder.onnx')) loads++
     return route.continue()
+  })
+  await page.addInitScript(() => {
+    window.aiCalls = []
+    window.Worker = class extends window.Worker {
+      postMessage(message, ...rest) {
+        if (['load', 'identify'].includes(message?.type)) window.aiCalls.push(message.type)
+        super.postMessage(message, ...rest)
+      }
+    }
   })
   await page.goto(origin)
   const button = name => page.getByRole('button', { name, exact: true })
@@ -165,6 +174,57 @@ try {
       return results.locator('.bird-names, output').allTextContents()
     }
     const original = await identify()
+    const calls = () => page.evaluate(() => window.aiCalls)
+    assert.deepEqual(await calls(), ['load', 'identify'])
+    const reference = page.locator('.reference')
+    const first = results.first().locator('.compare')
+    const names = results.locator('.bird-names')
+    assert.equal(await first.getAttribute('aria-pressed'), 'true')
+    assert.equal(await reference.locator('.bird-names').textContent(), await names.first().textContent())
+    const picture = reference.locator('.photo-preview img')
+    const position = reference.locator('.photo-steps span')
+    const missing = results.filter({ has: page.locator('.perched') }).first()
+    if (await position.count()) {
+      const primary = await picture.getAttribute('src')
+      assert.match(await position.innerText(), /^1\//)
+      await button('Next photo').click()
+      assert.match(await position.innerText(), /^2\//)
+      const second = await picture.getAttribute('src')
+      assert.notEqual(second, primary)
+      await button('Previous photo').click()
+      assert.equal(await picture.getAttribute('src'), primary)
+      await button('View full screen').click()
+      await page.locator('.viewer .stage img').evaluate(img => img.decode())
+      await page.locator('.viewer').getByRole('button', { name: 'Next photo' }).click()
+      await page.keyboard.press('Escape')
+      assert.equal(await picture.getAttribute('src'), second)
+      await picture.evaluate(img => img.decode())
+      assert.ok(await reference.locator('.credit').innerText())
+      for (const width of [320, 768, 1280, 390]) {
+        await page.setViewportSize({ width, height: 844 })
+        for (let i = 0; i < 2; i++) {
+          await page.locator('.language').click()
+          const left = await page.locator('.picker').boundingBox()
+          const right = await reference.locator('.photo-preview').boundingBox()
+          assert.ok(Math.abs(left.y - right.y) < 1 && Math.abs(left.width - right.width) < 1)
+          assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
+        }
+      }
+      await results.last().locator('.details-link').press('Enter')
+      await page.locator('.species-detail').waitFor()
+      await page.locator('.back').click()
+      assert.equal(await first.getAttribute('aria-pressed'), 'true')
+      assert.equal(await picture.getAttribute('src'), second)
+      console.log('Gallery navigation, full screen, credit and independent details passed')
+    }
+    if (await missing.count()) {
+      await missing.locator('.compare').click()
+      assert.equal(await reference.locator('img').count(), 0)
+      assert.ok(await reference.getByText('No photograph available yet.').isVisible())
+      await first.press('Enter')
+      if (await position.count()) assert.match(await position.innerText(), /^1\//)
+    }
+    assert.deepEqual(await calls(), ['load', 'identify'])
     await button('Crop photo').click()
     await drag('nw', 0.2, 0.15)
     await drag('se', -0.1, -0.25)
@@ -180,6 +240,17 @@ try {
     await button('Use original').click()
     assert.equal(await results.count(), 0)
     assert.deepEqual(await identify(), original)
+    for (const [w, h] of [[320, 640], [640, 320], [400, 400]]) {
+      await fixture(w, h, false)
+      assert.equal(await reference.count(), 0)
+      await button('Cancel').click()
+      await identify()
+      const source = await page.locator('.picker img').boundingBox()
+      const panel = await reference.locator('.photo-preview, .empty').boundingBox()
+      assert.ok(Math.abs(source.width / source.height - w / h) < 0.01)
+      assert.ok(source.height <= panel.height + 1 && source.x + source.width < panel.x)
+      assert.equal(await first.getAttribute('aria-pressed'), 'true')
+    }
     assert.equal(loads, 1)
     console.log('One model load, cropped scores changed, original matches and scores restored')
   }

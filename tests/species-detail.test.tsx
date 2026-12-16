@@ -4,6 +4,7 @@ import master from '../data/master/birds.json'
 import release from '../data/master/manifest.json'
 import knowledge from '../data/master/knowledge.json'
 import { projectBirds, withKnowledge } from '../scripts/data/directory'
+import { PhotoGallery } from '../src/app/PhotoGallery'
 import { SpeciesDetail } from '../src/app/SpeciesDetail'
 import { labels } from '../src/app/labels'
 import { readBirds } from '../src/infrastructure/catalogue'
@@ -108,5 +109,22 @@ test('detail uses latest verified assessment independently of translations and g
     expect(html).toContain('IUCN NT')
     expect(html).not.toContain('IUCN EN')
     for (const credit of Object.values(photo.rights)) expect(html).toContain(credit)
+  }
+})
+
+test('comparison uses the credited primary preview and localized controls without loading other variants', () => {
+  for (const t of [labels.en, labels.km]) {
+    const html = renderToStaticMarkup(<PhotoGallery bird={illustrated} t={t} comparison />)
+    expect(html).toContain(photo.preview)
+    expect(html).not.toContain(photo.large)
+    expect(html).not.toContain(photo.thumbnail)
+    expect(html).toContain('1/2')
+    expect(html).toContain(t.previous)
+    expect(html).toContain(t.next)
+    for (const field of Object.values(photo.rights)) expect(html).toContain(field)
+    const empty = renderToStaticMarkup(<PhotoGallery bird={sample} t={t} comparison />)
+    expect(empty).toContain(t.noPhoto)
+    expect(empty).not.toContain('<img')
+    expect(empty).not.toContain(t.next)
   }
 })
