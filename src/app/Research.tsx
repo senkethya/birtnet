@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { readWeights, rememberWeights, downloadCase, loadResearch, type ResearchData } from '../infrastructure/research'
 import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
 import type { Crop } from '../modules/identification/crop'
-import { counts, displayRows, measure, rerank, type Column, type Method, type Prediction, type Representation } from '../modules/identification/research'
+import { hybridPlan, type Architecture, type Evidence, counts, displayRows, measure, rerank, type Column, type Method, type Prediction, type Representation } from '../modules/identification/research'
 import { BirdNames } from '../shared/BirdNames'
 import { BirdSummary } from './BirdSummary'
 import type { State } from './runtime'
@@ -11,6 +11,9 @@ import './research.css'
 type Language = 'en' | 'km'
 const copy = {
   en: {
+    H01: 'Characteristics → Images', H02: 'Images → Characteristics', H03: 'Joint hybrid',
+    imageScore: 'Image cosine', image: 'Reference images', effective: 'Effective weights', joint: 'Relative weights',
+    raw: 'Raw cosines', weighted: 'Weighted contributions', intermediateRank: 'Stage 1 rank', intermediate: 'Stage 1 score',
     method: 'Method', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
     three: 'Three-shot', five: 'Five-shot', representation: 'Reference representation', prototype: 'Normalized mean prototype',
     maximum: 'Maximum similarity', mean: 'Mean similarity', photo: 'Reference photo',
@@ -28,6 +31,9 @@ const copy = {
     general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
   },
   km: {
+    H01: 'លក្ខណៈ → រូបយោង', H02: 'រូបយោង → លក្ខណៈ', H03: 'បញ្ចូលរួម',
+    imageScore: 'កូស៊ីនុសរូប', image: 'រូបយោង', effective: 'ទម្ងន់ចុងក្រោយ', joint: 'ទម្ងន់ធៀប',
+    raw: 'កូស៊ីនុសដើម', weighted: 'ពិន្ទុតាមទម្ងន់', intermediateRank: 'លំដាប់ដំណាក់កាលទី១', intermediate: 'ពិន្ទុដំណាក់កាលទី១',
     method: 'វិធីសាស្ត្រ', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
     three: 'រូបយោងបី', five: 'រូបយោងប្រាំ', representation: 'វិធីបញ្ចូលរូបយោង', prototype: 'វ៉ិចទ័រមធ្យមប្រវែងមួយ',
     maximum: 'ភាពស្រដៀងអតិបរមា', mean: 'ភាពស្រដៀងមធ្យម', photo: 'រូបយោង',
@@ -49,6 +55,10 @@ type Labels = typeof copy.en
 const standard: Column[] = ['original', 'enhanced', 'taxonomy', 'characteristic', 'reference', 'combined', 'movement']
 
 function columnsFor(rows: Prediction[]): Column[] {
+  if (rows[0]?.hybrid) {
+    const middle: Column[] = rows[0].intermediateRank === null ? [] : ['intermediateRank', 'intermediate']
+    return ['original', 'enhanced', 'taxonomy', 'characteristic', 'imageScore', ...middle, 'combined', 'movement']
+  }
   const column = rows.some(r => r.five !== null) ? 'five' : rows.some(r => r.three !== null) ? 'three' : null
   return column ? [...standard.slice(0, 5), column, 'combined', 'movement'] : standard
 }
@@ -57,7 +67,7 @@ function value(row: Prediction, column: Column) {
   const n = row[column]
   if (n === null) return '—'
   if (column === 'movement') return n > 0 ? '+' + n : n
-  return column === 'original' || column === 'enhanced' ? n : n.toFixed(5)
+  return column === 'intermediateRank' || column === 'original' || column === 'enhanced' ? n : n.toFixed(5)
 }
 
 function Preview({ id, t }: { id?: string, t: Labels }) {
@@ -77,6 +87,7 @@ function Investigation({ bird, data, rows, t, selected = false }: {
     {row ? <>
       <p>{t.eligible} · {t.shortlist} {row.shortlist ? t.yes : t.no} · {t.covered} {row.covered ? t.yes : t.no}</p>
       <dl>{columns.map(col => <div key={col}><dt>{t[col]}</dt><dd>{value(row, col)}</dd></div>)}</dl>
+      {row.contributions && <p>{t.weighted} · B {row.contributions.taxonomy.toFixed(5)} + C {row.contributions.characteristic.toFixed(5)} + R {row.contributions.image.toFixed(5)}</p>}
       {!row.shortlist && <p>{t.outside}</p>}
     </> : <p>{t.excluded}</p>}
     {selected && <>
@@ -116,6 +127,7 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
   }
   return <section className="lab-table">
     <h2>{t.predictions} · {visible.length} / {rows.length}</h2>
+    {rows[0]?.hybrid && <p>{t.raw} · B = {t.taxonomy} · C = {t.characteristic} · R = {t.imageScore}</p>}
     <p>{t.help}</p>
     <div className="table-scroll" tabIndex={0}>
       <table aria-label={t.predictions}>
@@ -175,9 +187,19 @@ export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
   const [data, setData] = useState<ResearchData>()
   const [failed, setFailed] = useState(false)
-  const [method, setMethod] = useState<Method>('characteristic')
+  const [mode, setMode] = useState<Method | Architecture>('characteristic')
+  const [shots, setShots] = useState<'reference' | 'three' | 'five'>('five')
+  const [layers, setLayers] = useState({ taxonomy: 0, characteristic: .5, image: .5 })
+  const [joint, setJoint] = useState({ taxonomy: .5, characteristic: .5, image: .5 })
+  const [imageMode, setImageMode] = useState<Representation>('maximum')
+  const hybrid = mode === 'H01' || mode === 'H02' || mode === 'H03'
+  const plan = useMemo(() => hybrid ? hybridPlan(mode, mode === 'H03' ? joint : layers) : undefined,
+    [mode, hybrid, joint, layers])
+  const method = hybrid ? shots : mode
   const multiple = method === 'three' || method === 'five'
-  const [representation, setRepresentation] = useState<Representation>('prototype')
+  const [singleMode, setSingleMode] = useState<Representation>('prototype')
+  const representation = hybrid ? imageMode : singleMode
+  const setRepresentation = hybrid ? setImageMode : setSingleMode
   const [weights, setWeights] = useState(readWeights)
   const [k, setK] = useState(20)
   const [display, setDisplay] = useState(50)
@@ -194,9 +216,9 @@ export default function Research({ file, crop, result, language }: Props) {
   const experiment = useMemo(() => {
     if (!scores) return
     const start = performance.now()
-    const rows = rerank(scores, method, k, weight / 100, representation)
+    const rows = rerank(scores, method, k, weight / 100, representation, plan)
     return { rows, ms: performance.now() - start }
-  }, [scores, method, k, weight, representation])
+  }, [scores, method, k, weight, representation, plan])
   if (failed) return <p role="alert">{t.setup}</p>
   if (!data) return <p role="status">{t.loading}</p>
   const rows = experiment?.rows
@@ -211,12 +233,26 @@ export default function Research({ file, crop, result, language }: Props) {
       {counts.map(v => <option key={v} value={v}>{v === 623 ? t.all : t.top} {v}</option>)}
     </select></label>
   }
+  function control(key: keyof Evidence) {
+    const jointMode = mode === 'H03'
+    const settings = jointMode ? joint : layers
+    function change(value: number) {
+      const next = { ...settings, [key]: value }
+      if (jointMode && Object.values(next).every(n => n === 0)) return
+      if (jointMode) setJoint(next)
+      else setLayers(next)
+    }
+    return <label>{t[key]} · {Math.round(settings[key] * 100)}{jointMode ? '' : '%'}
+      <input type="range" aria-label={t[key]} value={Math.round(settings[key] * 100)}
+        onChange={e => change(Number(e.target.value) / 100)} />
+    </label>
+  }
   async function save(expected: string | null, notes: string, conditions: string) {
     if (!file || !rows || !data) throw Error('Missing result')
-    await downloadCase(file, { assets: data.meta, crop: crop ?? null, method, retrieval: k,
+    await downloadCase(file, { assets: data.meta, crop: crop ?? null, method: mode, retrieval: k, hybrid: plan,
       referenceCount: method === 'five' ? 5 : method === 'three' ? 3 : method === 'reference' ? 1 : 0,
       representation: multiple ? representation : null,
-      weightsPercent: weights, activeWeightPercent: weight, expectedSpeciesId: expected,
+      weightsPercent: weights, activeWeightPercent: hybrid ? null : weight, expectedSpeciesId: expected,
       expectedEligible: expected ? rows.some(row => row.id === expected) : null,
       notes, conditions, candidates: rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
   }
@@ -224,16 +260,26 @@ export default function Research({ file, crop, result, language }: Props) {
     <section className="experiment">
       <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
       <div className="lab-controls">
-        <label>{t.method}<select className="input" value={method} onChange={e => setMethod(e.target.value as Method)}>
+        <label>{t.method}<select className="input" value={mode} onChange={e => setMode(e.target.value as Method | Architecture)}>
           <option value="taxonomy">{t.taxonomy}</option>
           <option value="characteristic">{t.characteristic}</option>
           <option value="reference">{t.reference}</option>
           <option value="three">{t.three}</option>
           <option value="five">{t.five}</option>
+          <option value="H01">{t.H01}</option>
+          <option value="H02">{t.H02}</option>
+          <option value="H03">{t.H03}</option>
         </select></label>
         {count(t.retrieval, k, setK)}
         {count(t.display, display, setDisplay)}
       </div>
+      {plan && <label>{t.image}
+        <select className="input" value={shots} onChange={e => setShots(e.target.value as typeof shots)}>
+          <option value="reference">{t.reference}</option>
+          <option value="three">{t.three}</option>
+          <option value="five">{t.five}</option>
+        </select>
+      </label>}
       {multiple && <label>{t.representation}
         <select className="input" value={representation} onChange={e => setRepresentation(e.target.value as Representation)}>
           <option value="prototype">{t.prototype}</option>
@@ -241,7 +287,17 @@ export default function Research({ file, crop, result, language }: Props) {
           <option value="mean">{t.mean}</option>
         </select>
       </label>}
-      {method !== 'taxonomy' && <label>{t.weight} · {weight}%
+      {plan && <div className="hybrid">
+        <strong>{mode === 'H03' ? t.joint : t.weight}</strong>
+        <div>
+          {mode === 'H03' && control('taxonomy')}
+          {control('characteristic')}
+          {control('image')}
+        </div>
+        <p>{t.effective} · B {+(100 * plan.effective.taxonomy).toFixed(4)}% · C {+(100 * plan.effective.characteristic).toFixed(4)}% · R {+(100 * plan.effective.image).toFixed(4)}%</p>
+        <p>B = {t.taxonomy} · C = {t.characteristic} · R = {t.image}</p>
+      </div>}
+      {!hybrid && method !== 'taxonomy' && <label>{t.weight} · {weight}%
         <input type="range" min="0" max="100" value={weight}
           onChange={e => setWeights({ ...weights, [method]: Number(e.target.value) })} />
       </label>}

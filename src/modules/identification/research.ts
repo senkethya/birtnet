@@ -55,7 +55,43 @@ export function measure(matches: Match[], image: Float32Array, profiles: Map<str
 
 export type Scores = ReturnType<typeof measure>
 
-export function rerank(scores: Scores, method: Method, k: number, weight: number, representation: Representation = 'prototype') {
+export type Architecture = 'H01' | 'H02' | 'H03'
+export type Evidence = { taxonomy: number, characteristic: number, image: number }
+
+export function hybridPlan(architecture: Architecture, configured: Evidence) {
+  const { taxonomy: b, characteristic: c, image: r } = configured
+  if (![b, c, r].every(x => Number.isFinite(x) && x >= 0 && x <= 1)) throw Error('Invalid weights')
+  const total = b + c + r
+  if (architecture === 'H03' && !total) throw Error('Empty blend')
+  const effective = architecture === 'H03'
+    ? { taxonomy: b / total, characteristic: c / total, image: r / total }
+    : { taxonomy: (1 - c) * (1 - r), characteristic: architecture === 'H01' ? c * (1 - r) : c,
+        image: architecture === 'H02' ? r * (1 - c) : r }
+  const sequence = { H01: ['characteristic', 'image'], H02: ['image', 'characteristic'], H03: ['joint'] }
+  const inputs = architecture === 'H03' ? configured : { characteristic: c, image: r }
+  return { architecture, configured: inputs, effective, sequence: sequence[architecture] }
+}
+
+type Plan = ReturnType<typeof hybridPlan>
+
+function blend(plan: Plan, b: number, c: number, r: number) {
+  const w = plan.effective
+  const contributions = { taxonomy: w.taxonomy * b, characteristic: w.characteristic * c, image: w.image * r }
+  const { characteristic: wc, image: wr } = plan.configured
+  if (plan.architecture === 'H01') {
+    const intermediate = (1 - wc) * b + wc * c
+    return { contributions, intermediate, combined: (1 - wr) * intermediate + wr * r }
+  }
+  if (plan.architecture === 'H02') {
+    const intermediate = (1 - wr) * b + wr * r
+    return { contributions, intermediate, combined: (1 - wc) * intermediate + wc * c }
+  }
+  return { contributions, intermediate: null, combined: contributions.taxonomy + contributions.characteristic + contributions.image }
+}
+
+export function rerank(scores: Scores, method: Method, k: number, weight: number,
+  representation: Representation = 'prototype', plan?: Plan) {
+  const sequential = plan && plan.architecture !== 'H03'
   const rows = scores.map(({ fiveAnalysis, ...row }) => {
     const shortlist = row.original <= k
     const three = method === 'three' ? row.analysis?.[representation] ?? null : null
@@ -63,10 +99,21 @@ export function rerank(scores: Scores, method: Method, k: number, weight: number
     const evidence = method === 'five' ? five : method === 'three' ? three : row[method]
     const combined = method !== 'taxonomy' && shortlist && evidence !== null
       ? (1 - weight) * row.taxonomy + weight * evidence : row.taxonomy
-    return { ...row, analysis: method === 'five' ? fiveAnalysis : row.analysis, three, five, shortlist, combined, enhanced: row.original, movement: 0 }
+    const imageScore = five ?? three ?? row.reference
+    const mix = plan && shortlist && row.characteristic !== null && imageScore !== null
+      ? blend(plan, row.taxonomy, row.characteristic, imageScore) : null
+    return { ...row, hybrid: plan?.architecture, imageScore, contributions: mix?.contributions ?? null,
+      intermediate: sequential ? mix?.intermediate ?? row.taxonomy : null,
+      intermediateRank: sequential ? row.original : null,
+      analysis: method === 'five' ? fiveAnalysis : row.analysis, three, five, shortlist, combined: mix?.combined ?? combined, enhanced: row.original, movement: 0 }
   })
   // Stable sort only the covered species. Keep their original set of positions.
   const slots = rows.filter(row => row.shortlist && row.covered)
+  if (sequential) {
+    // Sort a copy for inspection. Both stages break ties in taxonomy order.
+    const middle = [...slots].sort((a, b) => b.intermediate! - a.intermediate!)
+    middle.forEach((row, i) => { row.intermediateRank = slots[i].original })
+  }
   const ordered = [...slots].sort((a, b) => b.combined - a.combined)
   slots.forEach(({ original }, i) => {
     const row = ordered[i]
@@ -76,7 +123,7 @@ export function rerank(scores: Scores, method: Method, k: number, weight: number
 }
 
 export type Prediction = ReturnType<typeof rerank>[number]
-export type Column = 'original' | 'enhanced' | 'movement' | 'combined' | Method
+export type Column = 'original' | 'enhanced' | 'movement' | 'combined' | 'intermediate' | 'intermediateRank' | 'imageScore' | Method
 
 export function displayRows(rows: Prediction[], limit: number, column: Column, ascending: boolean) {
   return rows.slice(0, limit).sort((a, b) => {

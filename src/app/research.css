@@ -42,3 +42,6 @@
 .lab-references figure { margin: 0; min-width: 0; font-size: var(--label); }
 .lab-references img { width: 100%; height: 10rem; object-fit: scale-down; background: var(--subtle); }
 .lab-references figcaption { font-variant-numeric: tabular-nums; }
+.hybrid { margin-block: var(--md); font-size: var(--small); }
+.hybrid > div { display: grid; gap: var(--sm); grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.hybrid p { font-variant-numeric: tabular-nums; }

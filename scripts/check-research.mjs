@@ -136,6 +136,49 @@ try {
     }
   }
   console.log('Three representations, previews and exports passed')
+  const saved = JSON.parse(readFileSync('tools/ai/outputs/ai-a04-1/run-1/cases.json'))
+  const sample = saved.cases.find(c => c.sha256 === fixture.photo.sha256)
+  const exact = await page.evaluate(async ({ sample, configs, query }) => {
+    const { loadResearch } = await import('/src/infrastructure/research.ts')
+    const { measure, rerank, hybridPlan } = await import('/src/modules/identification/research.ts')
+    const { profiles } = await loadResearch()
+    const image = new Float32Array(Uint8Array.from(atob(query), c => c.charCodeAt(0)).buffer)
+    const scores = measure(sample.order.map(id => ({ id, score: sample.taxonomy[id] })), image, profiles)
+    return Object.entries(configs).every(([key, config]) => {
+      const [b, c, r] = config.weights
+      const plan = hybridPlan(config.order, config.order === 'H03'
+        ? { taxonomy: b, characteristic: c, image: r } : { taxonomy: 0, characteristic: config.c, image: config.r })
+      const expected = sample.results[key]
+      return rerank(scores, 'five', 10, 0, 'maximum', plan).slice(0, 10).every((row, i) =>
+        row.id === expected.final[i] && Math.abs(row.combined - expected.combined[row.id]) < 1e-12)
+    })
+  }, { sample, configs: saved.configs, query })
+  assert.ok(exact)
+  await controls.nth(2).selectOption('50')
+  for (const mode of ['H01', 'H02', 'H03']) {
+    await controls.first().selectOption(mode)
+    const refs = page.locator('.experiment > label select').first()
+    for (const set of ['reference', 'three', 'five']) {
+      await refs.selectOption(set)
+      if (set !== 'reference') await selector.selectOption(set === 'three' ? 'mean' : 'maximum')
+    }
+    const sliders = page.locator('.hybrid input')
+    assert.equal(await sliders.count(), mode === 'H03' ? 3 : 2)
+    await sliders.last().press('ArrowRight')
+    const pending = page.waitForEvent('download')
+    await page.getByText('Export JSON').click()
+    const item = JSON.parse(readFileSync(await (await pending).path()))
+    assert.equal(item.hybrid.architecture, mode)
+    assert.equal(item.referenceCount, 5)
+    assert.equal(item.representation, 'maximum')
+    const w = item.hybrid.effective
+    assert.ok(Math.abs(w.taxonomy + w.characteristic + w.image - 1) < 1e-12)
+    const row = item.candidates.find(r => r.id === fixture.expected)
+    assert.equal(row.intermediateRank === null, mode === 'H03')
+    assert.ok(Math.abs(row.combined - w.taxonomy * row.taxonomy - w.characteristic * row.characteristic
+      - w.image * row.imageScore) < 1e-12)
+  }
+  console.log('Hybrid parity, weights, layouts and exports passed')
   const outsider = record.candidates.find(row => !row.shortlist)
   const outsiderName = await page.evaluate(async id => {
     const { loadResearch } = await import('/src/infrastructure/research.ts')

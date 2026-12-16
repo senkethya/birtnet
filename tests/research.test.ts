@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { validateResearch } from '../src/infrastructure/research'
-import { aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
+import { hybridPlan, type Architecture, aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
 import { rank, rankCandidates, type Species } from '../src/modules/identification/service'
 import type { Bird } from '../src/modules/bird/catalogue'
 
@@ -90,3 +90,46 @@ test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and 37 co
     }
   }
 })
+
+test('hybrid layers retain all slots and expose effective evidence', () => {
+  const w = { taxonomy: 0, characteristic: .5, image: .5 }
+  const plan = hybridPlan('H01', w)
+  expect(plan.effective).toEqual({ taxonomy: .25, characteristic: .25, image: .5 })
+  expect(hybridPlan('H02', w).effective).toEqual({ taxonomy: .25, characteristic: .5, image: .25 })
+  const rows = rerank(scores, 'reference', 5, 0, 'maximum', plan)
+  expect(rows.map(r => r.original)).toEqual([1, 2, 3, 4, 5, 6])
+  expect(rows.map(r => r.intermediateRank)).toEqual([5, 2, 4, 3, 1, 6])
+  expect(rows[1].contributions).toBeNull()
+  expect(rows[5].contributions).toBeNull()
+  expect(() => hybridPlan('H03', { ...w, characteristic: 0, image: 0 })).toThrow()
+})
+
+const hybridFile = 'tools/ai/outputs/ai-a04-1/run-1/cases.json'
+test.skipIf(!existsSync(hybridFile) || !existsSync(asset))('Python hybrid parity including joint controls', async () => {
+  const { profiles } = await validateResearch(Uint8Array.from(readFileSync(asset)).buffer, json('public/local-ai/birds.json').species)
+  const fixtures = json(folder + 'private/queries.json')
+  const { cases, configs } = json(hybridFile)
+  expect(cases.length).toBe(49)
+  expect(Object.keys(configs)).toHaveLength(44)
+  for (const c of cases) {
+    const image = new Float32Array(Uint8Array.from(Buffer.from(fixtures[c.sha256], 'base64')).buffer)
+    const base = measure(c.order.map((id: string) => ({ id, score: c.taxonomy[id] })), image, profiles)
+    for (const label of Object.keys(configs)) {
+      const config = configs[label]
+      const [b, t, r] = config.weights
+      const plan = hybridPlan(config.order as Architecture, config.order === 'H03'
+        ? { taxonomy: b, characteristic: t, image: r } : { taxonomy: 0, characteristic: config.c, image: config.r })
+      const rows = rerank(base, 'five', 10, 0, 'maximum', plan)
+      const saved = c.results[label]
+      expect(rows.slice(0, 10).map(row => row.id)).toEqual(saved.final)
+      expect(rows.slice(10).every(row => row.enhanced === row.original && row.combined === row.taxonomy)).toBe(true)
+      for (const row of rows.slice(0, 10)) {
+        expect(row.combined).toBeCloseTo(saved.combined[row.id], 12)
+        if (saved.middle) {
+          expect(row.intermediateRank).toBe(saved.middle.final.indexOf(row.id) + 1)
+          expect(row.intermediate).toBeCloseTo(saved.middle.combined[row.id], 12)
+        } else expect(row.intermediateRank).toBeNull()
+      }
+    }
+  }
+}, 30000)

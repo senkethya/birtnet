@@ -57,9 +57,34 @@ Split SHA-256 `38deb42758e34c71c26a6220aac94ace76408bcebb66af7f040213755622c82a`
 | Five-shot V03 mean 50% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
 | Five-shot V03 mean 75% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
 | Five-shot V03 mean 100% | 77.6% | 95.9% | 98.0% | 0.8671 | 17 | 0 | 0 / 0 |
-| BioCLIP → Characteristics → Few-shot | Future | Future | Future | — | — | — | — |
-| BioCLIP → Few-shot → Characteristics | Future | Future | Future | — | — | — | — |
-| BioCLIP + joint characteristic and image scoring | Future | Future | Future | — | — | — | — |
+| Hybrid H01-25-25 | 77.6% | 93.9% | 98.0% | 0.8610 | 17 | 0 | 0 / 0 |
+| Hybrid H01-25-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-25-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-50-25 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-50-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-50-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-75-25 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-75-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H01-75-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-25-25 | 77.6% | 93.9% | 98.0% | 0.8610 | 17 | 0 | 0 / 0 |
+| Hybrid H02-25-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-25-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-50-25 | 79.6% | 95.9% | 98.0% | 0.8763 | 18 | 0 | 0 / 0 |
+| Hybrid H02-50-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-50-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-75-25 | 81.6% | 98.0% | 98.0% | 0.8960 | 19 | 0 | 0 / 0 |
+| Hybrid H02-75-50 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid H02-75-75 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J01 | 77.6% | 93.9% | 98.0% | 0.8610 | 17 | 0 | 0 / 0 |
+| Hybrid J02 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J03 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J04 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J05 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J06 | 81.6% | 98.0% | 98.0% | 0.8926 | 19 | 0 | 0 / 0 |
+| Hybrid J07 | 79.6% | 95.9% | 98.0% | 0.8773 | 18 | 0 | 0 / 0 |
+| Hybrid J08 | 79.6% | 93.9% | 98.0% | 0.8702 | 18 | 0 | 0 / 0 |
+
+[AI-A04.1](AI-A04.1-Hybrid-Enhancement.md) uses V02 characteristics and five-shot maximum. H01 applies characteristics first, H02 applies images first. Suffixes always give characteristic and image percentages respectively. J01–J08 are direct blends. The 18 matched controls reproduced their paired rows.
 
 See [AI-A03.2](AI-A03.2-Three-Shot-Recognition.md) for the frozen three-shot choices, paired differences and per-species results.
 
