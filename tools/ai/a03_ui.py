@@ -1,4 +1,4 @@
-"""Package frozen AI-A03.2 vectors for local development. No encoding."""
+"""Package frozen AI-A03.3 vectors for local development. No encoding."""
 import argparse
 import base64
 import json
@@ -8,9 +8,9 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from a03_split import INVENTORY, SOURCE, SPLIT, digest
-from a03_three import OUT, SELECTION, frozen
+from a03_five import OUT, SELECTION, frozen
 from a03 import PREVIOUS, SPLIT_ID, partition, stage
-from a01 import ASSETS, read
+from a01 import ASSETS, photo, read
 from species_embeddings import require
 
 
@@ -29,7 +29,7 @@ def prepare(previews):
     groups = frozen()["references"]
     by_hash = {r["sha256"]: (r["expected_id"], v) for r, v in zip(records, images, strict=True)}
     manifest = read(ASSETS / "embeddings.json")
-    meta = dict(version="AI-A03.2", selection=SELECTION, split=SPLIT_ID, model=manifest["model"],
+    meta = dict(version="AI-A03.3", selection=SELECTION, split=SPLIT_ID, model=manifest["model"],
                 revision=manifest["revision"], dataset=manifest["datasetVersion"],
                 master=manifest["masterSha256"], embeddings=manifest["sha256"],
                 encoder=read(INVENTORY / "info.json")["signature"]["encoder"])
@@ -49,7 +49,7 @@ def prepare(previews):
                 if previews:
                     source = Path(ref["path"])
                     require(digest(source) == checksum, "Changed reference photo")
-                    with Image.open(source) as original:
+                    with photo(source) as original:
                         image = ImageOps.exif_transpose(original).convert("RGB")
                         image.thumbnail((320, 320), Image.Resampling.LANCZOS)
                         image.info.clear()
@@ -67,5 +67,5 @@ def prepare(previews):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--previews", action="store_true", help="Prepare 18 private thumbnails")
+    parser.add_argument("--previews", action="store_true", help="Prepare 30 private thumbnails")
     prepare(parser.parse_args().previews)

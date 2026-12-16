@@ -6,7 +6,7 @@ import { rank, rankCandidates, type Species } from '../src/modules/identificatio
 import type { Bird } from '../src/modules/bird/catalogue'
 
 const scores: Scores = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map((taxonomy, i) => ({
-  id: String(i), taxonomy, original: i + 1, covered: i !== 1, referenceId: null, analysis: null,
+  id: String(i), taxonomy, original: i + 1, covered: i !== 1, referenceId: null, analysis: null, fiveAnalysis: null,
   characteristic: i === 1 ? null : i / 5, reference: i === 1 ? null : -i / 5,
 }))
 
@@ -30,16 +30,20 @@ test('three scores distinguish centroid normalization from averaging', () => {
   expect(result.prototype).toBeCloseTo(1)
   expect(result.maximum).toBe(1)
   expect(result.mean).toBeCloseTo(1 / 3)
+  const five = aggregate(q, [...refs, refs[0], refs[1]])
+  expect(five.mean).toBeCloseTo(.4)
+  expect(five.maximum).toBe(1)
+  expect(five.prototype).toBeCloseTo(2 / Math.sqrt(5))
   expect(() => aggregate(q, refs.slice(1))).toThrow()
 })
 
-const folder = 'tools/ai/outputs/ai-a03-2/'
+const folder = 'tools/ai/outputs/ai-a03-3/'
 const asset = folder + 'private/vectors.json'
 function json(path: string) {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
-test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and 22 configurations', async () => {
+test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and 37 configurations', async () => {
   const master = json('public/local-ai/birds.json')
   const manifest = json('public/local-ai/embeddings.json')
   const birds = new Map<string, Species>(master.species.map((b: Species) => [b.id, b]))
@@ -63,14 +67,17 @@ test.skipIf(!existsSync(asset))('frozen Python parity across 49 photos and 22 co
       expect(r.reference).toBeCloseTo(c.diagnostic[r.id], 7)
       if (r.original <= 10) expect(r.characteristic).toBeCloseTo(c.evidence.characteristic[r.id], 7)
     }
-    for (const method of ['prototype', 'maximum', 'mean'] as const) {
-      for (const weight of [10, 25, 50, 75, 100]) {
-        const rows = rerank(base, 'three', 10, weight / 100, method)
-        const saved = c.results[method + '-' + weight]
-        expect(rows.map(r => r.id)).toEqual([...saved.final, ...c.order.slice(10)])
-        for (const r of rows.filter(r => r.covered)) {
-          expect(r.three).toBeCloseTo(c.three[r.id][method], 10)
-          if (r.shortlist) expect(r.combined).toBeCloseTo(saved.combined[r.id], 10)
+    for (const shot of ['three', 'five'] as const) {
+      const prefix = shot === 'five' ? 'five-' : ''
+      for (const method of ['prototype', 'maximum', 'mean'] as const) {
+        for (const weight of [10, 25, 50, 75, 100]) {
+          const rows = rerank(base, shot, 10, weight / 100, method)
+          const saved = c.results[prefix + method + '-' + weight]
+          expect(rows.map(r => r.id)).toEqual([...saved.final, ...c.order.slice(10)])
+          for (const r of rows.filter(r => r.covered)) {
+            expect(r[shot]).toBeCloseTo(c[shot][r.id][method], 10)
+            if (r.shortlist) expect(r.combined).toBeCloseTo(saved.combined[r.id], 10)
+          }
         }
       }
     }

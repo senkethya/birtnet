@@ -3,6 +3,7 @@ import unittest
 
 import numpy as np
 
+import a03_five
 from a03_three import aggregate, frozen, MANIFEST
 
 
@@ -33,3 +34,27 @@ class ThreeShotTests(unittest.TestCase):
                 self.assertNotIn(photo["sha256"], hashes)
                 hashes.add(photo["sha256"])
         self.assertEqual(len(hashes), 67)
+
+    def test_five_shot_scores(self):
+        refs = np.eye(5, 768)
+        q = .6 * refs[0] + .8 * refs[4]
+        scores = aggregate(q, refs)
+        self.assertEqual(scores["individual"], [.6, 0, 0, 0, .8])
+        self.assertAlmostEqual(scores["maximum"], .8)
+        self.assertAlmostEqual(scores["mean"], 1.4 / 5)
+        self.assertAlmostEqual(scores["prototype"], 1.4 / np.sqrt(5))
+
+    @unittest.skipUnless(a03_five.MANIFEST.exists(), "Local five-shot selection unavailable")
+    def test_nested_five_shot_selection(self):
+        prior, current = frozen(), a03_five.frozen()
+        self.assertEqual(current["queries"], prior["queries"])
+        hashes = set(current["queries"])
+        for key, group in current["references"].items():
+            photos = group["photos"]
+            self.assertEqual(photos[:3], prior["references"][key]["photos"])
+            self.assertEqual([p["role"] for p in photos[3:]], ["reserve", "reserve"])
+            for photo in photos:
+                self.assertEqual(key, photo["id"])
+                self.assertNotIn(photo["sha256"], hashes)
+                hashes.add(photo["sha256"])
+        self.assertEqual(len(hashes), 79)

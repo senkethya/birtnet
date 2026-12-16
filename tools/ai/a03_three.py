@@ -70,7 +70,10 @@ def summary(cases, names, key, comparison):
                  traits=c["evidence"]["reference"], **c["results"][key]) for c in cases]
     stats = summarize(rows, names)
     stats["mrr"] = mean(1 / r["after"] for r in rows)
-    for label, base in (("base", "baseline"), ("one", comparison)):
+    comparisons = {"base": "baseline", "one": comparison}
+    if key.startswith("five-"):
+        comparisons["three"] = key.removeprefix("five-")
+    for label, base in comparisons.items():
         for change, before in (("fixed", False), ("lost", True)):
             stats[label + "_" + change] = [c["photo"]["index"] for c in cases
                 if (c["results"][base]["after"] == 1) == before
@@ -78,12 +81,9 @@ def summary(cases, names, key, comparison):
     return stats
 
 
-def run(name):
-    from a03 import CONFIGS, enhance, evaluate, stage
-    from a01 import read, save
-    out = OUT / name
-    if not name.replace("-", "").isalnum() or out.exists():
-        raise ValueError("Use a fresh run name")
+def replay():
+    from a03 import CONFIGS, evaluate, stage
+    from a01 import read
     selection = frozen()
     data = evaluate()
     cases = data["cases"]
@@ -96,11 +96,18 @@ def run(name):
     for method in METHODS:
         for i, weight in enumerate(stage.WEIGHTS[1:], 1):
             configs[f"{method}-{int(weight*100)}"] = (method, weight, f"E0{i}")
+    score_set(cases, selection, configs, "three")
+    return data, configs
+
+
+def score_set(cases, selection, configs, shot):
+    from a03 import enhance
+    count = {"three": 3, "five": 5}[shot]
     with np.load(INVENTORY / "images.npz") as cache:
         vectors = {}
         for key, group in selection["references"].items():
             refs = np.stack([cache[p["sha256"]] for p in group["photos"]]).astype(float)
-            if refs.shape != (3, 768) or not np.all(abs(np.linalg.norm(refs, axis=1) - 1) < 1e-5):
+            if refs.shape != (count, 768) or not np.all(abs(np.linalg.norm(refs, axis=1) - 1) < 1e-5):
                 raise ValueError("Invalid reference embeddings")
             vectors[key] = refs
         for c in cases:
@@ -110,7 +117,7 @@ def run(name):
                 scores[key] = aggregate(q, refs)
                 if abs(scores[key]["individual"][0] - c["diagnostic"][key]) > 1e-12:
                     raise ValueError("One-shot mismatch")
-            c["three"] = scores
+            c[shot] = scores
             for label, (method, weight, _) in configs.items():
                 if method not in METHODS:
                     continue
@@ -118,21 +125,36 @@ def run(name):
                 result = enhance(c["initial"], c["taxonomy"], evidence, weight)
                 result["after"] = result["final"].index(c["expected"]) + 1 if c["rank"] <= 10 else c["rank"]
                 c["results"][label] = result
+
+
+def write_results(out, data, configs, selection_id, shots=("three",)):
+    from a01 import save
+    cases = data["cases"]
     groups = {"all": cases}
-    for key in selection["references"]:
+    for key in data["references"]:
         groups[data["names"][key]] = [c for c in cases if c["expected"] == key]
     report = {}
     for group, subset in groups.items():
         metrics = {k: summary(subset, data["names"], k, comp) for k, (_, _, comp) in configs.items()}
-        for method in METHODS:
-            correct = mean(c["three"][c["expected"]][method] for c in subset)
-            rival = mean(max(v[method] for k, v in c["three"].items() if k != c["expected"]) for c in subset)
-            metrics[method] = [correct, rival, correct - rival]
+        for shot in shots:
+            for method in METHODS:
+                correct = mean(c[shot][c["expected"]][method] for c in subset)
+                rival = mean(max(v[method] for k, v in c[shot].items() if k != c["expected"]) for c in subset)
+                key = method if shot == "three" else "five-" + method
+                metrics[key] = [correct, rival, correct - rival]
         report[group] = metrics
     out.mkdir()
     save(out / "summary.json", report)
-    save(out / "cases.json", dict(selection=SELECTION, configs=configs, cases=cases))
+    save(out / "cases.json", dict(selection=selection_id, configs=configs, cases=cases))
     print(out, digest(out / "cases.json"))
+
+
+def run(name):
+    out = OUT / name
+    if not name.replace("-", "").isalnum() or out.exists():
+        raise ValueError("Use a fresh run name")
+    data, configs = replay()
+    write_results(out, data, configs, SELECTION)
 
 
 if __name__ == "__main__":

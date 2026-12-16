@@ -1,7 +1,7 @@
 import { checkUnit, type Match } from './service'
 
 export const counts = [5, 10, 20, 50, 100, 623]
-export type Method = 'taxonomy' | 'characteristic' | 'reference' | 'three'
+export type Method = 'taxonomy' | 'characteristic' | 'reference' | 'three' | 'five'
 export type Representation = 'prototype' | 'maximum' | 'mean'
 export interface Reference<T = Float32Array> { index: number, referenceId: string, vector: T }
 export interface Profile {
@@ -18,14 +18,18 @@ function cosine(image: Float32Array, vector: Float32Array) {
   return score
 }
 
-export function aggregate(image: Float32Array, references: Reference[]) {
-  if (references.length !== 3) throw Error('Expected three frozen references')
-  const individual = references.map(r => ({ index: r.index, referenceId: r.referenceId, score: cosine(image, r.vector) }))
-  const mean = individual.reduce((sum, r) => sum + r.score, 0) / 3
+function compare(image: Float32Array, references: Reference[]) {
+  return references.map(r => ({ index: r.index, referenceId: r.referenceId, score: cosine(image, r.vector) }))
+}
+
+export function aggregate(image: Float32Array, references: Reference[], individual = compare(image, references)) {
+  const n = references.length
+  if ((n !== 3 && n !== 5) || individual.length !== n) throw Error('Invalid reference count')
+  const mean = individual.reduce((sum, r) => sum + r.score, 0) / n
   // q · normalize(centroid) = mean of the three dots divided by the centroid norm.
   let squared = 0
   for (let i = 0; i < image.length; i++) {
-    const x = (references[0].vector[i] + references[1].vector[i] + references[2].vector[i]) / 3
+    const x = references.reduce((sum, r) => sum + r.vector[i], 0) / n
     squared += x * x
   }
   const norm = Math.sqrt(squared)
@@ -37,12 +41,14 @@ export function measure(matches: Match[], image: Float32Array, profiles: Map<str
   checkUnit(image)
   return matches.map(({ id, score }, i) => {
     const p = profiles.get(id)
-    const analysis = p ? aggregate(image, p.references) : null
+    const individual = p ? compare(image, p.references) : []
+    const analysis = p ? aggregate(image, p.references.slice(0, 3), individual.slice(0, 3)) : null
+    const fiveAnalysis = p ? aggregate(image, p.references, individual) : null
     return {
       id, original: i + 1, taxonomy: score, covered: !!p,
       characteristic: p ? cosine(image, p.characteristic) : null,
       reference: analysis?.individual[0].score ?? null,
-      referenceId: analysis?.individual[0].referenceId ?? null, analysis,
+      referenceId: analysis?.individual[0].referenceId ?? null, analysis, fiveAnalysis,
     }
   })
 }
@@ -50,13 +56,14 @@ export function measure(matches: Match[], image: Float32Array, profiles: Map<str
 export type Scores = ReturnType<typeof measure>
 
 export function rerank(scores: Scores, method: Method, k: number, weight: number, representation: Representation = 'prototype') {
-  const rows = scores.map(row => {
+  const rows = scores.map(({ fiveAnalysis, ...row }) => {
     const shortlist = row.original <= k
     const three = method === 'three' ? row.analysis?.[representation] ?? null : null
-    const evidence = method === 'three' ? three : row[method]
+    const five = method === 'five' ? fiveAnalysis?.[representation] ?? null : null
+    const evidence = method === 'five' ? five : method === 'three' ? three : row[method]
     const combined = method !== 'taxonomy' && shortlist && evidence !== null
       ? (1 - weight) * row.taxonomy + weight * evidence : row.taxonomy
-    return { ...row, three, shortlist, combined, enhanced: row.original, movement: 0 }
+    return { ...row, analysis: method === 'five' ? fiveAnalysis : row.analysis, three, five, shortlist, combined, enhanced: row.original, movement: 0 }
   })
   // Stable sort only the covered species. Keep their original set of positions.
   const slots = rows.filter(row => row.shortlist && row.covered)

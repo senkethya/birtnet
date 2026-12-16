@@ -12,7 +12,7 @@ type Language = 'en' | 'km'
 const copy = {
   en: {
     method: 'Method', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
-    three: 'Three-shot', representation: 'Reference representation', prototype: 'Normalized mean prototype',
+    three: 'Three-shot', five: 'Five-shot', representation: 'Reference representation', prototype: 'Normalized mean prototype',
     maximum: 'Maximum similarity', mean: 'Mean similarity', photo: 'Reference photo',
     weight: 'Enhancement weight', retrieval: 'Retrieve', display: 'Display', all: 'All', top: 'Top',
     original: 'Original', enhanced: 'Enhanced', movement: 'Move', combined: 'Combined', species: 'Species',
@@ -29,7 +29,7 @@ const copy = {
   },
   km: {
     method: 'វិធីសាស្ត្រ', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
-    three: 'រូបយោងបី', representation: 'វិធីបញ្ចូលរូបយោង', prototype: 'វ៉ិចទ័រមធ្យមប្រវែងមួយ',
+    three: 'រូបយោងបី', five: 'រូបយោងប្រាំ', representation: 'វិធីបញ្ចូលរូបយោង', prototype: 'វ៉ិចទ័រមធ្យមប្រវែងមួយ',
     maximum: 'ភាពស្រដៀងអតិបរមា', mean: 'ភាពស្រដៀងមធ្យម', photo: 'រូបយោង',
     weight: 'ទម្ងន់បន្ថែម', retrieval: 'ទាញយក', display: 'បង្ហាញ', all: 'ទាំងអស់', top: 'កំពូល',
     original: 'ដើម', enhanced: 'ក្រោយកែ', movement: 'បម្រែបម្រួល', combined: 'ពិន្ទុរួម', species: 'ប្រភេទ',
@@ -49,7 +49,8 @@ type Labels = typeof copy.en
 const standard: Column[] = ['original', 'enhanced', 'taxonomy', 'characteristic', 'reference', 'combined', 'movement']
 
 function columnsFor(rows: Prediction[]): Column[] {
-  return rows.some(r => r.three !== null) ? [...standard.slice(0, 5), 'three', 'combined', 'movement'] : standard
+  const column = rows.some(r => r.five !== null) ? 'five' : rows.some(r => r.three !== null) ? 'three' : null
+  return column ? [...standard.slice(0, 5), column, 'combined', 'movement'] : standard
 }
 
 function value(row: Prediction, column: Column) {
@@ -80,7 +81,7 @@ function Investigation({ bird, data, rows, t, selected = false }: {
     </> : <p>{t.excluded}</p>}
     {selected && <>
       {row?.analysis ? <div className="lab-references">
-        {row.analysis.individual.slice(0, row.three === null ? 1 : 3).map(ref =>
+        {row.analysis.individual.slice(0, row.five !== null ? 5 : row.three !== null ? 3 : 1).map(ref =>
           <figure key={ref.referenceId}>
             <Preview id={ref.referenceId} t={t} />
             <figcaption>{t.photo} #{ref.index} · <strong>{ref.score.toFixed(5)}</strong>
@@ -175,6 +176,7 @@ export default function Research({ file, crop, result, language }: Props) {
   const [data, setData] = useState<ResearchData>()
   const [failed, setFailed] = useState(false)
   const [method, setMethod] = useState<Method>('characteristic')
+  const multiple = method === 'three' || method === 'five'
   const [representation, setRepresentation] = useState<Representation>('prototype')
   const [weights, setWeights] = useState(readWeights)
   const [k, setK] = useState(20)
@@ -212,8 +214,8 @@ export default function Research({ file, crop, result, language }: Props) {
   async function save(expected: string | null, notes: string, conditions: string) {
     if (!file || !rows || !data) throw Error('Missing result')
     await downloadCase(file, { assets: data.meta, crop: crop ?? null, method, retrieval: k,
-      referenceCount: method === 'three' ? 3 : method === 'reference' ? 1 : 0,
-      representation: method === 'three' ? representation : null,
+      referenceCount: method === 'five' ? 5 : method === 'three' ? 3 : method === 'reference' ? 1 : 0,
+      representation: multiple ? representation : null,
       weightsPercent: weights, activeWeightPercent: weight, expectedSpeciesId: expected,
       expectedEligible: expected ? rows.some(row => row.id === expected) : null,
       notes, conditions, candidates: rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
@@ -227,11 +229,12 @@ export default function Research({ file, crop, result, language }: Props) {
           <option value="characteristic">{t.characteristic}</option>
           <option value="reference">{t.reference}</option>
           <option value="three">{t.three}</option>
+          <option value="five">{t.five}</option>
         </select></label>
         {count(t.retrieval, k, setK)}
         {count(t.display, display, setDisplay)}
       </div>
-      {method === 'three' && <label>{t.representation}
+      {multiple && <label>{t.representation}
         <select className="input" value={representation} onChange={e => setRepresentation(e.target.value as Representation)}>
           <option value="prototype">{t.prototype}</option>
           <option value="maximum">{t.maximum}</option>
