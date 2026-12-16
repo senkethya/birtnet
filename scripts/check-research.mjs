@@ -207,6 +207,38 @@ try {
     }
   }
   console.log('Global policies, cached query and evidence exports passed')
+  for (const mode of ['C01', 'C02', 'C03', 'C04']) {
+    await controls.first().selectOption(mode)
+    await controls.nth(1).selectOption('20')
+    await controls.nth(2).selectOption('5')
+    await controls.nth(3).selectOption('2')
+    await page.getByText(/Requested → actual/).waitFor()
+    const pending = page.waitForEvent('download')
+    await page.getByText('Export JSON').click()
+    const item = JSON.parse(readFileSync(await (await pending).path()))
+    const run = item.cascade
+    assert.equal(run.architecture, mode)
+    assert.equal(item.referenceCount, 5)
+    assert.equal(item.representation, 'maximum')
+    assert.deepEqual(run.requested, [20, 5, 2])
+    assert.deepEqual(run.populations.map(ids => ids.length), run.actual)
+    assert.equal(run.eliminated.length, 623 - run.actual[2])
+    assert.deepEqual(run.expected, run.traces[fixture.expected])
+    if (mode === 'C03' || mode === 'C04') assert.deepEqual(run.actual, run.requested)
+    else assert.ok(run.actual[2] > 2)
+    for (const id of run.populations[2]) assert.ok(run.populations[1].includes(id))
+    await table.nth(20).locator('button').click()
+    await page.getByText('Stage 1 · outside retrieval', { exact: true }).last().waitFor()
+  }
+  assert.equal(await page.evaluate(() => window.runs), 1)
+  await page.setViewportSize({ width: 375, height: 840 })
+  await page.locator('.language').click()
+  await page.getByText(/ស្នើ → ជាក់ស្ដែង/).waitFor()
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth))
+  await page.locator('.language').click()
+  await controls.nth(1).selectOption('10')
+  await controls.first().selectOption('H03')
+  console.log('Cascade controls, counts, inspection, localization and exports passed')
   const outsider = record.candidates.find(row => !row.shortlist)
   const outsiderName = await page.evaluate(async id => {
     const { loadResearch } = await import('/src/infrastructure/research.ts')

@@ -1,3 +1,4 @@
+import { cascade, type Cascade, type Limits } from '../src/modules/identification/cascade'
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { validateResearch } from '../src/infrastructure/research'
@@ -176,6 +177,59 @@ test.skipIf(!existsSync(globalFile))('both populations match Python scores, rank
       expect(result.filter(r => r.displaced).map(r => r.id)).toEqual(saved.displaced)
       expect(result.slice(k).every(r => r.original === r.enhanced && r.combined === r.taxonomy)).toBe(true)
       for (const r of result.slice(0, k)) expect(r.combined).toBeCloseTo(saved.scores[r.id], 12)
+    }
+  }
+}, 60000)
+
+test('independent retention keeps missing slots but can eliminate measured zero', () => {
+  const rows = rerank(scores, 'reference', 4, 0)
+  const result = cascade(rows, 'C02', [4, 1, 1])
+  expect(result.traces['0'].second?.score).toBe(0)
+  expect(result.traces['0'].reason).toBe('middleCut')
+  expect(result.traces['0'].third).toBeNull()
+  expect(result.traces['1'].second?.score).toBeNull()
+  expect(result.actual).toEqual([4, 2, 2])
+  expect(result.traces['4'].reason).toBe('retrievalCut')
+  expect(() => cascade(rows, 'C01', [4, 5, 1])).toThrow()
+  const tied = cascade(rows.map(r => ({ ...r, imageScore: .5 })), 'C01', [4, 2, 1])
+  expect(tied.populations[1]).toEqual(['0', '1'])
+})
+
+const cascadeFile = 'tools/ai/outputs/ai-a04-3/run-2/cases.json'
+test.skipIf(!existsSync(cascadeFile) || !existsSync(globalFile))('cascade parity for both frozen populations and controls', () => {
+  const source = json(globalFile)
+  const saved = json(cascadeFile)
+  for (const group of ['A', 'B']) for (const [index, c] of source.populations[group].entries()) {
+    const record = saved.populations[group][index]
+    expect([record.sha256, record.target]).toEqual([c.sha256, c.target])
+    const rows = rerank(c.order.map((id: string, i: number) => ({
+      id, original: i + 1, taxonomy: c.taxonomy[id], characteristic: c.characteristic[id] ?? null,
+      covered: id in c.reference, reference: c.reference[id] ?? null, referenceId: null, analysis: null, fiveAnalysis: null,
+    })), 'reference', 20, 0)
+    const keys = Object.keys(record.results).filter(key => key.startsWith('C'))
+    expect(keys).toHaveLength(36)
+    for (const key of keys) {
+      const [mode, config, end] = key.split('-')
+      const k = Number(config.slice(1))
+      const limits: Limits = saved.filters[config] ?? [k, k, Number(end)]
+      const run = cascade(rows, mode as Cascade, limits)
+      const expected = record.results[key]
+      expect(run.populations[0]).toEqual(c.order.slice(0, limits[0]))
+      expect(run.actual).toEqual(expected.counts)
+      expect(run.traces[c.target].finalRank).toBe(expected.rank)
+      expect(run.eliminated.length).toBe(623 - expected.counts[2])
+      for (const stage of ['second', 'third'] as const) {
+        const step = expected[stage]
+        expect(run.populations[stage === 'second' ? 1 : 2]).toEqual(step.kept)
+        for (const [i, id] of step.ranked.entries()) {
+          const actual = run.traces[id][stage]!
+          if (actual.rank !== i + 1 || actual.kept !== step.kept.includes(id)) throw Error(key + ' rank mismatch')
+          if (id in step.scores) {
+            if (actual.score === null || Math.abs(actual.score - step.scores[id]) > 1e-12) throw Error(key + ' score mismatch')
+          } else if (actual.score !== null) throw Error(key + ' missing evidence')
+          if (stage === 'second' && !actual.kept && run.traces[id].third) throw Error(key + ' re-entry')
+        }
+      }
     }
   }
 }, 60000)

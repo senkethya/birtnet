@@ -3,6 +3,7 @@ import { readWeights, rememberWeights, downloadCase, loadResearch, type Research
 import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
 import type { Crop } from '../modules/identification/crop'
 import { hybridPlan, type Architecture, type Policy, type Evidence, counts, displayRows, measure, rerank, type Column, type Method, type Prediction, type Representation } from '../modules/identification/research'
+import { cascade, cascades, type Cascade, type Run } from '../modules/identification/cascade'
 import { BirdNames } from '../shared/BirdNames'
 import { BirdSummary } from './BirdSummary'
 import type { State } from './runtime'
@@ -11,6 +12,14 @@ import './research.css'
 type Language = 'en' | 'km'
 const copy = {
   en: {
+    C01: 'Independent · images first', C02: 'Independent · characteristics first',
+    C03: 'Cumulative · images first', C04: 'Cumulative · characteristics first',
+    middle: 'Keep after stage 2', final: 'Keep after stage 3', retained: 'Requested → actual',
+    stage: 'Stage', kept: 'Kept', decision: 'Outcome', survived: 'Retained',
+    retrievalCut: 'Stage 1 · outside retrieval', middleCut: 'Stage 2 · below cutoff', finalCut: 'Stage 3 · below cutoff',
+    independent: 'Rank by each source alone. Missing scores (—) keep their slots and can exceed the requested count.',
+    cumulative: 'Average all available evidence so far, including taxonomy. — means unavailable.',
+    rankScore: 'Rank / score', finalRank: 'Final rank',
     H01: 'Characteristics → Images', H02: 'Images → Characteristics', H03: 'Joint hybrid',
     policy: 'Scoring policy', P01: 'Fixed positions', P02: 'Available-evidence average',
     P03: 'Additive points', P04: 'Baseline-relative adjustment', coefficient: 'Shared C and R coefficient',
@@ -36,6 +45,14 @@ const copy = {
     general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
   },
   km: {
+    C01: 'ឯករាជ្យ · រូបយោងមុន', C02: 'ឯករាជ្យ · លក្ខណៈមុន',
+    C03: 'បូកបញ្ចូល · រូបយោងមុន', C04: 'បូកបញ្ចូល · លក្ខណៈមុន',
+    middle: 'រក្សាក្រោយដំណាក់កាលទី២', final: 'រក្សាក្រោយដំណាក់កាលទី៣', retained: 'ស្នើ → ជាក់ស្ដែង',
+    stage: 'ដំណាក់កាលទី', kept: 'រក្សា', decision: 'លទ្ធផល', survived: 'បានរក្សាទុក',
+    retrievalCut: 'ទី១ · ក្រៅបញ្ជី', middleCut: 'ទី២ · ក្រោមកម្រិតកំណត់', finalCut: 'ទី៣ · ក្រោមកម្រិតកំណត់',
+    independent: 'ចាត់លំដាប់តាមប្រភពនីមួយៗ។ ពិន្ទុខ្វះ (—) រក្សាទីតាំង ហើយអាចលើសចំនួនស្នើ។',
+    cumulative: 'មធ្យមនៃទិន្នន័យដែលមាន រួមទាំងចំណាត់ថ្នាក់ដើម។ — គ្មានទិន្នន័យ។',
+    rankScore: 'លំដាប់ / ពិន្ទុ', finalRank: 'លំដាប់ចុងក្រោយ',
     H01: 'លក្ខណៈ → រូបយោង', H02: 'រូបយោង → លក្ខណៈ', H03: 'បញ្ចូលរួម',
     policy: 'វិធីគណនាពិន្ទុ', P01: 'ទីតាំងថេរ', P02: 'មធ្យមតាមទិន្នន័យដែលមាន',
     P03: 'បូកពិន្ទុ', P04: 'កែតម្រូវធៀបនឹងពិន្ទុដើម', coefficient: 'មេគុណរួម C និង R',
@@ -95,16 +112,17 @@ function Preview({ id, t }: { id?: string, t: Labels }) {
     onError={() => setFailed(true)} /> : <p>{t.missing}</p>
 }
 
-function Investigation({ bird, data, rows, t, selected = false }: {
-  bird: Bird, data: ResearchData, rows: Prediction[], t: Labels, selected?: boolean
+function Investigation({ bird, data, rows, t, run, selected = false }: {
+  bird: Bird, data: ResearchData, rows: Prediction[], t: Labels, run?: Run, selected?: boolean
 }) {
-  const columns = columnsFor(rows)
+  const columns: Column[] = run ? ['original', 'taxonomy', 'characteristic', 'imageScore'] : columnsFor(rows)
   const row = rows.find(r => r.id === bird.id)
   const profile = data.profiles.get(bird.id)
   return <div className="investigation">
     <BirdNames bird={bird} />
     {row ? <>
       <p>{t.eligible} · {t.shortlist} {row.shortlist ? t.yes : t.no} · {t.covered} {row.covered ? t.yes : t.no}</p>
+      {run && <p><strong>{t[run.traces[row.id].reason]}</strong> · {t.finalRank} {run.traces[row.id].finalRank ?? '—'}</p>}
       <dl>{columns.map(col => <div key={col}><dt>{t[col]}</dt><dd>{value(row, col)}</dd></div>)}</dl>
       {row.contributions && <p>{t.weighted} · {contributions(row)}</p>}
       {!row.shortlist && <p>{t.outside}</p>}
@@ -127,6 +145,44 @@ function Investigation({ bird, data, rows, t, selected = false }: {
       </>}
     </>}
   </div>
+}
+
+function StageTable({ run, rows, data, display, t, selected, select }: {
+  run: Run, rows: Prediction[], data: ResearchData, display: number, t: Labels, selected: string, select: (id: string) => void
+}) {
+  const cumulative = run.scoring === 'cumulative'
+  const second = (cumulative ? 'B + ' : '') + run.order[0]
+  const third = cumulative ? 'B + C + R' : run.order[1]
+  return <section className="lab-table">
+    <h2>{t.predictions}</h2>
+    <p>{t[run.scoring]} B = {t.taxonomy} · C = {t.characteristic} · R = {t.imageScore}</p>
+    <p>{t.retained} · {run.requested.map((n, i) => n + ' → ' + run.actual[i]).join(' · ')}</p>
+    <div className="table-scroll" tabIndex={0}>
+      <table aria-label={t.predictions}>
+        <thead><tr>
+          <th>{t.original}</th><th>{t.species}</th><th>B</th><th>C</th><th>R</th>
+          <th>{t.stage} 2 · {second} · {t.rankScore}</th><th>{t.kept}</th>
+          <th>{t.stage} 3 · {third} · {t.rankScore}</th><th>{t.kept}</th>
+          <th>{t.finalRank}</th><th>{t.decision}</th>
+        </tr></thead>
+        <tbody>{rows.slice(0, display).map(row => {
+          const { second, third, finalRank, reason } = run.traces[row.id]
+          return <tr key={row.id} data-selected={selected === row.id}>
+            <td>{row.original}</td>
+            <td><button className="inspect" aria-pressed={selected === row.id} onClick={() => select(row.id)}>
+              <BirdNames bird={data.byId.get(row.id)!} />
+            </button></td>
+            <td>{value(row, 'taxonomy')}</td><td>{value(row, 'characteristic')}</td><td>{value(row, 'imageScore')}</td>
+            <td>{second ? second.rank + ' / ' + (second.score?.toFixed(5) ?? '—') : '—'}</td>
+            <td>{second ? second.kept ? t.yes : t.no : '—'}</td>
+            <td>{third ? third.rank + ' / ' + (third.score?.toFixed(5) ?? '—') : '—'}</td>
+            <td>{third ? third.kept ? t.yes : t.no : '—'}</td>
+            <td>{finalRank ?? '—'}</td><td>{t[reason]}</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </div>
+  </section>
 }
 
 const Comparison = memo(function Comparison({ rows, data, display, t, selected, select }: {
@@ -174,7 +230,8 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
   </section>
 })
 
-function CaseForm({ data, rows, t, save }: {
+function CaseForm({ data, rows, t, run, save }: {
+  run?: Run,
   data: ResearchData, rows: Prediction[], t: Labels,
   save: (expected: string | null, notes: string, conditions: string) => Promise<void>
 }) {
@@ -192,7 +249,7 @@ function CaseForm({ data, rows, t, save }: {
     <h2>{t.expected}</h2>
     {expected ? <>
       <button className="button" onClick={() => setExpected(undefined)}>{t.clear}</button>
-      <Investigation bird={expected} rows={rows} data={data} t={t} />
+      <Investigation bird={expected} run={run} rows={rows} data={data} t={t} />
     </> : <>
       <input type="search" className="input" aria-label={t.search} placeholder={t.search} value={query}
         onChange={e => setQuery(e.target.value)} />
@@ -212,7 +269,7 @@ export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
   const [data, setData] = useState<ResearchData>()
   const [failed, setFailed] = useState(false)
-  const [mode, setMode] = useState<Method | Architecture>('characteristic')
+  const [mode, setMode] = useState<Method | Architecture | Cascade>('characteristic')
   const [shots, setShots] = useState<'reference' | 'three' | 'five'>('five')
   const [layers, setLayers] = useState({ taxonomy: 0, characteristic: .5, image: .5 })
   const [choice, setPolicy] = useState<Policy>('P01')
@@ -223,13 +280,18 @@ export default function Research({ file, crop, result, language }: Props) {
   const hybrid = mode === 'H01' || mode === 'H02' || mode === 'H03'
   const plan = useMemo(() => hybrid ? hybridPlan(mode, mode === 'H03' ? joint : layers) : undefined,
     [mode, hybrid, joint, layers])
-  const method = hybrid ? shots : mode
+  const isCascade = mode === 'C01' || mode === 'C02' || mode === 'C03' || mode === 'C04'
+  const method = hybrid || isCascade ? shots : mode
   const multiple = method === 'three' || method === 'five'
   const [singleMode, setSingleMode] = useState<Representation>('prototype')
-  const representation = hybrid ? imageMode : singleMode
-  const setRepresentation = hybrid ? setImageMode : setSingleMode
+  const representation = hybrid || isCascade ? imageMode : singleMode
+  const setRepresentation = hybrid || isCascade ? setImageMode : setSingleMode
   const [weights, setWeights] = useState(readWeights)
   const [k, setK] = useState(20)
+  const [middle, setMiddle] = useState(10)
+  const [end, setEnd] = useState(5)
+  const m = Math.min(middle, k)
+  const n = Math.min(end, m)
   const [display, setDisplay] = useState(50)
   const [selection, setSelection] = useState<{ input?: Float32Array, id: string }>()
   const investigation = useRef<HTMLElement>(null)
@@ -240,25 +302,28 @@ export default function Research({ file, crop, result, language }: Props) {
     return () => { active = false }
   }, [])
   const scores = useMemo(() => result?.image && data && measure(result.matches, result.image, data.profiles), [result, data])
-  const weight = method === 'taxonomy' ? 0 : weights[method]
+  const weight = isCascade || method === 'taxonomy' ? 0 : weights[method]
   const experiment = useMemo(() => {
     if (!scores) return
     const start = performance.now()
     const rows = rerank(scores, method, k, weight / 100, representation, plan, policy, coefficient)
-    return { rows, ms: performance.now() - start }
-  }, [scores, method, k, weight, representation, plan, policy, coefficient])
+    const run = isCascade ? cascade(rows, mode, [k, m, n]) : undefined
+    return { rows, run, ms: performance.now() - start }
+  }, [scores, method, k, weight, representation, plan, policy, coefficient, isCascade, mode, m, n])
   if (failed) return <p role="alert">{t.setup}</p>
   if (!data) return <p role="status">{t.loading}</p>
   const rows = experiment?.rows
+  const run = experiment?.run
+  const winner = run ? rows?.find(row => row.id === run.populations[2][0]) : rows?.[0]
   const first = rows?.find(row => row.original === 1)
-  const active = rows?.find(row => selection?.input === result?.image && row.id === selection?.id) ?? rows?.[0]
+  const active = rows?.find(row => selection?.input === result?.image && row.id === selection?.id) ?? winner
   function inspect(id: string) {
     setSelection({ input: result?.image, id })
     investigation.current?.focus()
   }
-  function count(label: string, n: number, change: (value: number) => void) {
+  function count(label: string, n: number, change: (value: number) => void, options = counts) {
     return <label>{label}<select className="input" value={n} onChange={e => change(Number(e.target.value))}>
-      {counts.map(v => <option key={v} value={v}>{v === 623 ? t.all : t.top} {v}</option>)}
+      {options.map(v => <option key={v} value={v}>{v === 623 ? t.all : t.top} {v}</option>)}
     </select></label>
   }
   function control(key: keyof Evidence) {
@@ -282,15 +347,17 @@ export default function Research({ file, crop, result, language }: Props) {
         configured: { taxonomy: 1, characteristic: coefficient, image: coefficient } } : plan,
       referenceCount: method === 'five' ? 5 : method === 'three' ? 3 : method === 'reference' ? 1 : 0,
       representation: multiple ? representation : null,
-      weightsPercent: weights, activeWeightPercent: hybrid ? null : weight, expectedSpeciesId: expected,
+      weightsPercent: weights, activeWeightPercent: hybrid || isCascade ? null : weight, expectedSpeciesId: expected,
       expectedEligible: expected ? rows.some(row => row.id === expected) : null,
-      notes, conditions, candidates: rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
+      cascade: run && { ...run, expected: expected ? run.traces[expected] ?? null : null },
+      notes, conditions, candidates: run ? rows.map(({ id, original, taxonomy, characteristic, imageScore, analysis }) =>
+        ({ id, original, taxonomy, characteristic, imageScore, analysis, ...run.traces[id] })) : rows, inferenceMs: result?.inferenceMs, rerankingMs: experiment?.ms })
   }
   return <>
     <section className="experiment">
       <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
       <div className="lab-controls">
-        <label>{t.method}<select className="input" value={mode} onChange={e => setMode(e.target.value as Method | Architecture)}>
+        <label>{t.method}<select className="input" value={mode} onChange={e => setMode(e.target.value as Method | Architecture | Cascade)}>
           <option value="taxonomy">{t.taxonomy}</option>
           <option value="characteristic">{t.characteristic}</option>
           <option value="reference">{t.reference}</option>
@@ -299,11 +366,16 @@ export default function Research({ file, crop, result, language }: Props) {
           <option value="H01">{t.H01}</option>
           <option value="H02">{t.H02}</option>
           <option value="H03">{t.H03}</option>
+          {cascades.map(id => <option key={id} value={id}>{id} · {t[id]}</option>)}
         </select></label>
         {count(t.retrieval, k, setK)}
+        {isCascade && <>
+          {count(t.middle, m, setMiddle, [2, 3, ...counts].filter(x => x <= k))}
+          {count(t.final, n, setEnd, [2, 3, ...counts].filter(x => x <= m))}
+        </>}
         {count(t.display, display, setDisplay)}
       </div>
-      {plan && <label>{t.image}
+      {(plan || isCascade) && <label>{t.image}
         <select className="input" value={shots} onChange={e => setShots(e.target.value as typeof shots)}>
           <option value="reference">{t.reference}</option>
           <option value="three">{t.three}</option>
@@ -338,25 +410,26 @@ export default function Research({ file, crop, result, language }: Props) {
         </>}
         <p>B = {t.taxonomy} · C = {t.characteristic} · R = {t.image}</p>
       </div>}
-      {!hybrid && method !== 'taxonomy' && <label>{t.weight} · {weight}%
+      {!hybrid && !isCascade && method !== 'taxonomy' && <label>{t.weight} · {weight}%
         <input type="range" min="0" max="100" value={weight}
           onChange={e => setWeights({ ...weights, [method]: Number(e.target.value) })} />
       </label>}
       <p>{t.eligible} 623 · {t.profiles} {data.profiles.size} {rows && <>· {t.shortlist} {rows.filter(r => r.covered && r.shortlist).length}/{k}</>}</p>
-      {rows && first && <div className="lab-leaders">
+      {rows && first && winner && <div className="lab-leaders">
         <div>{t.original}<BirdNames bird={data.byId.get(first.id)!} /></div>
-        <div>{t.enhanced}<BirdNames bird={data.byId.get(rows[0].id)!} /></div>
-        <p>{t.changed} · {first.id === rows[0].id ? t.no : t.yes}</p>
+        <div>{t.enhanced}<BirdNames bird={data.byId.get(winner.id)!} /></div>
+        <p>{t.changed} · {first.id === winner.id ? t.no : t.yes}</p>
         <p>{t.inference} {result?.inferenceMs.toFixed(1)} ms · {t.timing} {experiment?.ms.toFixed(3)} ms</p>
       </div>}
       <p className="lab-version">BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
     </section>
     {rows && active && <>
-      <Comparison rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />
+      {run ? <StageTable run={run} rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />
+        : <Comparison rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />}
       <section ref={investigation} tabIndex={-1}><h2>{t.selected}</h2>
-        <Investigation bird={data.byId.get(active.id)!} rows={rows} data={data} t={t} selected />
+        <Investigation run={run} bird={data.byId.get(active.id)!} rows={rows} data={data} t={t} selected />
       </section>
-      <CaseForm data={data} rows={rows} t={t} save={save} />
+      <CaseForm run={run} data={data} rows={rows} t={t} save={save} />
     </>}
   </>
 }
