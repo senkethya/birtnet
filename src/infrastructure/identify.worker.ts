@@ -1,9 +1,10 @@
+import type { Crop } from '../modules/identification/crop'
 import { IdentificationService, type Match } from '../modules/identification/service'
 import { photoTensor } from '../modules/identification/preprocess'
 import { modelBytes, repository } from './assets'
 import { createEncoder, type Provider } from './onnx'
 
-export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean }
+export type Request = { type: 'load', provider: Provider } | { type: 'identify', file: File, includePotential: boolean, crop?: Crop }
 export type Response =
   | { type: 'ready' }
   | { type: 'result', matches: Match[], inferenceMs: number, totalMs: number }
@@ -24,7 +25,7 @@ async function handle(request: Request): Promise<Response> {
     }
   }
   const start = performance.now()
-  const pixels = await photoTensor(request.file)
+  const pixels = await photoTensor(request.file, request.crop)
   if (!service) return { type: 'error', reason: 'runtime' }
   try {
     const result = await service.identify(pixels, request.includePotential)

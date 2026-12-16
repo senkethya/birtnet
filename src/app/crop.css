@@ -1,0 +1,72 @@
+.picker.selected {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sm);
+  gap: var(--sm);
+}
+.picker.selected > img { position: static; width: auto; height: auto; max-width: 100%; max-height: 60vh; }
+.picker.selected .button { position: static; }
+.crop-preview, .crop-frame { position: relative; display: block; flex: none; }
+.crop-preview { overflow: hidden; }
+.picker .crop-preview img { position: absolute; height: auto; object-fit: contain; }
+.crop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sm);
+  margin-top: var(--sm);
+}
+.crop-actions .button { flex: auto; padding-inline: var(--sm); }
+.crop-board {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-block: var(--sm);
+  background: var(--subtle);
+  user-select: none;
+}
+.crop-frame img { display: block; width: 100%; height: 100%; image-orientation: from-image; }
+.crop-mask { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.crop-mask > div { position: absolute; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 58%); }
+.crop-selection { position: absolute; }
+.crop-handle {
+  position: absolute;
+  touch-action: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  /* Keep the centre draggable even when opposite hit areas would overlap. */
+  width: min(44px, 22px + 25%);
+  height: min(44px, 22px + 25%);
+  display: grid;
+  place-items: center;
+}
+.crop-handle:focus-visible { outline: 2px dashed white; outline-offset: -4px; box-shadow: inset 0 0 0 5px black; }
+.crop-handle.move {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: move;
+  box-shadow: inset 0 0 0 2px white, inset 0 0 0 3px rgb(0 0 0 / 55%);
+}
+.crop-handle:not(.move)::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid black;
+}
+.crop-handle.nw, .crop-handle.ne { top: -22px; }
+.crop-handle.sw, .crop-handle.se { bottom: -22px; }
+.crop-handle.nw, .crop-handle.sw { left: -22px; }
+.crop-handle.ne, .crop-handle.se { right: -22px; }
+.crop-handle.nw::before, .crop-handle.ne::before { top: 13px; }
+.crop-handle.sw::before, .crop-handle.se::before { bottom: 13px; }
+.crop-handle.nw::before, .crop-handle.sw::before { left: 13px; }
+.crop-handle.ne::before, .crop-handle.se::before { right: 13px; }
+.crop-handle.nw, .crop-handle.se { cursor: nwse-resize; }
+.crop-handle.ne, .crop-handle.sw { cursor: nesw-resize; }
+.crop-size { text-align: center; font-variant-numeric: tabular-nums; }

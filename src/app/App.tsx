@@ -6,6 +6,8 @@ import { PerchedBird } from './PerchedBird'
 import { BirdNames } from '../shared/BirdNames'
 import { Directory } from './Directory'
 import { catalogue } from '../infrastructure/catalogue'
+import type { Crop, Size } from '../modules/identification/crop'
+import { CropEditor, CropPreview } from './CropEditor'
 import { labels } from './labels'
 
 function seconds(ms: number) {
@@ -49,6 +51,9 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   const [gpu, setGpu] = useState(false)
   const [file, setFile] = useState<File>()
   const [preview, setPreview] = useState('')
+  const [image, setImage] = useState<Size>()
+  const [crop, setCrop] = useState<Crop>()
+  const [editing, setEditing] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const { status, result } = state
   const busy = status !== 'ready' && status !== 'idle'
@@ -72,6 +77,9 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     if (!next) return
     runtime.clearResult()
     const supported = ['image/jpeg', 'image/png', 'image/webp'].includes(next.type)
+    setImage(undefined)
+    setCrop(undefined)
+    setEditing(false)
     setPreview('')
     setInvalid(!supported)
     setFile(supported ? next : undefined)
@@ -82,6 +90,12 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     setPreview('')
     setFile(undefined)
     runtime.clearResult()
+  }
+
+  function applyCrop(next?: Crop) {
+    if (next !== crop) runtime.clearResult()
+    setCrop(next)
+    setEditing(false)
   }
 
   function changeRuntime() {
@@ -154,22 +168,34 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
           <div className="workspace">
             <section>
               <h2>{t.photoTitle}</h2>
-              <label className="picker panel">
-                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={select}
-                  disabled={busy} aria-label={t.choose} />
-                {preview ? <img src={preview} alt={t.preview} onError={rejectPhoto}/> :
-                  <svg className="icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <rect x="5" y="7" width="38" height="34" rx="5"/>
-                    <circle cx="17" cy="18" r="4"/>
-                    <path d="m6 35 9-8 6 5 11-12 11 12"/>
-                  </svg>}
-                <span className="button">{preview ? t.change : t.choose}</span>
-                {!preview && <span className="formats">JPEG, PNG, WebP</span>}
-              </label>
-              <button className="button primary identify" disabled={!file || !preview || status !== 'ready'}
-                onClick={() => file && runtime.identify(file, includePotential)}>
-                {status === 'running' ? t.running : t.identify}
-              </button>
+              {editing && image ? <CropEditor src={preview} image={image} crop={crop} t={t}
+                apply={applyCrop} cancel={() => setEditing(false)} /> : <>
+                <label className={'picker panel' + (preview ? ' selected' : '')}>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" onChange={select}
+                    disabled={busy} aria-label={t.choose} />
+                  {crop && image ? <CropPreview image={image} crop={crop} src={preview} alt={t.cropped} />
+                    : preview ? <img src={preview} alt={t.preview} onError={rejectPhoto}
+                      onLoad={({ currentTarget }) => setImage({ width: currentTarget.naturalWidth, height: currentTarget.naturalHeight })} /> :
+                    <svg className="icon" viewBox="0 0 48 48" aria-hidden="true">
+                      <rect x="5" y="7" width="38" height="34" rx="5"/>
+                      <circle cx="17" cy="18" r="4"/>
+                      <path d="m6 35 9-8 6 5 11-12 11 12"/>
+                    </svg>}
+                  <span className="button">{preview ? t.change : t.choose}</span>
+                  {!preview && <span className="formats">JPEG, PNG, WebP</span>}
+                </label>
+                {image && <div className="crop-actions">
+                  <button className="button" disabled={busy} onClick={() => setEditing(true)}>
+                    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>
+                    {crop ? t.editCrop : t.crop}
+                  </button>
+                  {crop && <button className="button" disabled={busy} onClick={() => applyCrop()}>{t.original}</button>}
+                </div>}
+                <button className="button primary identify" disabled={!file || !image || status !== 'ready'}
+                  onClick={() => file && runtime.identify(file, includePotential, crop)}>
+                  {status === 'running' ? t.running : t.identify}
+                </button>
+              </>}
             </section>
             <section aria-live="polite">
               <h2>{t.results}</h2>

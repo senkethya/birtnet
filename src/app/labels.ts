@@ -1,5 +1,9 @@
 export const labels = {
   en: {
+    crop: 'Crop photo', editCrop: 'Edit crop', original: 'Use original', cropped: 'Cropped bird photo',
+    applyCrop: 'Apply crop', resetCrop: 'Reset crop',
+    cropHelp: 'Drag a corner to resize or drag inside to move. Use arrow keys for fine adjustments.',
+    move: 'Move selection', nw: 'Top left corner', ne: 'Top right corner', sw: 'Bottom left corner', se: 'Bottom right corner',
     back: 'Back to directory', missingBird: 'Species not found', orderLabel: 'Order', familyLabel: 'Family',
     alsoKnown: 'Other names', history: 'Historical names', overview: 'Overview', noOverview: 'No description available yet.',
     noPhoto: 'No photograph available yet.', gallery: 'Photo gallery', full: 'View full screen', close: 'Close',
@@ -29,6 +33,10 @@ export const labels = {
     photo: 'Cannot read this photo. Try a smaller JPEG, PNG or WebP file (up to 64 MP).',
   },
   km: {
+    crop: 'កាត់រូបថត', editCrop: 'កែតំបន់កាត់', original: 'ប្រើរូបដើម', cropped: 'រូបបក្សីដែលបានកាត់',
+    applyCrop: 'អនុវត្តការកាត់', resetCrop: 'កំណត់ការកាត់ឡើងវិញ',
+    cropHelp: 'អូសជ្រុងដើម្បីប្ដូរទំហំ ឬអូសខាងក្នុងដើម្បីផ្លាស់ទី។ ប្រើគ្រាប់ចុចព្រួញដើម្បីកែតម្រូវ។',
+    move: 'ផ្លាស់ទីតំបន់កាត់', nw: 'ជ្រុងខាងឆ្វេងលើ', ne: 'ជ្រុងខាងស្ដាំលើ', sw: 'ជ្រុងខាងឆ្វេងក្រោម', se: 'ជ្រុងខាងស្ដាំក្រោម',
     back: 'ត្រឡប់ទៅបញ្ជីបក្សី', missingBird: 'រកមិនឃើញប្រភេទបក្សី', orderLabel: 'លំដាប់', familyLabel: 'អំបូរ',
     alsoKnown: 'ឈ្មោះផ្សេងទៀត', history: 'ឈ្មោះពីមុន', overview: 'សេចក្ដីសង្ខេប', noOverview: 'មិនទាន់មានការពិពណ៌នា។',
     noPhoto: 'មិនទាន់មានរូបថត។', gallery: 'កម្រងរូបថត', full: 'មើលពេញអេក្រង់', close: 'បិទ',

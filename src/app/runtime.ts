@@ -1,3 +1,4 @@
+import type { Crop } from '../modules/identification/crop'
 import type { Provider } from '../infrastructure/onnx'
 import type { Request, Response } from '../infrastructure/identify.worker'
 
@@ -63,7 +64,7 @@ export class Runtime {
     window.clearTimeout(this.timer)
     if (message.type === 'ready') {
       this.publish({ ...this.state, status: 'ready', loadMs: performance.now() - this.started })
-      if (this.pending) this.identify(this.pending.file, this.pending.includePotential)
+      if (this.pending) this.identify(this.pending.file, this.pending.includePotential, this.pending.crop)
     } else if (message.type === 'result') {
       this.pending = undefined
       this.publish({ ...this.state, status: 'ready', result: message })
@@ -87,9 +88,9 @@ export class Runtime {
     }
   }
 
-  identify(file: File, includePotential = false) {
+  identify(file: File, includePotential = false, crop?: Crop) {
     if (this.state.status !== 'ready' || !this.worker) return
-    this.pending = { type: 'identify', file, includePotential }
+    this.pending = { type: 'identify', file, includePotential, crop }
     this.publish({ ...this.state, status: 'running', error: undefined, result: undefined })
     this.send(this.pending)
   }

@@ -1,3 +1,5 @@
+import { fullImage, validateCrop, type Crop } from './crop'
+
 const size = 224
 const mean = new Float32Array([0.48145466, 0.4578275, 0.40821073])
 const std = new Float32Array([0.26862954, 0.26130258, 0.27577711])
@@ -67,14 +69,17 @@ export function preprocess({ width, height, data }: ImageData) {
   return pixels
 }
 
-export async function photoTensor(file: Blob) {
+export async function photoTensor(file: Blob, crop?: Crop) {
   const image = await createImageBitmap(file, { imageOrientation: 'from-image', colorSpaceConversion: 'none' })
   try {
-    const { width, height } = image
-    if (width * height > 64000000) throw new Error('Image too large')
+    if (image.width * image.height > 64000000) throw new Error('Image too large')
+    const region = crop ?? fullImage(image)
+    validateCrop(region, image)
+    const { x, y, width, height } = region
     const context = new OffscreenCanvas(width, height).getContext('2d')
     if (!context) throw new Error('Cannot decode image')
-    context.drawImage(image, 0, 0)
+    // Clip by translation only. The existing model transform performs the sole resize.
+    context.drawImage(image, -x, -y)
     return preprocess(context.getImageData(0, 0, width, height))
   } finally {
     image.close()

@@ -32,6 +32,25 @@ Keep the build local pending [rights clearance](THIRD_PARTY_NOTICES.md).
 
 For **Identify**, run `npm run prepare:ai` to copy the approved local AI assets
 and select **Load model** in the app.
+You can identify the full image immediately or select **Crop photo**. Drag any
+corner to resize freely and drag inside the rectangle to move it. With a handle
+focused, arrow keys adjust one original pixel and Shift with an arrow adjusts ten.
+**Reset crop** expands the draft to the whole image. **Cancel** or Escape discards
+draft changes. **Apply crop** updates the preview and clears stale matches.
+**Edit crop** reopens the original with the selection intact. **Use original**
+removes the crop. Press **Identify** to run the current selection.
+
+Cropping stays in memory. The worker decodes the original with EXIF orientation,
+clips at integer source pixels, then runs the same resize, centre crop and
+normalization. A wide or tall selection can still lose content at the edges during
+model preprocessing. Keep the bird near the centre. The original 64 MP limit
+still applies because the browser must decode the entire file.
+
+Run `node scripts/check-crop.mjs` for local Chrome interaction and EXIF checks.
+Pass a local bird photo path as the first argument to also check WASM inference
+and restored scores with the staged assets. Use a representative photo where
+the test crop changes the scores.
+
 See [BETA-01F](docs/research/BETA-01F-Browser-Inference.md) for required assets,
 browser verification and measurements. Keep the staged build local.
 
