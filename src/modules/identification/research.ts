@@ -74,6 +74,31 @@ export function hybridPlan(architecture: Architecture, configured: Evidence) {
 
 type Plan = ReturnType<typeof hybridPlan>
 
+export type Policy = 'P01' | 'P02' | 'P03' | 'P04'
+
+function center(values: (number | null)[]) {
+  const present = values.filter(n => n !== null)
+  return present.length < 2 ? null : present.reduce((sum, x) => sum + x, 0) / present.length
+}
+
+export function globalScore(policy: Exclude<Policy, 'P01'>, weights: Evidence, b: number,
+  c: number | null, r: number | null, meanC: number | null, meanR: number | null) {
+  const { taxonomy, characteristic, image } = weights
+  if (policy === 'P04') {
+    const dc = c === null || meanC === null ? 0 : characteristic * (c - meanC)
+    const dr = r === null || meanR === null ? 0 : image * (r - meanR)
+    return { combined: b + dc + dr, contributions: { taxonomy: b, characteristic: dc, image: dr } }
+  }
+  const available = taxonomy + (c === null ? 0 : characteristic) + (r === null ? 0 : image)
+  if (policy === 'P02' && (!available || (c === null && r === null))) {
+    return { combined: b, contributions: { taxonomy: b, characteristic: 0, image: 0 } }
+  }
+  const scale = policy === 'P03' ? 100 : 1 / available
+  const contributions = { taxonomy: scale * taxonomy * b,
+    characteristic: scale * characteristic * (c ?? 0), image: scale * image * (r ?? 0) }
+  return { contributions, combined: contributions.taxonomy + contributions.characteristic + contributions.image }
+}
+
 function blend(plan: Plan, b: number, c: number, r: number) {
   const w = plan.effective
   const contributions = { taxonomy: w.taxonomy * b, characteristic: w.characteristic * c, image: w.image * r }
@@ -90,7 +115,8 @@ function blend(plan: Plan, b: number, c: number, r: number) {
 }
 
 export function rerank(scores: Scores, method: Method, k: number, weight: number,
-  representation: Representation = 'prototype', plan?: Plan) {
+  representation: Representation = 'prototype', plan?: Plan, policy: Policy = 'P01', coefficient = .25) {
+  if (policy !== 'P01' && plan?.architecture !== 'H03') throw Error('Global policies use joint evidence')
   const sequential = plan && plan.architecture !== 'H03'
   const rows = scores.map(({ fiveAnalysis, ...row }) => {
     const shortlist = row.original <= k
@@ -100,13 +126,34 @@ export function rerank(scores: Scores, method: Method, k: number, weight: number
     const combined = method !== 'taxonomy' && shortlist && evidence !== null
       ? (1 - weight) * row.taxonomy + weight * evidence : row.taxonomy
     const imageScore = five ?? three ?? row.reference
-    const mix = plan && shortlist && row.characteristic !== null && imageScore !== null
+    const mix = policy === 'P01' && plan && shortlist && row.characteristic !== null && imageScore !== null
       ? blend(plan, row.taxonomy, row.characteristic, imageScore) : null
-    return { ...row, hybrid: plan?.architecture, imageScore, contributions: mix?.contributions ?? null,
+    const w = plan?.effective
+    const availableWeight = !w || !shortlist || policy === 'P04' ? null :
+      w.taxonomy + (row.characteristic === null ? 0 : w.characteristic) + (imageScore === null ? 0 : w.image)
+    const contributions = mix?.contributions ?? (plan?.architecture === 'H03' && shortlist ? { taxonomy: row.taxonomy, characteristic: 0, image: 0 } : null)
+    return { ...row, hybrid: plan?.architecture, imageScore, contributions, availableWeight, displaced: false,
+      policy: plan ? policy : null, sources: 1 + Number(row.characteristic !== null) + Number(imageScore !== null),
       intermediate: sequential ? mix?.intermediate ?? row.taxonomy : null,
       intermediateRank: sequential ? row.original : null,
       analysis: method === 'five' ? fiveAnalysis : row.analysis, three, five, shortlist, combined: mix?.combined ?? combined, enhanced: row.original, movement: 0 }
   })
+  if (plan && policy !== 'P01') {
+    const head = rows.slice(0, k)
+    const meanC = center(head.map(row => row.characteristic))
+    const meanR = center(head.map(row => row.imageScore))
+    const weights = policy === 'P04' ? { taxonomy: 1, characteristic: coefficient, image: coefficient } : plan.effective
+    for (const row of head) {
+      Object.assign(row, globalScore(policy, weights, row.taxonomy, row.characteristic, row.imageScore, meanC, meanR))
+    }
+    head.sort((a, b) => b.combined - a.combined || a.original - b.original)
+    head.forEach((row, i) => {
+      row.enhanced = i + 1
+      row.movement = row.original - row.enhanced
+      row.displaced = !row.covered && row.movement < 0
+    })
+    return head.concat(rows.slice(k))
+  }
   // Stable sort only the covered species. Keep their original set of positions.
   const slots = rows.filter(row => row.shortlist && row.covered)
   if (sequential) {

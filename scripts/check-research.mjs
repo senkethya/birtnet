@@ -179,6 +179,34 @@ try {
       - w.image * row.imageScore) < 1e-12)
   }
   console.log('Hybrid parity, weights, layouts and exports passed')
+  const policySelect = page.locator('.hybrid select').first()
+  for (const policy of ['P02', 'P03', 'P04', 'P01']) {
+    await policySelect.selectOption(policy)
+    if (policy === 'P04') await page.locator('.hybrid select').last().selectOption('0.75')
+    const pending = page.waitForEvent('download')
+    await page.getByText('Export JSON').click()
+    const item = JSON.parse(readFileSync(await (await pending).path()))
+    assert.equal(item.policy, policy)
+    if (policy === 'P04') assert.equal(item.hybrid.configured.image, .75)
+    for (const r of item.candidates) {
+      assert.equal(r.policy, policy)
+      assert.equal(r.sources, r.covered ? 3 : 1)
+      assert.equal(r.displaced, !r.covered && r.movement < 0)
+      if (!r.shortlist) {
+        assert.equal(r.enhanced, r.original)
+        assert.equal(r.combined, r.taxonomy)
+        continue
+      }
+      assert.equal(r.availableWeight === null, policy === 'P04')
+      const w = r.contributions
+      assert.ok(Math.abs(r.combined - w.taxonomy - w.characteristic - w.image) < 1e-12)
+      if (policy === 'P03' && !r.covered) {
+        assert.equal(r.characteristic, null)
+        assert.ok(Math.abs(r.combined - 100 * item.hybrid.effective.taxonomy * r.taxonomy) < 1e-12)
+      }
+    }
+  }
+  console.log('Global policies, cached query and evidence exports passed')
   const outsider = record.candidates.find(row => !row.shortlist)
   const outsiderName = await page.evaluate(async id => {
     const { loadResearch } = await import('/src/infrastructure/research.ts')

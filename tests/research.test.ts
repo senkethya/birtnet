@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { validateResearch } from '../src/infrastructure/research'
-import { hybridPlan, type Architecture, aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
+import { globalScore, type Policy, hybridPlan, type Architecture, aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
 import { rank, rankCandidates, type Species } from '../src/modules/identification/service'
 import type { Bird } from '../src/modules/bird/catalogue'
 
@@ -133,3 +133,49 @@ test.skipIf(!existsSync(hybridFile) || !existsSync(asset))('Python hybrid parity
     }
   }
 }, 30000)
+
+test('available weights, points, zero, missing and negative evidence remain distinct', () => {
+  const w = { taxonomy: .5, characteristic: .25, image: .25 }
+  expect(globalScore('P02', w, .6, null, null, null, null).combined).toBe(.6)
+  expect(globalScore('P02', w, .6, 0, null, null, null).combined).toBeCloseTo(.4)
+  expect(globalScore('P03', w, .6, -.2, null, null, null).combined).toBe(25)
+  expect(globalScore('P04', w, .6, 0, .9, .4, null).combined).toBeCloseTo(.5)
+  const plan = hybridPlan('H03', w)
+  const relative = rerank(scores, 'reference', 2, 0, 'maximum', plan, 'P04')
+  expect(relative[0].combined).toBe(.9)
+  const tied = scores.slice(0, 5).map(r => r.covered
+    ? { ...r, taxonomy: .5, reference: .5, characteristic: .5 } : { ...r, taxonomy: .5 })
+  const ties = rerank(tied,
+    'reference', 4, 0, 'maximum', plan, 'P02')
+  const promoted = rerank(tied, 'reference', 4, 0, 'maximum', plan, 'P03')
+  expect(promoted.map(r => r.original)).toEqual([1, 3, 4, 2, 5])
+  expect(promoted[3].displaced).toBe(true)
+  expect(promoted[3].availableWeight).toBe(.5)
+  expect(ties.map(r => r.original)).toEqual([1, 2, 3, 4, 5])
+})
+
+const globalFile = 'tools/ai/outputs/ai-a04-2/run-1/cases.json'
+test.skipIf(!existsSync(globalFile))('both populations match Python scores, ranks and displacements', () => {
+  const { populations, configs } = json(globalFile)
+  expect(populations.A).toHaveLength(49)
+  expect(populations.B).toHaveLength(111)
+  const cases = [...populations.A, ...populations.B]
+  expect(new Set(cases.map(c => c.sha256)).size).toBe(160)
+  expect(configs).toHaveLength(18)
+  for (const c of cases) {
+    const base: Scores = c.order.map((id: string, i: number) => ({
+      id, original: i + 1, taxonomy: c.taxonomy[id], characteristic: c.characteristic[id] ?? null,
+      covered: id in c.reference, reference: null, referenceId: null, analysis: null,
+      fiveAnalysis: id in c.reference ? { individual: [], maximum: c.reference[id], mean: 0, prototype: 0 } : null,
+    }))
+    for (const k of [10, 20]) for (const [label, policy, [taxonomy, characteristic, image]] of configs) {
+      const plan = hybridPlan('H03', { taxonomy, characteristic, image })
+      const result = rerank(base, 'five', k, 0, 'maximum', plan, policy as Policy, characteristic)
+      const saved = c.results[k + '-' + label]
+      expect(result.slice(0, k).map(r => r.id)).toEqual(saved.final)
+      expect(result.filter(r => r.displaced).map(r => r.id)).toEqual(saved.displaced)
+      expect(result.slice(k).every(r => r.original === r.enhanced && r.combined === r.taxonomy)).toBe(true)
+      for (const r of result.slice(0, k)) expect(r.combined).toBeCloseTo(saved.scores[r.id], 12)
+    }
+  }
+}, 60000)
