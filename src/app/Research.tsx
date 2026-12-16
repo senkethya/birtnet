@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { readWeights, rememberWeights, downloadCase, loadResearch, type ResearchData } from '../infrastructure/research'
+import { readWeights, rememberWeights, downloadCase, loadResearch, loadRefined, type ResearchData } from '../infrastructure/research'
 import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
 import type { Crop } from '../modules/identification/crop'
 import { hybridPlan, type Architecture, type Policy, type Evidence, counts, displayRows, measure, rerank, type Column, type Method, type Prediction, type Representation } from '../modules/identification/research'
@@ -12,6 +12,7 @@ import './research.css'
 type Language = 'en' | 'km'
 const copy = {
   en: {
+    dataset: 'Characteristic dataset', unavailable: 'Refined data unavailable. Check the local AI-A06.1 package and retry.',
     C01: 'Independent · images first', C02: 'Independent · characteristics first',
     C03: 'Cumulative · images first', C04: 'Cumulative · characteristics first',
     middle: 'Keep after stage 2', final: 'Keep after stage 3', retained: 'Requested → actual',
@@ -45,6 +46,7 @@ const copy = {
     general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
   },
   km: {
+    dataset: 'សំណុំទិន្នន័យលក្ខណៈ', unavailable: 'គ្មានទិន្នន័យកែលម្អ។ សូមពិនិត្យ AI-A06.1 រួចសាកឡើងវិញ។',
     C01: 'ឯករាជ្យ · រូបយោងមុន', C02: 'ឯករាជ្យ · លក្ខណៈមុន',
     C03: 'បូកបញ្ចូល · រូបយោងមុន', C04: 'បូកបញ្ចូល · លក្ខណៈមុន',
     middle: 'រក្សាក្រោយដំណាក់កាលទី២', final: 'រក្សាក្រោយដំណាក់កាលទី៣', retained: 'ស្នើ → ជាក់ស្ដែង',
@@ -138,7 +140,7 @@ function Investigation({ bird, data, rows, t, run, selected = false }: {
           </figure>)}
       </div> : <p>{t.missing}</p>}
       {profile && <>
-        <details><summary>{t.characteristic} · V02</summary>
+        <details><summary>{t.characteristic} · {data.characteristics.version}</summary>
           {Object.entries(profile.descriptions).map(([group, lines]) =>
             <div key={group}><strong>{t[group as keyof Labels]}</strong><p lang="en">{lines.join(' ')}</p></div>)}
         </details>
@@ -267,7 +269,26 @@ interface Props { file?: File, crop?: Crop, result?: State['result'], language: 
 
 export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
-  const [data, setData] = useState<ResearchData>()
+  const [original, setOriginal] = useState<ResearchData>()
+  const [refined, setRefined] = useState<ResearchData>()
+  const [useRefined, setUseRefined] = useState(false)
+  const [overlayState, setOverlayState] = useState<'idle' | 'loading' | 'failed'>('idle')
+  const data = useRefined ? refined : original
+  async function chooseDataset(next: string) {
+    if (!original) return
+    setOverlayState('idle')
+    if (next === 'refined' && !refined) {
+      setOverlayState('loading')
+      try {
+        setRefined(await loadRefined(original))
+        setOverlayState('idle')
+      } catch {
+        setOverlayState('failed')
+        return
+      }
+    }
+    setUseRefined(next === 'refined')
+  }
   const [failed, setFailed] = useState(false)
   const [mode, setMode] = useState<Method | Architecture | Cascade>('characteristic')
   const [shots, setShots] = useState<'reference' | 'three' | 'five'>('five')
@@ -298,7 +319,7 @@ export default function Research({ file, crop, result, language }: Props) {
   useEffect(() => rememberWeights(weights), [weights])
   useEffect(() => {
     let active = true
-    loadResearch().then(value => { if (active) setData(value) }, () => { if (active) setFailed(true) })
+    loadResearch().then(value => { if (active) setOriginal(value) }, () => { if (active) setFailed(true) })
     return () => { active = false }
   }, [])
   const scores = useMemo(() => result?.image && data && measure(result.matches, result.image, data.profiles), [result, data])
@@ -342,7 +363,7 @@ export default function Research({ file, crop, result, language }: Props) {
   }
   async function save(expected: string | null, notes: string, conditions: string) {
     if (!file || !rows || !data) throw Error('Missing result')
-    await downloadCase(file, { assets: data.meta, crop: crop ?? null, method: mode, retrieval: k, policy: plan ? policy : null,
+    await downloadCase(file, { assets: data.meta, characteristics: data.characteristics, crop: crop ?? null, method: mode, retrieval: k, policy: plan ? policy : null,
       hybrid: policy === 'P04' ? { architecture: 'H03', sequence: ['joint'],
         configured: { taxonomy: 1, characteristic: coefficient, image: coefficient } } : plan,
       referenceCount: method === 'five' ? 5 : method === 'three' ? 3 : method === 'reference' ? 1 : 0,
@@ -356,6 +377,17 @@ export default function Research({ file, crop, result, language }: Props) {
   return <>
     <section className="experiment">
       <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
+      <div>
+        <label>{t.dataset}
+          <select className="input" disabled={overlayState === 'loading'} value={useRefined ? 'refined' : 'original'}
+            onChange={e => void chooseDataset(e.target.value)}>
+            <option value="original">Original V02</option>
+            <option value="refined">Refined Kingfishers V1</option>
+          </select>
+        </label>
+        {overlayState === 'loading' && <p role="status">{t.loading}</p>}
+        {overlayState === 'failed' && <p role="alert">{t.unavailable}</p>}
+      </div>
       <div className="lab-controls">
         <label>{t.method}<select className="input" value={mode} onChange={e => setMode(e.target.value as Method | Architecture | Cascade)}>
           <option value="taxonomy">{t.taxonomy}</option>
@@ -421,7 +453,7 @@ export default function Research({ file, crop, result, language }: Props) {
         <p>{t.changed} · {first.id === winner.id ? t.no : t.yes}</p>
         <p>{t.inference} {result?.inferenceMs.toFixed(1)} ms · {t.timing} {experiment?.ms.toFixed(3)} ms</p>
       </div>}
-      <p className="lab-version">BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
+      <p className="lab-version">{data.characteristics.version} · BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
     </section>
     {rows && active && <>
       {run ? <StageTable run={run} rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />

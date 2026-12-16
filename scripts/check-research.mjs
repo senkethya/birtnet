@@ -80,7 +80,7 @@ try {
   await page.locator('.inspect').filter({ hasText: 'Blue Pitta' }).click()
   await page.locator('.investigation img').scrollIntoViewIfNeeded()
   await page.waitForFunction(() => document.querySelector('.investigation img')?.naturalWidth > 0)
-  await page.getByText('Characteristics · V02').click()
+  await page.getByText('Characteristics · Original V02').click()
   await page.locator('.inspect').filter({ hasText: 'Rufous-headed Robin' }).click()
   await page.getByText('Reference preview unavailable').waitFor()
   assert.equal(await page.locator('.investigation img').count(), 0)
@@ -239,6 +239,38 @@ try {
   await controls.nth(1).selectOption('10')
   await controls.first().selectOption('H03')
   console.log('Cascade controls, counts, inspection, localization and exports passed')
+  const dataset = page.getByLabel('Characteristic dataset')
+  const original = record.characteristics
+  assert.equal(original.version, 'Original V02')
+  await controls.nth(2).selectOption('623')
+  await page.locator('.inspect').filter({ hasText: 'Banded Kingfisher' }).first().click()
+  await controls.nth(2).selectOption('50')
+  for (const method of ['characteristic', 'H03', 'C03']) {
+    await controls.first().selectOption(method)
+    for (const version of ['refined', 'original']) {
+      await dataset.selectOption(version)
+      const title = version === 'refined' ? 'Refined Kingfishers V1' : 'Original V02'
+      await page.locator('.lab-version').filter({ hasText: title }).waitFor()
+      if (version === 'refined') {
+        const summary = page.getByText('Characteristics · ' + title, { exact: true })
+        await summary.evaluate(element => { element.parentElement.open = true })
+        await page.getByText(/Medium-sized compact kingfisher/).first().waitFor()
+      }
+      const pending = page.waitForEvent('download')
+      await page.getByText('Export JSON').click()
+      const item = JSON.parse(readFileSync(await (await pending).path()))
+      assert.equal(item.characteristics.version, title)
+      assert.match(item.characteristics.checksum, /^[a-f0-9]{64}$/)
+      assert.equal(item.characteristics.checksum === original.checksum, version === 'original')
+      const baseline = new Map(record.candidates.map(r => [r.id, r.characteristic]))
+      const changes = item.candidates.filter(r => r.characteristic !== baseline.get(r.id))
+      assert.equal(changes.length, version === 'refined' ? 3 : 0)
+    }
+  }
+  assert.equal(await page.evaluate(() => window.runs), 1)
+  await controls.first().selectOption('H03')
+  await controls.nth(2).selectOption('50')
+  console.log('V02 switching, descriptions, checksums and cached inference passed')
   const outsider = record.candidates.find(row => !row.shortlist)
   const outsiderName = await page.evaluate(async id => {
     const { loadResearch } = await import('/src/infrastructure/research.ts')

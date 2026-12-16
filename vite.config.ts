@@ -17,12 +17,14 @@ export default defineConfig({
       server.middlewares.use('/_research', async (request, response) => {
         const file = request.url?.slice(1) ?? ''
         const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(request.socket.remoteAddress ?? '')
-        if (!local || !/^(vectors\.json|[a-f0-9]{64}\.webp)$/.test(file)) {
+        if (!local || !/^(vectors\.json|kingfishers\.json|[a-f0-9]{64}\.webp)$/.test(file)) {
           response.writeHead(404).end()
           return
         }
         try {
-          const data = await readFile('tools/ai/outputs/ai-a03-3/private/' + file)
+          const data = await readFile(file === 'kingfishers.json'
+            ? 'tools/ai/outputs/ai-a06-1/run-1/private/kingfishers.json'
+            : 'tools/ai/outputs/ai-a03-3/private/' + file)
           response.setHeader('Cache-Control', 'no-store')
           response.setHeader('Content-Type', file.endsWith('.json') ? 'application/json' : 'image/webp')
           response.end(data)

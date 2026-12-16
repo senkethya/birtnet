@@ -43,7 +43,9 @@ export async function validateResearch(bytes: ArrayBuffer, birds: Bird[]) {
     const references = row.references.map(r => ({ ...r, vector: vector(r.vector) }))
     profiles.set(row.id, { ...row, characteristic: vector(row.characteristic), references })
   }
-  return { meta: { ...meta, checksum }, profiles, birds, byId }
+  const characteristics = { version: 'Original V02', checksum: '9c4539b48b5d61b894d6547cdb61fd05fe6b21d83b44886f21ceebd7612d2b85',
+    review: '7c59ca352527ae37a2214df01f6540e1af4ca5ccd9101ea8064fb8215a707057', asset: checksum }
+  return { meta: { ...meta, checksum }, profiles, birds, byId, characteristics }
 }
 
 export async function loadResearch() {
@@ -53,6 +55,32 @@ export async function loadResearch() {
 }
 
 export type ResearchData = Awaited<ReturnType<typeof loadResearch>>
+
+export async function refinedResearch(base: ResearchData, bytes: ArrayBuffer): Promise<ResearchData> {
+  const asset = await sha256(bytes)
+  if (asset !== 'c6b9bd2f3c42498a5a6a54f6563fe267b531a527a13c25f0b5c7d939c19bc733')
+    throw Error('Unexpected characteristic package')
+  const overlay: { base: string, review: string, version: string, rows: Omit<Bundle['rows'][number], 'references'>[] }
+    = JSON.parse(new TextDecoder().decode(bytes))
+  if (overlay.base !== base.characteristics.checksum || overlay.rows.length !== 3)
+    throw Error('Incompatible characteristic dataset')
+  const profiles = new Map(base.profiles)
+  for (const row of overlay.rows) {
+    const original = profiles.get(row.id)
+    if (!original || original.scientificName !== row.scientificName || original !== base.profiles.get(row.id))
+      throw Error('Invalid characteristic identity')
+    profiles.set(row.id, { ...original, descriptions: row.descriptions, characteristic: vector(row.characteristic) })
+  }
+  const characteristics = { version: overlay.version, review: overlay.review, asset,
+    checksum: '2f691108df8d3117390c055fecc4431665645ec3f8947ba3d96a75ac7be66196' }
+  return { ...base, profiles, characteristics }
+}
+
+export async function loadRefined(base: ResearchData) {
+  const response = await fetch('/_research/kingfishers.json', { mode: 'same-origin', redirect: 'error', cache: 'no-store' })
+  if (!response.ok) throw Error('Missing kingfisher package')
+  return refinedResearch(base, await response.arrayBuffer())
+}
 
 export async function downloadCase(file: File, record: object) {
   const photoSha256 = await sha256(await file.arrayBuffer())

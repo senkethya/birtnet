@@ -274,6 +274,35 @@ Divide survival and Top-k hits by each population size. Actual column shows the 
 | C04-F04 | 103/100/87 | 5/2 | 71/87/—/— | 0.7117 | 0/0 | 0/0 | 0/0 |
 | C04-F05 | 103/102/87 | 10/2 | 71/87/—/— | 0.7117 | 0/0 | 0/0 | 0/0 |
 
+### AI-A06.1 · Characteristic precision
+
+[Experimental report](AI-A06.1-Characteristic-Precision.md). Only the three kingfisher V02 vectors changed. Hits give Top-1/3/5 counts except C03, which returns two candidates and reports Top-1/2. C ranks six covered species directly. Numeric labels are characteristic percentages for fixed Top-10 reranking. P02 uses Top-20 equal thirds. C03 uses 20 → 5 → 2. Fixed and lost compare refined first choices against the same method with original V02.
+
+#### A · 49 covered photos
+
+| Method | Original hits | Refined hits | MRR original → refined | Fixed / lost | True ranks changed |
+|---|---|---|---|---|---|
+| C | 36/49/49 | 22/45/48 | 0.8571 → 0.6741 | 3/17 | 22 |
+| 25 | 34/43/47 | 31/41/48 | 0.7983 → 0.7620 | 1/4 | 7 |
+| 50 | 38/46/48 | 30/40/47 | 0.8600 → 0.7382 | 0/8 | 11 |
+| 75 | 37/46/48 | 28/35/44 | 0.8508 → 0.6842 | 1/10 | 15 |
+| 100 | 32/42/47 | 22/31/43 | 0.7738 → 0.5932 | 2/12 | 18 |
+| P02 | 48/49/49 | 42/46/48 | 0.9898 → 0.9048 | 0/6 | 6 |
+| C03 | 48/49 | 42/45 | 0.9898 → 0.8878 | 0/6 | 6 |
+
+#### B · 111 non-target photos
+
+No true species in B has C evidence, so direct C accuracy and margins are undefined.
+
+| Method | Original hits | Refined hits | MRR original → refined | Fixed / lost | True ranks changed |
+|---|---|---|---|---|---|
+| 25 | 71/95/100 | 71/95/100 | 0.7495 → 0.7495 | 0/0 | 0 |
+| 50 | 71/95/100 | 71/95/100 | 0.7495 → 0.7495 | 0/0 | 0 |
+| 75 | 71/95/100 | 71/95/100 | 0.7495 → 0.7495 | 0/0 | 0 |
+| 100 | 71/95/100 | 71/95/100 | 0.7495 → 0.7495 | 0/0 | 0 |
+| P02 | 71/95/100 | 71/95/100 | 0.7495 → 0.7495 | 0/0 | 0 |
+| C03 | 71/87 | 71/87 | 0.7117 → 0.7117 | 0/0 | 0 |
+
 ### Per-species accuracy
 
 Cells give Top-1 / Top-3 / Top-5 correct counts out of n.

@@ -1,7 +1,7 @@
 import { cascade, type Cascade, type Limits } from '../src/modules/identification/cascade'
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { validateResearch } from '../src/infrastructure/research'
+import { refinedResearch, validateResearch } from '../src/infrastructure/research'
 import { globalScore, type Policy, hybridPlan, type Architecture, aggregate, displayRows, rerank, measure, type Scores } from '../src/modules/identification/research'
 import { rank, rankCandidates, type Species } from '../src/modules/identification/service'
 import type { Bird } from '../src/modules/bird/catalogue'
@@ -233,3 +233,49 @@ test.skipIf(!existsSync(cascadeFile) || !existsSync(globalFile))('cascade parity
     }
   }
 }, 60000)
+
+const precision = 'tools/ai/outputs/ai-a06-1/run-1/'
+const overlay = precision + 'private/kingfishers.json'
+test.skipIf(!existsSync(overlay) || !existsSync(precision + 'replay-2/cases.json'))(
+  'both V02 datasets match the frozen Python replay with identical references and pitta profiles', async () => {
+    const original = await validateResearch(Uint8Array.from(readFileSync(asset)).buffer, json('public/local-ai/birds.json').species)
+    const bytes = Uint8Array.from(readFileSync(overlay))
+    const refined = await refinedResearch(original, bytes.buffer)
+    bytes[0] ^= 1
+    await expect(refinedResearch(original, bytes.buffer)).rejects.toThrow()
+    expect(refined.characteristics.version).toBe('Refined Kingfishers V1')
+    for (const [id, profile] of original.profiles) {
+      const update = refined.profiles.get(id)!
+      expect(update.references).toBe(profile.references)
+      if (original.byId.get(id)!.englishName.endsWith('Kingfisher')) {
+        expect(update.characteristic).not.toEqual(profile.characteristic)
+      } else expect(update).toBe(profile)
+    }
+    const frozen = json(globalFile).populations
+    const cases = json(precision + 'replay-2/cases.json').populations
+    const cache = json(precision + 'replay-2/private/queries.json')
+    const plan = hybridPlan('H03', { taxonomy: 1, characteristic: 1, image: 1 })
+    for (const group of ['A', 'B']) for (const [i, c] of frozen[group].entries()) {
+      const record = cases[group][i]
+      expect(record.sha256).toBe(c.sha256)
+      const image = new Float32Array(Uint8Array.from(Buffer.from(cache[c.sha256], 'base64')).buffer)
+      for (const [version, bundle] of Object.entries({ original, refined })) {
+        const expected = record[version]
+        const scores = measure(c.order.map((id: string) => ({ id, score: c.taxonomy[id] })), image, bundle.profiles)
+        const covered = scores.filter(r => r.covered)
+        for (const r of covered) expect(r.characteristic).toBeCloseTo(expected.traits[r.id], 12)
+        expect(covered.sort((a, b) => b.characteristic! - a.characteristic!).map(r => r.id)).toEqual(expected.results.C.head)
+        for (const pct of [25, 50, 75, 100]) {
+          const head = rerank(scores, 'characteristic', 10, pct / 100).slice(0, 10)
+          expect(head.map(r => r.id)).toEqual(expected.results[pct].head)
+        }
+        const global = rerank(scores, 'five', 20, 0, 'maximum', plan, 'P02').slice(0, 20)
+        expect(global.map(r => r.id)).toEqual(expected.results.P02.head)
+        for (const r of global) expect(r.combined).toBeCloseTo(expected.globalScores[r.id], 12)
+        const run = cascade(rerank(scores, 'five', 20, 0, 'maximum'), 'C03', [20, 5, 2])
+        expect(run.populations[1]).toEqual(expected.stages.second.kept)
+        expect(run.populations[2]).toEqual(expected.results.C03.head)
+        expect(run.traces[c.target].finalRank).toBe(expected.results.C03.rank)
+      }
+    }
+  }, 60000)
