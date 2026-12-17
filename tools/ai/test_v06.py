@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from v06_bird_type import experiments, TEMPLATES
 from v06_encode import DATA, prepare, read
 from v06_evaluate import combine
 
@@ -23,6 +24,21 @@ class MorphologyTests(unittest.TestCase):
             self.assertEqual(len(row["regions"]), 3)
             with self.assertRaises(ValueError):
                 prepare(facts[1:], source)
+
+    def test_bird_type_conditions(self):
+        vocabulary = {k: k + " group" for k in TEMPLATES}
+        narrow = {k: k + " subgroup" for k in TEMPLATES}
+        types = {"a": {"general": vocabulary, "specific": narrow},
+                 "b": {"general": vocabulary, "specific": {}}}
+        rows = {k: {"prompts": {"B": ["control"]}} for k in types}
+        tests = experiments(types, rows)
+        self.assertEqual(len(tests), 36)
+        for template in TEMPLATES:
+            self.assertEqual(tests["type/general/" + template]["a"], [vocabulary[template]])
+            self.assertEqual(tests["type/specific/" + template]["b"], [vocabulary[template]])
+            self.assertEqual(tests["text/specific/" + template]["a"], ["control, " + narrow[template]])
+            self.assertEqual(tests["mean/specific/" + template]["a"], ["control", narrow[template]])
+        self.assertEqual(rows["a"]["prompts"]["B"], ["control"])
 
     def test_aggregation(self):
         a = np.eye(2)

@@ -17,7 +17,11 @@ const labels = {
     bound: 'Bound', eligible: 'Eligible', approved: 'Reviewed', vectors: 'Encoded', history: 'Earlier versions',
     export: 'Export complete backup', restore: 'Import backup', load: 'Load and activate encoded package',
     conflict: 'Existing edits conflict. Export a backup first or reload to check other changes.',
-    invalid: 'Invalid or stale file. Check dataset, species and revisions.', imported: 'Backup imported',
+    v06: 'Use Load V06 bundle below Characteristic dataset for v06.json.',
+    draftFile: 'Source draft detected. Use the generated v06.json under Load V06 bundle.',
+    invalid: 'Backup validation failed. Check the catalogue, species and revision history.',
+    mismatch: 'V02 package validation failed. Check its checksum and matching reviewed backup revision.',
+    malformed: 'Cannot parse JSON. Select a complete file.', imported: 'Backup imported',
     problem: 'Check for blank or repeated lines. Review requires descriptive text and a source or attribution.',
     failed: 'Cannot open stage. Check storage and run a06_editor.py.', discard: 'Discard unsaved changes?',
     info: 'Saving and reviewing do not update scores. Export, encode locally and activate the new package.',
@@ -34,7 +38,11 @@ const labels = {
     bound: 'បានផ្គូផ្គង', eligible: 'អាចប្រើ', approved: 'បានពិនិត្យ', vectors: 'បានបង្កើត', history: 'កំណែមុន',
     export: 'នាំចេញទិន្នន័យទាំងអស់', restore: 'នាំចូលទិន្នន័យ', load: 'បើកនិងប្រើកញ្ចប់ដែលបានគណនា',
     conflict: 'ទិន្នន័យខុសគ្នា។ សូមនាំចេញទុកសិន ឬបើកទំព័រឡើងវិញ។',
-    invalid: 'ឯកសារមិនត្រឹមត្រូវ ឬកំណែចាស់។', imported: 'បាននាំចូល',
+    v06: 'សូមប្រើ ផ្ទុកកញ្ចប់ V06 ក្រោមសំណុំទិន្នន័យលក្ខណៈសម្រាប់ v06.json។',
+    draftFile: 'នេះជាសេចក្ដីព្រាង។ ប្រើ v06.json ដែលបានបង្កើតក្នុងផ្នែកផ្ទុកកញ្ចប់ V06។',
+    invalid: 'សូមពិនិត្យបញ្ជីបក្សី និងប្រវត្តិកំណែឯកសារបម្រុង។',
+    mismatch: 'សូមពិនិត្យលេខផ្ទៀងផ្ទាត់ និងកំណែឯកសារបម្រុង V02។',
+    malformed: 'មិនអាចអាន JSON។ សូមជ្រើសឯកសារពេញលេញ។', imported: 'បាននាំចូល',
     problem: 'ពិនិត្យបន្ទាត់ទទេ ឬស្ទួន។ ត្រូវការអត្ថបទនិងប្រភពដើម្បីអនុម័ត។',
     failed: 'សូមពិនិត្យការផ្ទុក និងដំណើរការ a06_editor.py', discard: 'បោះបង់ការកែប្រែ?',
     info: 'ការរក្សានិងពិនិត្យមិនប្តូរពិន្ទុទេ។ សូមនាំចេញ គណនានិងបើកកញ្ចប់ថ្មី។',
@@ -119,6 +127,8 @@ export function TraitEditor({ original, data, id, language, rows, select, apply,
     setNotice('')
     try {
       const text = await file.text()
+      const header = JSON.parse(text)
+      if (String(header?.version).startsWith('V06')) return setNotice(header.species ? t.draftFile : t.v06)
       if (encoded) {
         const next = await activate(text, original, seed, snapshot)
         if (localStorage.getItem(key) !== raw) return setNotice(t.conflict)
@@ -130,7 +140,7 @@ export function TraitEditor({ original, data, id, language, rows, select, apply,
         }
         if (persist(next)) setNotice(t.imported)
       }
-    } catch { setNotice(t.invalid) } finally { setBusy(false) }
+    } catch (error) { setNotice(error instanceof SyntaxError ? t.malformed : encoded ? t.mismatch : t.invalid) } finally { setBusy(false) }
   }
   function update(field: typeof fields[number], values: string[]) {
     if (work) change({ ...work, entry: { ...work.entry, [field]: values } })

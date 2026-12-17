@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { env } from 'node:process'
 /* global window, document, atob */
 import assert from 'node:assert/strict'
@@ -65,6 +66,35 @@ try {
   await identify.click()
   await table.first().waitFor({ timeout: 200000 })
   assert.equal(await table.count(), 50)
+  const bundle = 'tools/ai/outputs/v06-3/private/run-1/v06.json'
+  if (existsSync(bundle)) {
+    const loader = page.getByLabel('Load V06 bundle')
+    const datasets = page.getByLabel('Characteristic dataset')
+    const editor = page.locator('.trait-editor')
+    const snapshot = () => page.evaluate(() => JSON.stringify(window.localStorage))
+    const before = await snapshot()
+    assert.equal(await datasets.locator('option').count(), 2)
+    await editor.getByLabel('Load and activate encoded package').setInputFiles(bundle)
+    await editor.getByText(/Use Load V06 bundle/).waitFor()
+    await loader.setInputFiles(bundle)
+    await page.getByLabel('V06 evidence').waitFor()
+    assert.equal(await datasets.inputValue(), 'v06')
+    assert.equal(await datasets.locator('option:checked').innerText(), 'V06.3')
+    await page.getByLabel('V06 evidence').selectOption('type')
+    await loader.setInputFiles({ name: 'bad.json', mimeType: 'application/json',
+      buffer: Buffer.from('{"version":"V06.3"}') })
+    await page.getByText(/Checksum mismatch/).waitFor()
+    assert.equal(await datasets.inputValue(), 'v06')
+    await loader.setInputFiles('tools/ai/outputs/v06-1/private/run-3/v06.json')
+    await page.getByLabel('V06 representation').waitFor()
+    assert.equal(await datasets.inputValue(), 'v061')
+    await datasets.selectOption('v06')
+    assert.equal(await page.getByLabel('V06 evidence').inputValue(), 'type')
+    await datasets.selectOption('original')
+    assert.equal(await snapshot(), before)
+    assert.equal(await page.evaluate(() => window.runs), 1)
+    console.log('Independent V06.3, editor guidance, failure recovery and retained packages passed')
+  }
   await controls.nth(0).selectOption('reference')
   assert.equal(await slider.inputValue(), '75')
   await slider.press('ArrowRight')
@@ -562,7 +592,7 @@ try {
     await panel.locator('.trait-choice [data-status=approved]').waitFor()
     assert.equal(await statusFilter.locator('option').last().innerText(), 'Reviewed (7)')
     await panel.getByLabel('Load and activate encoded package').setInputFiles(encoded)
-    await panel.getByText(/Invalid or stale file/).waitFor()
+    await panel.getByText(/V02 package validation failed/).waitFor()
     console.log('Synthetic package activation and stale-package rejection passed')
   }
   if (env.V05_BACKUP) {

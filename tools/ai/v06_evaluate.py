@@ -99,14 +99,14 @@ def write_changes(out, populations, names):
                                          item["change"], item["vsBaseline"]])
 
 
-def run(name, trial):
+def run(name, trial, *, root=OUT, checksum=PIN, dataset=None, make_variants=representations):
     require(all(s.replace("-", "").isalnum() for s in (name, trial)), "Choose valid names")
-    file = OUT / name / "v06.json"
+    file = root / name / "v06.json"
     out = file.parent / trial
-    require(not out.exists() and digest(file) == PIN, "Check bundle or choose a new replay name")
+    require(not out.exists() and digest(file) == checksum, "Check bundle or choose a new replay name")
     pack, data = read(file), frozen("inputs")
-    require(pack["dataset"] == mapping_digest(), "Changed mapping")
-    variants, vectors = representations(pack, data["baseline"])
+    require(pack["dataset"] == (dataset or mapping_digest()), "Changed mapping")
+    variants, vectors = make_variants(pack, data["baseline"])
     ids, _, records, images, matrix, _ = stage.inputs()
     lookup = {r["sha256"]: i for i, r in enumerate(records)}
     refs = {k: np.stack([images[lookup[p["sha256"]]] for p in g["photos"]])

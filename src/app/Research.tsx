@@ -10,7 +10,7 @@ import { BirdNames } from '../shared/BirdNames'
 import { BirdSummary } from './BirdSummary'
 import type { State } from './runtime'
 import { TraitEditor } from './TraitEditor'
-import { MorphologyPanel, useMorphology } from './MorphologyPanel'
+import { BundleLoader, MorphologyPanel, useMorphology } from './MorphologyPanel'
 import './research.css'
 
 type Language = 'en' | 'km'
@@ -277,13 +277,16 @@ export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
   const [original, setOriginal] = useState<ResearchData>()
   const [refined, setRefined] = useState<ResearchData>()
-  const [dataset, setDataset] = useState<'original' | 'refined' | 'expanded' | 'v06'>('original')
+  const [dataset, setDataset] = useState<'original' | 'refined' | 'expanded' | 'v06' | 'v061'>('original')
   const [overlayState, setOverlayState] = useState<'idle' | 'loading' | 'failed'>('idle')
   const [expanded, setExpanded] = useState<ResearchData>()
   const [dirty, setDirty] = useState(false)
   const [reset, setReset] = useState(0)
-  const morphology = useMorphology(expanded)
-  const data = dataset === 'v06' ? morphology.view : dataset === 'expanded' ? expanded : dataset === 'refined' ? refined : original
+  const [loadingBundle, setLoadingBundle] = useState(false)
+  const anatomy = useMorphology(original)
+  const birdTypes = useMorphology(original, 'B')
+  const morphology = dataset === 'v061' ? anatomy : birdTypes
+  const data = dataset === 'v06' || dataset === 'v061' ? morphology.view : dataset === 'expanded' ? expanded : dataset === 'refined' ? refined : original
   async function chooseDataset(next: typeof dataset) {
     if (!original) return
     setOverlayState('idle')
@@ -428,16 +431,25 @@ export default function Research({ file, crop, result, language }: Props) {
       </div>
       <div>
         <label>{t.dataset}
-          <select className="input" disabled={dirty || overlayState === 'loading'} value={dataset}
+          <select className="input" disabled={dirty || loadingBundle || overlayState === 'loading'} value={dataset}
             onChange={e => void chooseDataset(e.target.value as typeof dataset)}>
-            {morphology.view && <option value="v06">{morphology.view.characteristics.version}</option>}
+            {birdTypes.pack && <option value="v06">V06.3</option>}
+            {anatomy.pack && <option value="v061">V06.1</option>}
             {expanded && <option value="expanded">{expanded.characteristics.version}</option>}
             <option value="original">Original V02</option>
             <option value="refined">Refined Kingfishers V1</option>
           </select>
         </label>
-        {expanded && (dataset === 'expanded' || dataset === 'v06') &&
-          <MorphologyPanel state={morphology} base={expanded} language={language} active={dataset === 'v06'}
+        <BundleLoader base={original} language={language} locked={dirty} loading={loadingBundle}
+          busy={setLoadingBundle} activate={pack => {
+            const newer = pack.version === 'V06.3'
+            const target = newer ? birdTypes : anatomy
+            target.setLoaded(pack)
+            setDataset(newer ? 'v06' : 'v061')
+            setOverlayState('idle')
+          }} />
+        {(dataset === 'v06' || dataset === 'v061') &&
+          <MorphologyPanel state={morphology} expanded={expanded} language={language}
             id={active.id} image={result?.image} />}
         {overlayState === 'loading' && <p role="status">{t.loading}</p>}
         {overlayState === 'failed' && <p role="alert">{t.unavailable}</p>}
