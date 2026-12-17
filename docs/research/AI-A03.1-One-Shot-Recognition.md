@@ -4,6 +4,33 @@ One reference per species improved first choices from **21 to 37 of 49** at both
 
 ## Master research scorecard
 
+### V05.2 · [Controlled characteristic comparison](V05.2-Controlled-Comparison.md)
+
+Same 49 held files and 28 candidates. Hit counts out of 49. Changes relative to expanded V02. The report includes every matched pooling comparison, the frozen colour control, coverage, winner distributions and margins.
+
+| Configuration | Top-1 | Top-3 | Top-5 | Family | Fixed | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Expanded V02 | 36 | 49 | 49 | 49 | — | — |
+| Visual original mean | 0 | 2 | 15 | 1 | 0 | 36 |
+| Visual original pool | 17 | 25 | 30 | 24 | 0 | 19 |
+| Visual V05.2-A mean | 13 | 20 | 24 | 22 | 0 | 23 |
+| Visual V05.2-A pool | 10 | 20 | 24 | 23 | 0 | 26 |
+| Visual V05.2-B mean | 13 | 27 | 35 | 24 | 1 | 24 |
+| Visual V05.2-B pool | 24 | 30 | 36 | 38 | 1 | 13 |
+| Visual V05.2-C mean | 12 | 19 | 24 | 18 | 0 | 24 |
+| Visual V05.2-C pool | 16 | 21 | 25 | 24 | 0 | 20 |
+| Regional original mean | 0 | 7 | 11 | 11 | 0 | 36 |
+| Regional original pool | 7 | 21 | 30 | 22 | 0 | 29 |
+| Regional V05.2-A mean | 5 | 22 | 24 | 20 | 0 | 31 |
+| Regional V05.2-A pool | 0 | 10 | 14 | 20 | 0 | 36 |
+| Regional V05.2-B mean | 0 | 5 | 8 | 25 | 0 | 36 |
+| Regional V05.2-B pool | 9 | 17 | 23 | 27 | 0 | 27 |
+| Regional V05.2-C mean | 8 | 24 | 26 | 19 | 0 | 28 |
+| Regional V05.2-C pool | 6 | 18 | 29 | 23 | 0 | 30 |
+| Original V05-C colour | 0 | 4 | 12 | 11 | 0 | 36 |
+
+Normalization alone recovered 17 visual first choices. Shared visual groups with pooling reached 24, with 46 male-branch wins. All 49 original visual winners used one juvenile phrase. Frozen bill tags have no region assignment. No production change.
+
 ### V05 · [Individual visual characteristics](V05-Attribute-Discrimination.md)
 
 Characteristic-only ranking over 28 eligible species using expanded V02 and the same frozen files. Counts divided by n give accuracy. Family is Top-1. Changes compare first choices with expanded V02 within each population. Equal C and B matched exactly. No hybrid evidence participates.
