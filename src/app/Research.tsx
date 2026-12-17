@@ -1,3 +1,4 @@
+import { Attributes, useAttributes } from './Attributes'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { readWeights, rememberWeights, downloadCase, loadResearch, loadRefined, type ResearchData } from '../infrastructure/research'
 import { findBirds, initialFilters, type Bird } from '../modules/bird/catalogue'
@@ -233,7 +234,8 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
   </section>
 })
 
-function CaseForm({ data, rows, t, run, save }: {
+function CaseForm({ data, rows, t, run, save, attributes }: {
+  attributes: ReturnType<typeof useAttributes>['result']
   run?: Run,
   data: ResearchData, rows: Prediction[], t: Labels,
   save: (expected: string | null, notes: string, conditions: string) => Promise<void>
@@ -252,6 +254,7 @@ function CaseForm({ data, rows, t, run, save }: {
     <h2>{t.expected}</h2>
     {expected ? <>
       <button className="button" onClick={() => setExpected(undefined)}>{t.clear}</button>
+      {attributes && <p>V05 · # {attributes.ranking.find(r => r.id === expected.id)?.rank ?? '—'}</p>}
       <Investigation bird={expected} run={run} rows={rows} data={data} t={t} />
     </> : <>
       <input type="search" className="input" aria-label={t.search} placeholder={t.search} value={query}
@@ -335,6 +338,7 @@ export default function Research({ file, crop, result, language }: Props) {
     const run = isCascade ? cascade(rows, mode, [k, m, n]) : undefined
     return { rows, run, ms: performance.now() - start }
   }, [scores, method, k, weight, representation, plan, policy, coefficient, isCascade, mode, m, n])
+  const attributes = useAttributes(data, result?.image)
   if (failed) return <p role="alert">{t.setup}</p>
   if (!data || !original) return <p role="status">{t.loading}</p>
   const rows = experiment?.rows
@@ -379,6 +383,8 @@ export default function Research({ file, crop, result, language }: Props) {
       referenceCount: method === 'five' ? 5 : method === 'three' ? 3 : method === 'reference' ? 1 : 0,
       representation: multiple ? representation : null,
       weightsPercent: weights, activeWeightPercent: hybrid || isCascade ? null : weight, expectedSpeciesId: expected,
+      v05: attributes.result && { ...attributes.result, selected: active.id,
+        expectedRank: attributes.result.ranking.find(r => r.id === expected)?.rank ?? null },
       expectedEligible: expected ? rows.some(row => row.id === expected) : null,
       cascade: run && { ...run, expected: expected ? run.traces[expected] ?? null : null },
       notes, conditions, candidates: run ? rows.map(({ id, original, taxonomy, characteristic, imageScore, analysis }) =>
@@ -470,6 +476,7 @@ export default function Research({ file, crop, result, language }: Props) {
         <p>{t.changed} · {first.id === winner.id ? t.no : t.yes}</p>
         <p>{t.inference} {result?.inferenceMs.toFixed(1)} ms · {t.timing} {experiment?.ms.toFixed(3)} ms</p>
       </div>}
+      <Attributes model={attributes} data={data} language={language} selected={active.id} select={inspect} />
       <p className="lab-version">{data.characteristics.version} · BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
     </section>
     {rows && <>
@@ -489,6 +496,6 @@ export default function Research({ file, crop, result, language }: Props) {
           setDirty(value)
         }} />
     </section>
-    {rows && <CaseForm run={run} data={data} rows={rows} t={t} save={save} />}
+    {rows && <CaseForm attributes={attributes.result} run={run} data={data} rows={rows} t={t} save={save} />}
   </>
 }

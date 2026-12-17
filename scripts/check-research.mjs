@@ -1,3 +1,4 @@
+import { env } from 'node:process'
 /* global window, document, atob */
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -454,6 +455,55 @@ try {
     await panel.getByLabel('Load and activate encoded package').setInputFiles(encoded)
     await panel.getByText(/Invalid or stale file/).waitFor()
     console.log('Synthetic package activation and stale-package rejection passed')
+  }
+  if (env.V05_BACKUP) {
+    const lab = await browser.newPage()
+    lab.on('pageerror', e => errors.push(e.message))
+    // Only this temporary Chrome profile. Keep the already installed local model.
+    await page.evaluate(() => {
+      for (const key of Object.keys(window.localStorage)) {
+        if (key.startsWith('birdnet.research.V02.')) window.localStorage.removeItem(key)
+      }
+    })
+    await lab.goto(origin + '/research/identify')
+    await lab.getByLabel('Import backup').setInputFiles(env.V05_BACKUP)
+    await lab.getByText('Backup imported').waitFor()
+    await lab.getByLabel('Load and activate encoded package').setInputFiles(privateRoot + 'V02-cfe4afc3c6f84a3c.json')
+    await lab.getByText('V05 · Attribute comparison').click()
+    await lab.getByLabel('Load v05.json').setInputFiles('tools/ai/outputs/v05/run-2/v05.json')
+    await lab.getByLabel('Scoring policy').selectOption('P02')
+    await lab.locator('input[type=file]:not([accept=".json"])').setInputFiles(fixture.photo.path)
+    await lab.locator('button.identify').click()
+    await lab.getByText('Competing attributes').waitFor({ timeout: 200000 })
+    const mode = lab.getByRole('combobox', { name: 'Representation', exact: true })
+    await mode.selectOption('V05-B')
+    await mode.selectOption('V05-C')
+    await lab.getByLabel(/Colour dominant/).check()
+    await lab.getByLabel(/Head and face/).press('ArrowRight')
+    await lab.getByText('Competing attributes').click()
+    await lab.getByText(/black head .*chestnut-brown head/).waitFor()
+    await lab.getByLabel('Search all 711 species').fill('Blue Pitta')
+    await lab.locator('.lab-search button').filter({ hasText: 'Blue Pitta' }).first().click()
+    const download = lab.waitForEvent('download')
+    await lab.getByText('Export JSON').click()
+    const item = JSON.parse(readFileSync(await (await download).path()))
+    assert.equal(item.policy, 'P02')
+    assert.equal(item.v05.settings.mode, 'V05-C')
+    assert.equal(item.v05.settings.colour, true)
+    assert.equal(item.v05.settings.weights.h, 2)
+    assert.equal(item.v05.ranking.length, 28)
+    assert.equal(item.v05.expectedRank, item.v05.ranking.find(r => r.id === item.expectedSpeciesId).rank)
+    assert.equal(item.v05.pairs.length, 8)
+    await lab.getByLabel('Characteristic dataset').selectOption('original')
+    assert.equal(await mode.count(), 0)
+    await lab.getByLabel('Characteristic dataset').selectOption('expanded')
+    await lab.getByText('V05 · Attribute comparison').click()
+    assert.equal(await mode.inputValue(), 'V05-C')
+    await lab.setViewportSize({ width: 375, height: 812 })
+    await lab.getByText('Characteristic ranking').click()
+    assert.ok(await lab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    assert.equal(await lab.evaluate(() => window.runs), 1)
+    console.log('V05 settings, pairs, rank, export, dataset isolation and cached inference passed')
   }
   assert.deepEqual(errors, [])
   console.log('Controls, cached inference, investigations, export, themes, mobile and crop passed')

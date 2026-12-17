@@ -4,6 +4,25 @@ One reference per species improved first choices from **21 to 37 of 49** at both
 
 ## Master research scorecard
 
+### V05 · [Individual visual characteristics](V05-Attribute-Discrimination.md)
+
+Characteristic-only ranking over 28 eligible species using expanded V02 and the same frozen files. Counts divided by n give accuracy. Family is Top-1. Changes compare first choices with expanded V02 within each population. Equal C and B matched exactly. No hybrid evidence participates.
+
+| Population | n | Representation | Top-1 | Top-3 | Top-5 | Family | Cross-family errors | Fixed | Lost |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Held files | 49 | V02 | 36 | 49 | 49 | 49 | 0 | — | — |
+| Held files | 49 | V05-A | 0 | 2 | 15 | 1 | 48 | 0 | 36 |
+| Held files | 49 | V05-B / C equal | 0 | 7 | 11 | 11 | 38 | 0 | 36 |
+| Held files | 49 | V05-C colour | 0 | 4 | 12 | 11 | 38 | 0 | 36 |
+| Covered controls | 11 | V02 | 0 | 0 | 0 | 3 | 8 | — | — |
+| Covered controls | 11 | All V05 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
+| Reference overlap | 30 | V02 | 16 | 28 | 30 | 30 | 0 | — | — |
+| Reference overlap | 30 | V05-A | 0 | 3 | 6 | 1 | 29 | 0 | 16 |
+| Reference overlap | 30 | V05-B / C equal | 0 | 4 | 7 | 9 | 21 | 0 | 16 |
+| Reference overlap | 30 | V05-C colour | 0 | 2 | 7 | 9 | 21 | 0 | 16 |
+
+The 11 controls have duplicate files in the photo inventory. The other 100 control targets lack characteristic embeddings. Held files are disjoint from the references, with uncertain encounter independence. Red versus dark bill won 29/33 visible held comparisons. All V05 held winners were juvenile branches. Exploratory whole-image evidence only.
+
 ### Historical exploratory set · 84 photos
 
 Preserved from AI-A02.4 and AI-A02.5. This population includes photos now reserved or excluded. Compare methods only within a table.

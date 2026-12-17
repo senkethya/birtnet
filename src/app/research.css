@@ -65,3 +65,6 @@
 .trait-options { max-height: min(42vh, 24rem); overflow-y: auto; overscroll-behavior: contain; }
 .trait-options [role="option"]:hover, .trait-options [aria-selected="true"] { background: var(--quiet); }
 .trait-options [aria-selected="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+.lab .v05 { min-width: 0; overflow-wrap: anywhere; }
+.lab .v05-choice { display: grid; width: 100%; text-align: start; white-space: normal; margin-top: var(--xs); }
