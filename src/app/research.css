@@ -52,3 +52,16 @@
 .trait-line { display: flex; align-items: center; gap: var(--sm); margin-block: var(--xs); }
 .trait-line textarea { min-height: 5rem; }
 @media (max-width: 32rem) { .trait-line { display: grid; } }
+.trait-picker { display: grid; gap: var(--xs); min-width: 0; }
+.trait-picker .badge { color: var(--ink); }
+.trait-picker [data-status="draft"] { background: var(--yellow); }
+.trait-picker [data-status="approved"] { background: var(--green); }
+.trait-choice, .trait-options [role="option"] {
+  display: flex; align-items: center; justify-content: space-between; text-align: left;
+  gap: var(--sm); min-width: 0; min-height: 44px; padding: var(--sm); cursor: pointer;
+}
+.trait-picker .bird-names { min-width: 0; }
+.trait-picker .badge { flex: none; max-width: 40%; }
+.trait-options { max-height: min(42vh, 24rem); overflow-y: auto; overscroll-behavior: contain; }
+.trait-options [role="option"]:hover, .trait-options [aria-selected="true"] { background: var(--quiet); }
+.trait-options [aria-selected="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }

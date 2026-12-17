@@ -1,3 +1,4 @@
+import { TraitSpeciesPicker } from './TraitSpeciesPicker'
 import { useEffect, useState } from 'react'
 import { activate, backup, blank, eligible, fields, loadStage, parseBackup, storageKey, validateEntry,
   type Backup, type Entry, type Revision, type Seed } from '../infrastructure/traitDrafts'
@@ -145,9 +146,8 @@ export function TraitEditor({ original, data, id, language, rows, select, apply,
     <p>{seed.base.version} · {t.bound} {snapshot.entries.length} · {t.eligible} {snapshot.entries.filter(e => eligible.has(e.id)).length}
       {' · '}{t.approved} {snapshot.entries.filter(e => e.status === 'approved').length}
       {' · '}{t.vectors} {[...data.profiles.values()].filter(p => p.characteristic).length}</p>
-    <label>{t.bird}<select className="input" value={id} disabled={!!work || busy} onChange={e => select(e.target.value)}>
-      {data.birds.map(b => <option value={b.id} key={b.id}>{[b.englishName, b.khmerName, b.scientificName].filter(Boolean).join(' · ')}</option>)}
-    </select></label>
+    <TraitSpeciesPicker birds={data.birds} selected={bird} entries={snapshot.entries}
+      language={language} label={t.bird} disabled={!!work || busy} select={select} />
     <a href={'/#directory/' + id} target="_blank" rel="noreferrer">{t.details}</a>
     {!eligible.has(id) && <p>{t.unavailable}</p>}
     <p>{profile?.characteristic ? t.encoded : t.missing}
