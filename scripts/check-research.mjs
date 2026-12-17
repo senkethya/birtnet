@@ -25,7 +25,7 @@ try {
     errors.push('Unexpected outbound request')
     return route.abort()
   })
-  await page.addInitScript(() => {
+  await browser.addInitScript(() => {
     window.runs = 0
     window.Worker = class extends window.Worker {
       postMessage(data, ...args) {
@@ -179,7 +179,7 @@ try {
       - w.image * row.imageScore) < 1e-12)
   }
   console.log('Hybrid parity, weights, layouts and exports passed')
-  const policySelect = page.locator('.hybrid select').first()
+  const policySelect = page.getByLabel('Scoring policy')
   for (const policy of ['P02', 'P03', 'P04', 'P01']) {
     await policySelect.selectOption(policy)
     if (policy === 'P04') await page.locator('.hybrid select').last().selectOption('0.75')
@@ -408,6 +408,40 @@ try {
     await panel.locator('.trait-choice [data-status=approved]').waitFor()
     await panel.getByLabel('Load and activate encoded package').setInputFiles(encoded)
     await panel.getByText(/Encoded 7/).waitFor()
+    const method = testPage.getByLabel('Identification method')
+    const scoring = testPage.getByLabel('Scoring policy')
+    const version = testPage.getByLabel('Characteristic dataset')
+    assert.equal(await method.inputValue(), 'characteristic')
+    await scoring.selectOption('P02')
+    for (const value of ['original', 'refined', 'expanded']) {
+      await version.selectOption(value)
+      await testPage.waitForFunction(v => document.querySelector('.experiment option:checked[value="' + v + '"]'), value)
+      assert.equal(await method.inputValue(), 'H03')
+      assert.equal(await scoring.inputValue(), 'P02')
+    }
+    await testPage.locator('input[type=file]:not([accept=".json"])').setInputFiles(fixture.photo.path)
+    await testPage.locator('button.identify').click()
+    await testPage.locator('tbody tr').first().waitFor({ timeout: 200000 })
+    const download = testPage.waitForEvent('download')
+    await testPage.getByText('Export JSON').click()
+    const result = JSON.parse(readFileSync(await (await download).path()))
+    assert.deepEqual([result.method, result.policy, result.retrieval, result.referenceCount, result.representation],
+      ['H03', 'P02', 20, 5, 'maximum'])
+    assert.deepEqual(Object.values(result.hybrid.effective), [1/3, 1/3, 1/3])
+    const head = result.candidates.filter(r => r.shortlist)
+    assert.equal(head.length, 20)
+    for (const row of head) {
+      const values = [row.taxonomy, row.characteristic, row.imageScore].filter(x => x !== null)
+      assert.ok(Math.abs(row.combined - values.reduce((a, b) => a + b, 0) / values.length) < 1e-8)
+    }
+    for (const id of ['taxonomy', 'characteristic', 'reference', 'three', 'five', 'H01', 'H02', 'H03', 'C01', 'C02', 'C03', 'C04']) {
+      await method.selectOption(id)
+      assert.equal(await method.inputValue(), id)
+      assert.equal(await version.inputValue(), 'expanded')
+      if (id === 'H03') assert.equal(await scoring.inputValue(), 'P02')
+    }
+    assert.equal(await testPage.evaluate(() => window.runs), 1)
+    await chooseSpecies(panel, 'Eared Pitta')
     await panel.getByText('Edit traits').click()
     await panel.getByLabel(/Personal observations/).fill('A synthetic change')
     await panel.getByText('Save draft').click()

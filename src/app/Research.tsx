@@ -30,7 +30,7 @@ const copy = {
     points: 'Combined scores inside the shortlist are points. Missing terms add no points.',
     imageScore: 'Image cosine', image: 'Reference images', effective: 'Effective weights', joint: 'Relative weights',
     raw: 'Raw cosines', weighted: 'Weighted contributions', intermediateRank: 'Stage 1 rank', intermediate: 'Stage 1 score',
-    method: 'Method', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
+    settings: 'Research settings', method: 'Identification method', jointHint: 'Select to use Joint hybrid (H03)', taxonomy: 'Original BioCLIP', characteristic: 'Characteristics', reference: 'One-shot',
     three: 'Three-shot', five: 'Five-shot', representation: 'Reference representation', prototype: 'Normalized mean prototype',
     maximum: 'Maximum similarity', mean: 'Mean similarity', photo: 'Reference photo',
     weight: 'Enhancement weight', retrieval: 'Retrieve', display: 'Display', all: 'All', top: 'Top',
@@ -64,7 +64,7 @@ const copy = {
     points: 'ពិន្ទុរួមក្នុងបញ្ជីខ្លីជាផលបូកពិន្ទុ។ ប្រភពដែលខ្វះមិនបន្ថែមពិន្ទុទេ។',
     imageScore: 'កូស៊ីនុសរូប', image: 'រូបយោង', effective: 'ទម្ងន់ចុងក្រោយ', joint: 'ទម្ងន់ធៀប',
     raw: 'កូស៊ីនុសដើម', weighted: 'ពិន្ទុតាមទម្ងន់', intermediateRank: 'លំដាប់ដំណាក់កាលទី១', intermediate: 'ពិន្ទុដំណាក់កាលទី១',
-    method: 'វិធីសាស្ត្រ', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
+    settings: 'ការកំណត់ការស្រាវជ្រាវ', method: 'វិធីសាស្ត្រកំណត់អត្តសញ្ញាណ', jointHint: 'ជ្រើសរើសដើម្បីប្រើវិធីចម្រុះ (H03)', taxonomy: 'BioCLIP ដើម', characteristic: 'លក្ខណៈ', reference: 'រូបយោងមួយ',
     three: 'រូបយោងបី', five: 'រូបយោងប្រាំ', representation: 'វិធីបញ្ចូលរូបយោង', prototype: 'វ៉ិចទ័រមធ្យមប្រវែងមួយ',
     maximum: 'ភាពស្រដៀងអតិបរមា', mean: 'ភាពស្រដៀងមធ្យម', photo: 'រូបយោង',
     weight: 'ទម្ងន់បន្ថែម', retrieval: 'ទាញយក', display: 'បង្ហាញ', all: 'ទាំងអស់', top: 'កំពូល',
@@ -272,13 +272,13 @@ export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
   const [original, setOriginal] = useState<ResearchData>()
   const [refined, setRefined] = useState<ResearchData>()
-  const [useRefined, setUseRefined] = useState(false)
+  const [dataset, setDataset] = useState<'original' | 'refined' | 'expanded'>('original')
   const [overlayState, setOverlayState] = useState<'idle' | 'loading' | 'failed'>('idle')
   const [expanded, setExpanded] = useState<ResearchData>()
   const [dirty, setDirty] = useState(false)
   const [reset, setReset] = useState(0)
-  const data = expanded ?? (useRefined ? refined : original)
-  async function chooseDataset(next: string) {
+  const data = dataset === 'expanded' ? expanded : dataset === 'refined' ? refined : original
+  async function chooseDataset(next: typeof dataset) {
     if (!original) return
     setOverlayState('idle')
     if (next === 'refined' && !refined) {
@@ -291,8 +291,7 @@ export default function Research({ file, crop, result, language }: Props) {
         return
       }
     }
-    setExpanded(undefined)
-    setUseRefined(next === 'refined')
+    setDataset(next)
   }
   const [failed, setFailed] = useState(false)
   const [mode, setMode] = useState<Method | Architecture | Cascade>('characteristic')
@@ -387,19 +386,7 @@ export default function Research({ file, crop, result, language }: Props) {
   }
   return <>
     <section className="experiment">
-      <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
-      <div>
-        <label>{t.dataset}
-          <select className="input" disabled={dirty || overlayState === 'loading'} value={expanded ? 'expanded' : useRefined ? 'refined' : 'original'}
-            onChange={e => void chooseDataset(e.target.value)}>
-            {expanded && <option value="expanded">{expanded.characteristics.version}</option>}
-            <option value="original">Original V02</option>
-            <option value="refined">Refined Kingfishers V1</option>
-          </select>
-        </label>
-        {overlayState === 'loading' && <p role="status">{t.loading}</p>}
-        {overlayState === 'failed' && <p role="alert">{t.unavailable}</p>}
-      </div>
+      <h2>{t.settings} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
       <div className="lab-controls">
         <label>{t.method}<select className="input" value={mode} onChange={e => setMode(e.target.value as Method | Architecture | Cascade)}>
           <option value="taxonomy">{t.taxonomy}</option>
@@ -407,9 +394,9 @@ export default function Research({ file, crop, result, language }: Props) {
           <option value="reference">{t.reference}</option>
           <option value="three">{t.three}</option>
           <option value="five">{t.five}</option>
-          <option value="H01">{t.H01}</option>
-          <option value="H02">{t.H02}</option>
-          <option value="H03">{t.H03}</option>
+          <option value="H01">H01 · {t.H01}</option>
+          <option value="H02">H02 · {t.H02}</option>
+          <option value="H03">H03 · {t.H03}</option>
           {cascades.map(id => <option key={id} value={id}>{id} · {t[id]}</option>)}
         </select></label>
         {count(t.retrieval, k, setK)}
@@ -418,6 +405,29 @@ export default function Research({ file, crop, result, language }: Props) {
           {count(t.final, n, setEnd, [2, 3, ...counts].filter(x => x <= m))}
         </>}
         {count(t.display, display, setDisplay)}
+      </div>
+      <div>
+        <label>{t.policy}
+          <select className="input" value={mode === 'H03' ? choice : ''} onChange={e => {
+            setPolicy(e.target.value as Policy)
+            setMode('H03')
+          }}>
+            <option value="" disabled>{t.jointHint}</option>
+            {(['P01', 'P02', 'P03', 'P04'] as const).map(p => <option key={p} value={p}>{p} · {t[p]}</option>)}
+          </select>
+        </label>
+      </div>
+      <div>
+        <label>{t.dataset}
+          <select className="input" disabled={dirty || overlayState === 'loading'} value={dataset}
+            onChange={e => void chooseDataset(e.target.value as typeof dataset)}>
+            {expanded && <option value="expanded">{expanded.characteristics.version}</option>}
+            <option value="original">Original V02</option>
+            <option value="refined">Refined Kingfishers V1</option>
+          </select>
+        </label>
+        {overlayState === 'loading' && <p role="status">{t.loading}</p>}
+        {overlayState === 'failed' && <p role="alert">{t.unavailable}</p>}
       </div>
       {(plan || isCascade) && <label>{t.image}
         <select className="input" value={shots} onChange={e => setShots(e.target.value as typeof shots)}>
@@ -434,11 +444,6 @@ export default function Research({ file, crop, result, language }: Props) {
         </select>
       </label>}
       {plan && <div className="hybrid">
-        {mode === 'H03' && <label>{t.policy}
-          <select className="input" value={policy} onChange={e => setPolicy(e.target.value as Policy)}>
-            {(['P01', 'P02', 'P03', 'P04'] as const).map(p => <option key={p} value={p}>{p} · {t[p]}</option>)}
-          </select>
-        </label>}
         {policy === 'P04' ? <label>{t.coefficient}
           <select className="input" value={coefficient} onChange={e => setCoefficient(Number(e.target.value))}>
             {[.25, .5, .75].map(x => <option key={x} value={x}>{x.toFixed(2)}</option>)}
@@ -475,7 +480,11 @@ export default function Research({ file, crop, result, language }: Props) {
       <h2>{t.selected}</h2>
       <Investigation run={run} bird={active} rows={rows ?? []} data={data} t={t} selected />
       <TraitEditor key={reset} id={active.id} language={language} original={original} data={data}
-        rows={rows ?? []} select={inspect} apply={setExpanded} editing={value => {
+        rows={rows ?? []} select={inspect} apply={next => {
+          setExpanded(next)
+          setDataset('expanded')
+          setOverlayState('idle')
+        }} editing={value => {
           if (value) setSelection({ input: result?.image, id: active.id })
           setDirty(value)
         }} />

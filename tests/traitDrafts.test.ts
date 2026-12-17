@@ -8,23 +8,27 @@ import { sha256 } from '../src/infrastructure/release'
 const unit = new Float32Array(768)
 unit[0] = 1
 
-test('P02 uses B+C or B+R independently, fixed methods keep missing slots locked', () => {
+test('P02 averages only available evidence across all four coverage combinations', () => {
+  const references = Array.from({ length: 5 }, (_, index) => ({ referenceId: String(index), index, vector: unit }))
   const profiles = new Map<string, Profile>([
     ['text', { id: 'text', scientificName: '', descriptions: {}, characteristic: unit, references: [] }],
-    ['photo', { id: 'photo', scientificName: '', descriptions: {}, characteristic: null,
-      references: Array.from({ length: 5 }, (_, index) => ({ referenceId: String(index), index, vector: unit })) }],
+    ['photo', { id: 'photo', scientificName: '', descriptions: {}, characteristic: null, references }],
+    ['both', { id: 'both', scientificName: '', descriptions: {}, characteristic: unit, references }],
   ])
-  const scores = measure(['none', 'text', 'photo'].map((id, i) => ({
+  const scores = measure(['none', 'text', 'photo', 'both'].map((id, i) => ({
     id, score: .5 - .1 * i, englishName: id, scientificName: id, taxonomyStatus: 'MATCHED', occurrenceStatus: 'RECORDED',
   })), unit, profiles)
   const plan = hybridPlan('H03', { taxonomy: 1, characteristic: 1, image: 1 })
-  const rows = rerank(scores, 'five', 3, 0, 'maximum', plan, 'P02')
-  expect(rows.map(r => r.id)).toEqual(['text', 'photo', 'none'])
-  expect(rows[0].combined).toBeCloseTo(.7)
-  expect(rows[1].combined).toBeCloseTo(.65)
-  expect(rows[0].imageScore).toBeNull()
-  expect(rows[1].characteristic).toBeNull()
-  expect(rerank(scores, 'five', 3, 0, 'maximum', plan).every(r => !r.movement)).toBe(true)
+  const rows = rerank(scores, 'five', 20, 0, 'maximum', plan, 'P02')
+  expect(rows.map(r => r.id)).toEqual(['both', 'text', 'photo', 'none'])
+  expect(rows.map(r => r.availableWeight)).toEqual([1, 2 / 3, 2 / 3, 1 / 3])
+  expect(rows[0].combined).toBeCloseTo((.2 + 1 + 1) / 3)
+  expect(rows[1].combined).toBeCloseTo(.7)
+  expect(rows[2].combined).toBeCloseTo(.65)
+  expect(rows[3].combined).toBe(.5)
+  expect(rows[1].imageScore).toBeNull()
+  expect(rows[2].characteristic).toBeNull()
+  expect(rerank(scores, 'five', 20, 0, 'maximum', plan).every(r => !r.movement)).toBe(true)
 })
 
 const root = 'tools/ai/outputs/ai-a06-2a/private/'
