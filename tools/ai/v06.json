@@ -1,0 +1,292 @@
+{
+  "version": "V06.1",
+  "source": "cfe4afc3c6f84a3c70432aed3669798ba48d553ea430e65eb920a8d42621e17a",
+  "status": "experimental",
+  "drafts": [
+    {"id":"8bd542ab-5591-4641-bacf-f5c157a8bd45","part":"bill","status":"owner-review","question":"Does the bill qualify as long or slender? Confirm each with a source before inclusion."}
+  ],
+  "species": {
+    "dac458cd-899d-4228-980e-b8740ca49966": [
+      {"appearance":"general","sentences":[2],"part":"bill","colour":"red","length":"long","shape":"straight"},
+      {"appearance":"general","sentences":[1],"part":"head","proportion":"disproportionately-large"},
+      {"appearance":"general","sentences":[3],"part":"wings","colour":"dark-blue-black"},
+      {"appearance":"general","sentences":[4],"part":"underparts","colour":"orange-yellow"},
+      {"appearance":"juvenile","sentences":[2],"part":"bill","colour":"yellow-orange","pattern":"pale-tip"},
+      {"appearance":"general","sentences":[5],"part":"throat","colour":"white","diagnostic":true},
+      {"appearance":"general","sentences":[6],"part":"tail","colour":"reddish","diagnostic":true},
+      {"appearance":"general","sentences":[7],"part":"neck","pattern":"blue-and-white-side-marks","diagnostic":true},
+      {"appearance":"general","sentences":[8],"part":"bill","colour":"red","shape":"pointed","diagnostic":true},
+      {"appearance":"juvenile","sentences":[1],"part":"plumage","colour":"less-vivid-reddish-and-lilac","diagnostic":true},
+      {"appearance":"juvenile","sentences":[3],"part":"underparts","colour":"pale","diagnostic":true}
+    ],
+    "8bd542ab-5591-4641-bacf-f5c157a8bd45": [
+      {"appearance":"general","sentences":[1,2],"part":"bill","colour":"red","shape":"sturdy-pointed"},
+      {"appearance":"general","sentences":[1],"part":"crest","length":"short"},
+      {"appearance":"general","sentences":[3],"part":"wings","pattern":"transversely-banded"},
+      {"appearance":"general","sentences":[5],"part":"legs","length":"short"},
+      {"appearance":"male","sentences":[1],"part":"crown","colour":"blue"},
+      {"appearance":"male","sentences":[1],"part":"face","colour":"chestnut"},
+      {"appearance":"male","sentences":[2],"part":"wings","colour":"dark","pattern":"blue-banded"},
+      {"appearance":"female","sentences":[1],"part":"back","pattern":"black-and-rufous-banded"},
+      {"appearance":"female","sentences":[3],"part":"chest","pattern":"dark-barred"},
+      {"appearance":"juvenile","sentences":[2],"part":"bill","colour":"brownish-orange"},
+      {"appearance":"general","sentences":[4],"part":"body","shape":"compact","diagnostic":true},
+      {"appearance":"male","sentences":[3],"part":"breast","colour":"rufous","diagnostic":true},
+      {"appearance":"male","sentences":[4],"part":"wings","pattern":"barred","diagnostic":true},
+      {"appearance":"male","sentences":[5],"part":"underparts","colour":"warm-orange-brown","diagnostic":true},
+      {"appearance":"female","sentences":[2],"part":"upperparts","colour":"brown","pattern":"barred","diagnostic":true},
+      {"appearance":"female","sentences":[4],"part":"tail","pattern":"barred","diagnostic":true},
+      {"appearance":"female","sentences":[5],"part":"body","shape":"compact","diagnostic":true},
+      {"appearance":"juvenile","sentences":[1],"part":"upperparts","pattern":"barred","diagnostic":true},
+      {"appearance":"juvenile","sentences":[3],"part":"underparts","pattern":"dusky-barring","diagnostic":true}
+    ],
+    "bdf83bd2-f475-46a3-90f0-49913aeb93dd": [
+      {"appearance":"general","sentences":[1,2],"part":"bill","colour":"red","length":"long","width":"thick","shape":"pointed","proportion":"exceptionally-large"},
+      {"appearance":"general","sentences":[3],"part":"head","colour":"brownish-olive"},
+      {"appearance":"general","sentences":[4],"part":"wings","colour":"blue"},
+      {"appearance":"general","sentences":[3],"part":"underparts","colour":"warm-buff"},
+      {"appearance":"juvenile","sentences":[2],"part":"breast","pattern":"fine-dark-scallops"},
+      {"appearance":"general","sentences":[5],"part":"legs","colour":"red","length":"short","diagnostic":true},
+      {"appearance":"general","sentences":[6],"part":"wings","colour":"blue","width":"broad","diagnostic":true},
+      {"appearance":"general","sentences":[7],"part":"neck","width":"thick","diagnostic":true},
+      {"appearance":"general","sentences":[8],"part":"breast","colour":"orange-buff","diagnostic":true},
+      {"appearance":"general","sentences":[9],"part":"rump","colour":"blue-in-flight","diagnostic":true},
+      {"appearance":"juvenile","sentences":[1],"part":"bill","colour":"darker-than-adult","diagnostic":true},
+      {"appearance":"juvenile","sentences":[3],"part":"chest","pattern":"scale-like","diagnostic":true}
+    ],
+    "d7261a84-0c54-4e87-aabf-501f90ff3c09": [
+      {"appearance":"general","sentences":[2],"part":"bill","colour":"dark","shape":"strong"},
+      {"appearance":"general","sentences":[6],"part":"face","pattern":"dark-eye-stripe"},
+      {"appearance":"general","sentences":[4],"part":"underparts","pattern":"finely-spotted-and-barred"},
+      {"appearance":"general","sentences":[1],"part":"legs","length":"relatively-long"},
+      {"appearance":"male","sentences":[1],"part":"back","colour":"vivid-blue"},
+      {"appearance":"male","sentences":[2],"part":"nape","colour":"bright-orange"},
+      {"appearance":"female","sentences":[1],"part":"upperparts","colour":"dark-olive-with-blue-tinge"},
+      {"appearance":"juvenile","sentences":[1],"part":"head","pattern":"buff-markings"},
+      {"appearance":"general","sentences":[3],"part":"face","pattern":"black-eye-and-side-marks","diagnostic":true},
+      {"appearance":"general","sentences":[5],"part":"tail","length":"short","diagnostic":true},
+      {"appearance":"male","sentences":[3],"part":"face","pattern":"black-stripes","diagnostic":true},
+      {"appearance":"male","sentences":[4],"part":"underparts","colour":"pale-blue-grey","pattern":"small-dark-marks","diagnostic":true},
+      {"appearance":"male","sentences":[5],"part":"upperparts","colour":"brilliant-blue","diagnostic":true},
+      {"appearance":"male","sentences":[6],"part":"nape","colour":"orange","diagnostic":true},
+      {"appearance":"female","sentences":[2],"part":"tail","colour":"bright-blue","diagnostic":true},
+      {"appearance":"female","sentences":[3],"part":"nape","colour":"less-prominent-orange","diagnostic":true},
+      {"appearance":"female","sentences":[4],"part":"face","pattern":"dark-stripes","diagnostic":true},
+      {"appearance":"female","sentences":[5],"part":"tail","colour":"blue","length":"short","diagnostic":true},
+      {"appearance":"juvenile","sentences":[2],"part":"upperparts","pattern":"buff-streaks","diagnostic":true}
+    ],
+    "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e": [
+      {"appearance":"general","sentences":[2],"part":"bill","shape":"pointed"},
+      {"appearance":"general","sentences":[2],"part":"face","pattern":"prominent-dark-mask"},
+      {"appearance":"general","sentences":[3],"part":"back","colour":"green"},
+      {"appearance":"general","sentences":[3],"part":"underparts","colour":"yellowish","pattern":"dark-barred"},
+      {"appearance":"male","sentences":[1],"part":"crown","colour":"blue-green"},
+      {"appearance":"male","sentences":[3],"part":"underparts","pattern":"yellow-and-black-barred"},
+      {"appearance":"male","sentences":[4],"part":"belly","pattern":"central-dark-blue-patch"},
+      {"appearance":"female","sentences":[1],"part":"head","colour":"buff-brown"},
+      {"appearance":"juvenile","sentences":[3],"part":"bill","colour":"mostly-orange"},
+      {"appearance":"general","sentences":[1],"part":"legs","length":"relatively-long","diagnostic":true},
+      {"appearance":"general","sentences":[4],"part":"tail","colour":"blue-violet","diagnostic":true},
+      {"appearance":"general","sentences":[5],"part":"breast","pattern":"dark-transverse-lower-marks","diagnostic":true},
+      {"appearance":"general","sentences":[6],"part":"feet","colour":"fleshy","diagnostic":true},
+      {"appearance":"male","sentences":[2],"part":"back","colour":"green","diagnostic":true},
+      {"appearance":"male","sentences":[5],"part":"breast","colour":"blue-green-upper","diagnostic":true},
+      {"appearance":"male","sentences":[6],"part":"belly","pattern":"barred","diagnostic":true},
+      {"appearance":"female","sentences":[2],"part":"underparts","colour":"subdued-yellow","diagnostic":true},
+      {"appearance":"female","sentences":[3],"part":"crown","pattern":"greenish-centre","diagnostic":true},
+      {"appearance":"female","sentences":[4],"part":"cheeks","pattern":"buff-streaks","diagnostic":true},
+      {"appearance":"female","sentences":[5],"part":"tail","colour":"blue-violet","length":"short","diagnostic":true},
+      {"appearance":"juvenile","sentences":[1],"part":"upperparts","pattern":"buff-spots","diagnostic":true},
+      {"appearance":"juvenile","sentences":[2],"part":"breast","pattern":"buff-markings","diagnostic":true}
+    ],
+    "a8bfbe53-63f7-479d-8f5a-12218afdb0ce": [
+      {"appearance":"general","sentences":[7],"part":"bill","colour":"dark","shape":"pointed"},
+      {"appearance":"general","sentences":[2],"part":"face","pattern":"broad-black-mask"},
+      {"appearance":"general","sentences":[7],"part":"back","colour":"green"},
+      {"appearance":"general","sentences":[6],"part":"belly","pattern":"bright-red-lower-patch"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"short","diagnostic":true},
+      {"appearance":"general","sentences":[3],"part":"face","pattern":"narrow-pale-eyebrow-stripe","diagnostic":true},
+      {"appearance":"general","sentences":[4],"part":"wings","pattern":"azure-blue-patch","diagnostic":true},
+      {"appearance":"general","sentences":[5],"part":"throat","colour":"white","diagnostic":true},
+      {"appearance":"general","sentences":[8],"part":"face","pattern":"black-eye-stripe","diagnostic":true},
+      {"appearance":"general","sentences":[9],"part":"rump","colour":"bright-blue","diagnostic":true},
+      {"appearance":"general","sentences":[10],"part":"wings","pattern":"small-white-patch-in-flight","diagnostic":true},
+      {"appearance":"general","sentences":[11],"part":"body","colour":"green-and-buff","shape":"compact","diagnostic":true}
+    ],
+    "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1": [
+      {"appearance":"general","sentences":[3],"part":"head","shape":"pale-pointed-tufts"},
+      {"appearance":"general","sentences":[3],"part":"face","colour":"dark"},
+      {"appearance":"general","sentences":[2],"part":"wings","colour":"rusty-brown"},
+      {"appearance":"general","sentences":[1],"part":"legs","colour":"pale","length":"long"},
+      {"appearance":"male","sentences":[1],"part":"ear-tufts","colour":"pale","length":"long"},
+      {"appearance":"female","sentences":[1],"part":"belly","pattern":"more-dark-spots"},
+      {"appearance":"juvenile","sentences":[1],"part":"belly","pattern":"fewer-spots"}
+    ],
+    "17cf733f-d2ec-4969-bc2f-47f2da37891d": [
+      {"appearance":"general","sentences":[1],"part":"bill","length":"long","shape":"straight"},
+      {"appearance":"general","sentences":[1],"part":"head","proportion":"large"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"bright-turquoise"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"stubby"},
+      {"appearance":"male","sentences":[1],"part":"bill","colour":"dark"},
+      {"appearance":"female","sentences":[1],"part":"bill","pattern":"orange-red-lower-base"},
+      {"appearance":"juvenile","sentences":[1],"part":"breast","colour":"dusky-orange"},
+      {"appearance":"general","sentences":[3],"part":"cheeks","colour":"orange","diagnostic":true}
+    ],
+    "4d659009-8660-4a38-b488-486a29453c36": [
+      {"appearance":"general","sentences":[3],"part":"bill","colour":"dark","length":"long"},
+      {"appearance":"general","sentences":[2],"part":"cheeks","colour":"blue"},
+      {"appearance":"general","sentences":[1],"part":"upperparts","colour":"intense-deep-blue"},
+      {"appearance":"general","sentences":[3],"part":"feet","colour":"reddish","proportion":"tiny"}
+    ],
+    "3c921dc3-7b16-46e2-9f3a-8f42129459c9": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"bright-red","length":"long"},
+      {"appearance":"general","sentences":[1],"part":"head","width":"broad"},
+      {"appearance":"general","sentences":[3],"part":"back","colour":"reddish","pattern":"small-pale-blue-white-rump-patch"},
+      {"appearance":"general","sentences":[2],"part":"breast","colour":"copper-and-chestnut"},
+      {"appearance":"juvenile","sentences":[1],"part":"breast","colour":"pale","pattern":"barred"}
+    ],
+    "d0d1fd40-1187-4022-b8c5-fe68a8ed86c8": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"red","proportion":"large"},
+      {"appearance":"general","sentences":[1],"part":"head","colour":"chocolate-brown"},
+      {"appearance":"general","sentences":[1],"part":"back","colour":"bright-blue"},
+      {"appearance":"general","sentences":[2],"part":"bib","colour":"white","width":"broad"},
+      {"appearance":"juvenile","sentences":[1],"part":"bill","colour":"darker"},
+      {"appearance":"general","sentences":[3],"part":"wings","colour":"blue","pattern":"white-patch-when-spread","diagnostic":true}
+    ],
+    "e567eee4-1384-4bbc-90ff-2490d3b84d29": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"red","width":"thick"},
+      {"appearance":"general","sentences":[2],"part":"head","colour":"black"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"blue"},
+      {"appearance":"general","sentences":[2],"part":"breast","colour":"white"},
+      {"appearance":"general","sentences":[3],"part":"tail","colour":"deep-blue","diagnostic":true}
+    ],
+    "726f3a57-5809-46ab-a525-5d57983f5bc5": [
+      {"appearance":"general","sentences":[3],"part":"bill","colour":"dark","pattern":"pale-lower-base","shape":"pointed"},
+      {"appearance":"general","sentences":[3],"part":"head","width":"broad"},
+      {"appearance":"general","sentences":[1],"part":"back","colour":"turquoise-green"},
+      {"appearance":"general","sentences":[2],"part":"belly","colour":"white"},
+      {"appearance":"juvenile","sentences":[1],"part":"breast","colour":"white","pattern":"dark-edged"}
+    ],
+    "208fb156-783c-448a-b824-7ee9a8a0e001": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"black","width":"slender"},
+      {"appearance":"general","sentences":[1],"part":"crest","length":"short"},
+      {"appearance":"general","sentences":[2],"part":"wings","pattern":"alternating-dark-and-pale"},
+      {"appearance":"general","sentences":[1],"part":"belly","colour":"white"},
+      {"appearance":"male","sentences":[1],"part":"breast","colour":"white","pattern":"two-dark-bands"},
+      {"appearance":"female","sentences":[1],"part":"breast","pattern":"single-often-broken-dark-band"},
+      {"appearance":"juvenile","sentences":[1],"part":"bill","length":"shorter"},
+      {"appearance":"general","sentences":[3],"part":"eyes","pattern":"black-stripe","diagnostic":true}
+    ],
+    "27ca75bb-2c3b-4efc-bc9a-1416d148a387": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"pale","shape":"stout"},
+      {"appearance":"general","sentences":[3],"part":"head","colour":"reddish"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"green"},
+      {"appearance":"general","sentences":[1],"part":"legs","length":"long"},
+      {"appearance":"male","sentences":[1],"part":"nape","colour":"bright-blue"},
+      {"appearance":"female","sentences":[1],"part":"head","colour":"less-blue-at-rear"},
+      {"appearance":"juvenile","sentences":[1],"part":"underparts","colour":"cinnamon"}
+    ],
+    "f544d7ef-4cfb-4b95-ab27-dd17e691f68e": [
+      {"appearance":"general","sentences":[2],"part":"face","pattern":"broad-buff-eyebrows"},
+      {"appearance":"general","sentences":[1],"part":"back","colour":"green"},
+      {"appearance":"general","sentences":[1],"part":"wings","pattern":"blue-patches"},
+      {"appearance":"general","sentences":[1],"part":"legs","length":"long"},
+      {"appearance":"juvenile","sentences":[1],"part":"plumage","colour":"softer-less-bright"},
+      {"appearance":"general","sentences":[3],"part":"belly","colour":"warm-beige","pattern":"plain","diagnostic":true},
+      {"appearance":"general","sentences":[4],"part":"wings","pattern":"white-patch-in-flight","diagnostic":true}
+    ],
+    "f4fd93f2-fe19-4cd1-8211-15ac7c02c194": [
+      {"appearance":"general","sentences":[1],"part":"face","colour":"dark"},
+      {"appearance":"general","sentences":[2],"part":"wings","pattern":"blue-patch"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"short"},
+      {"appearance":"general","sentences":[2],"part":"undertail","colour":"red"},
+      {"appearance":"juvenile","sentences":[1],"part":"crown","colour":"brown","pattern":"scaly"},
+      {"appearance":"general","sentences":[3],"part":"crown","colour":"possible-chestnut-on-mainland","diagnostic":true}
+    ],
+    "a4351ba4-ad3c-423a-b872-418af9008b22": [
+      {"appearance":"general","sentences":[1],"part":"head","colour":"pale-white"},
+      {"appearance":"general","sentences":[2],"part":"neck","pattern":"dark-collar"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"sandy-brown"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"long"},
+      {"appearance":"juvenile","sentences":[1],"part":"head","colour":"rusty"},
+      {"appearance":"general","sentences":[3],"part":"belly","colour":"warm-buff","diagnostic":true}
+    ],
+    "9a235da1-21d2-4dae-aea3-1c4741dc4a7e": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"dark","shape":"pointed"},
+      {"appearance":"general","sentences":[1],"part":"throat","pattern":"pale-patch"},
+      {"appearance":"general","sentences":[1],"part":"body","proportion":"medium-sized"},
+      {"appearance":"general","sentences":[1],"part":"posture","shape":"upright"},
+      {"appearance":"male","sentences":[1],"part":"crown","colour":"blue"},
+      {"appearance":"female","sentences":[1],"part":"back","pattern":"dark-scalloped"},
+      {"appearance":"juvenile","sentences":[1],"part":"plumage","pattern":"stronger-mottling"},
+      {"appearance":"male","sentences":[2],"part":"throat","colour":"bright-white","diagnostic":true}
+    ],
+    "1b207e0c-cb2f-493d-8c54-f5804f6b4999": [
+      {"appearance":"general","sentences":[1],"part":"crown","colour":"slate"},
+      {"appearance":"general","sentences":[1],"part":"face","pattern":"dark-eye-and-chin-mask"},
+      {"appearance":"general","sentences":[3],"part":"breast","colour":"gray"},
+      {"appearance":"general","sentences":[1,3],"part":"tail","colour":"dark","pattern":"pale-tips","length":"long"},
+      {"appearance":"general","sentences":[2],"part":"throat","pattern":"white-side-patches","diagnostic":true}
+    ],
+    "a5c6072c-8f86-4aca-8e4b-e76edecb58f8": [
+      {"appearance":"general","sentences":[1],"part":"face","colour":"black"},
+      {"appearance":"general","sentences":[1],"part":"cheeks","colour":"white"},
+      {"appearance":"general","sentences":[2],"part":"wings","colour":"warm-brown"},
+      {"appearance":"general","sentences":[1,2],"part":"tail","colour":"brown","length":"long"},
+      {"appearance":"general","sentences":[3],"part":"head","pattern":"short-dark-tuft-above-bill","diagnostic":true}
+    ],
+    "5852bbfa-8333-4a7d-b69f-b3fa81a56b68": [
+      {"appearance":"general","sentences":[1],"part":"face","colour":"pale","width":"broad","shape":"heart-shaped"},
+      {"appearance":"general","sentences":[1],"part":"eyes","colour":"dark","proportion":"large"},
+      {"appearance":"general","sentences":[3],"part":"wings","shape":"rounded"},
+      {"appearance":"general","sentences":[3],"part":"underparts","pattern":"scattered-dark-specks"},
+      {"appearance":"general","sentences":[2],"part":"face","pattern":"dark-central-V","diagnostic":true}
+    ],
+    "e79ceeff-bb37-4e65-b671-f938041fb891": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"yellow-green","width":"broad"},
+      {"appearance":"general","sentences":[2],"part":"crown","colour":"blue"},
+      {"appearance":"general","sentences":[3],"part":"wings","pattern":"dark-flight-feathers"},
+      {"appearance":"general","sentences":[1],"part":"tail","colour":"blue","length":"long"},
+      {"appearance":"juvenile","sentences":[1],"part":"tail","length":"shorter"}
+    ],
+    "2f44d843-3b50-4c6f-832f-a120ce698bce": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"pinkish","width":"very-broad"},
+      {"appearance":"general","sentences":[1],"part":"eyes","pattern":"pink-surround"},
+      {"appearance":"general","sentences":[2],"part":"throat","colour":"creamy-yellowish-brown","pattern":"darker-mottling"},
+      {"appearance":"general","sentences":[3],"part":"tail","colour":"dark","pattern":"white-spotted-subterminal-band"},
+      {"appearance":"juvenile","sentences":[1],"part":"bill","colour":"paler"},
+      {"appearance":"general","sentences":[4],"part":"wings","pattern":"white-primary-patch","diagnostic":true},
+      {"appearance":"general","sentences":[5],"part":"back","pattern":"possibly-hidden-small-golden-brown-upper-patch","diagnostic":true}
+    ],
+    "51e5f826-e6de-4da8-b512-8821e9b23a4b": [
+      {"appearance":"general","sentences":[3],"part":"bill","shape":"straight-pointed"},
+      {"appearance":"general","sentences":[1],"part":"crest","shape":"pointed"},
+      {"appearance":"general","sentences":[3],"part":"wings","colour":"black","pattern":"pale-spots-or-short-bars"},
+      {"appearance":"general","sentences":[1],"part":"body","proportion":"small"},
+      {"appearance":"male","sentences":[1],"part":"bill","pattern":"possible-reddish-lower-base-mark"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"largely-black","diagnostic":true}
+    ],
+    "ac9e53a1-9f84-451b-bb01-a7041b7462b0": [
+      {"appearance":"general","sentences":[1],"part":"bill","colour":"orange-red","length":"notably-long","shape":"curved"},
+      {"appearance":"general","sentences":[2],"part":"crown","colour":"rusty-brown"},
+      {"appearance":"general","sentences":[3],"part":"throat","colour":"white"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"long"},
+      {"appearance":"juvenile","sentences":[1],"part":"bill","length":"shorter","shape":"curved"}
+    ],
+    "e8c13617-73fb-4037-a3e5-d926abb5a400": [
+      {"appearance":"general","sentences":[1],"part":"head","colour":"reddish-chestnut","pattern":"largely-plain"},
+      {"appearance":"general","sentences":[2],"part":"back","colour":"dark-brown-and-black"},
+      {"appearance":"general","sentences":[2],"part":"back","pattern":"mottled"},
+      {"appearance":"general","sentences":[1],"part":"tail","length":"short"},
+      {"appearance":"general","sentences":[3],"part":"underparts","colour":"warm-chestnut","pattern":"small-white-marks","diagnostic":true}
+    ],
+    "479c08a8-3e57-4bd5-a064-3065610b03a8": [
+      {"appearance":"general","sentences":[2],"part":"bill","colour":"dark"},
+      {"appearance":"general","sentences":[2],"part":"eyes","colour":"reddish-brown"},
+      {"appearance":"general","sentences":[4],"part":"wings","colour":"dark"},
+      {"appearance":"general","sentences":[4],"part":"tail","colour":"dark","length":"long"},
+      {"appearance":"general","sentences":[1],"part":"body","colour":"gray-brown","diagnostic":true},
+      {"appearance":"general","sentences":[3],"part":"neck","pattern":"white-side-patches","diagnostic":true}
+    ]
+  }
+}

@@ -4,6 +4,38 @@ One reference per species improved first choices from **21 to 37 of 49** at both
 
 ## Master research scorecard
 
+### V06.1 · [Structured morphological characteristics](V06.1-Structured-Morphology.md)
+
+Counts out of 49 frozen held files. Across all 28 covered candidates the strongest V06 Top-1 results came entirely from Banded Kingfisher. P02 uses the original Top-20 and equal available evidence including five-shot maximum. Changes are against expanded V02 within each stage.
+
+| Stage | Method | Top-1 | Top-3 | Top-5 | Family | Cross | Fixed | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | V02 | 36 | 49 | 49 | 49 | 0 | 0 | 0 |
+| 1 | A | 0 | 17 | 19 | 27 | 22 | 0 | 36 |
+| 1 | B | 0 | 16 | 18 | 26 | 23 | 0 | 36 |
+| 1 | C-mean | 8 | 14 | 14 | 17 | 32 | 0 | 28 |
+| 1 | C-pool | 14 | 14 | 16 | 22 | 27 | 0 | 22 |
+| 1 | D-mean | 14 | 14 | 14 | 23 | 26 | 0 | 22 |
+| 1 | D-pool | 14 | 14 | 17 | 26 | 23 | 0 | 22 |
+| 2 | BioCLIP | 21 | 37 | 45 | 43 | 6 | — | — |
+| 2 | Five | 40 | 48 | 48 | 44 | 5 | — | — |
+| 2 | Fixed-V02 | 44 | 49 | 49 | 47 | 2 | 0 | 0 |
+| 2 | P02-V02 | 48 | 49 | 49 | 49 | 0 | 0 | 0 |
+| 2 | Fixed-A | 5 | 32 | 37 | 28 | 21 | 0 | 39 |
+| 2 | P02-A | 22 | 38 | 40 | 22 | 27 | 0 | 26 |
+| 2 | Fixed-B | 3 | 27 | 43 | 29 | 20 | 0 | 41 |
+| 2 | P02-B | 31 | 44 | 45 | 31 | 18 | 1 | 18 |
+| 2 | Fixed-C-mean | 15 | 24 | 38 | 42 | 7 | 0 | 29 |
+| 2 | P02-C-mean | 2 | 4 | 7 | 2 | 47 | 0 | 46 |
+| 2 | Fixed-C-pool | 20 | 27 | 42 | 42 | 7 | 0 | 24 |
+| 2 | P02-C-pool | 36 | 48 | 48 | 36 | 13 | 1 | 13 |
+| 2 | Fixed-D-mean | 14 | 22 | 38 | 41 | 8 | 0 | 30 |
+| 2 | P02-D-mean | 10 | 16 | 24 | 10 | 39 | 0 | 38 |
+| 2 | Fixed-D-pool | 15 | 37 | 46 | 39 | 10 | 0 | 29 |
+| 2 | P02-D-pool | 44 | 48 | 48 | 44 | 5 | 1 | 5 |
+
+P02 D-pool corrected #28 and lost #65, #66, #68, #70 and #71. The report separates reference overlap, duplicate controls and uncovered targets. The owner's bill comparison is a single exploratory pair. No independent generalization claim.
+
 ### V05.2 · [Controlled characteristic comparison](V05.2-Controlled-Comparison.md)
 
 Same 49 held files and 28 candidates. Hit counts out of 49. Changes relative to expanded V02. The report includes every matched pooling comparison, the frozen colour control, coverage, winner distributions and margins.
