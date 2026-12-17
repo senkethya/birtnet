@@ -8,7 +8,7 @@ export interface Profile {
   id: string
   scientificName: string
   descriptions: Record<string, string[]>
-  characteristic: Float32Array
+  characteristic: Float32Array | null
   references: Reference[]
 }
 
@@ -42,11 +42,11 @@ export function measure(matches: Match[], image: Float32Array, profiles: Map<str
   return matches.map(({ id, score }, i) => {
     const p = profiles.get(id)
     const individual = p ? compare(image, p.references) : []
-    const analysis = p ? aggregate(image, p.references.slice(0, 3), individual.slice(0, 3)) : null
-    const fiveAnalysis = p ? aggregate(image, p.references, individual) : null
+    const analysis = p && individual.length >= 3 ? aggregate(image, p.references.slice(0, 3), individual.slice(0, 3)) : null
+    const fiveAnalysis = p && individual.length === 5 ? aggregate(image, p.references, individual) : null
     return {
       id, original: i + 1, taxonomy: score, covered: !!p,
-      characteristic: p ? cosine(image, p.characteristic) : null,
+      characteristic: p?.characteristic ? cosine(image, p.characteristic) : null,
       reference: analysis?.individual[0].score ?? null,
       referenceId: analysis?.individual[0].referenceId ?? null, analysis, fiveAnalysis,
     }
@@ -132,7 +132,11 @@ export function rerank(scores: Scores, method: Method, k: number, weight: number
     const availableWeight = !w || !shortlist || policy === 'P04' ? null :
       w.taxonomy + (row.characteristic === null ? 0 : w.characteristic) + (imageScore === null ? 0 : w.image)
     const contributions = mix?.contributions ?? (plan?.architecture === 'H03' && shortlist ? { taxonomy: row.taxonomy, characteristic: 0, image: 0 } : null)
-    return { ...row, hybrid: plan?.architecture, imageScore, contributions, availableWeight, displaced: false,
+    let covered = method === 'taxonomy' ? row.covered : evidence !== null
+    if (plan) covered = policy === 'P01'
+      ? row.characteristic !== null && imageScore !== null
+      : row.characteristic !== null || imageScore !== null
+    return { ...row, covered, hybrid: plan?.architecture, imageScore, contributions, availableWeight, displaced: false,
       policy: plan ? policy : null, sources: 1 + Number(row.characteristic !== null) + Number(imageScore !== null),
       intermediate: sequential ? mix?.intermediate ?? row.taxonomy : null,
       intermediateRank: sequential ? row.original : null,

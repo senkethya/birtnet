@@ -7,12 +7,13 @@ import { cascade, cascades, type Cascade, type Run } from '../modules/identifica
 import { BirdNames } from '../shared/BirdNames'
 import { BirdSummary } from './BirdSummary'
 import type { State } from './runtime'
+import { TraitEditor } from './TraitEditor'
 import './research.css'
 
 type Language = 'en' | 'km'
 const copy = {
   en: {
-    dataset: 'Characteristic dataset', unavailable: 'Refined data unavailable. Check the local AI-A06.1 package and retry.',
+    discard: 'Discard unsaved characteristic changes?', dataset: 'Characteristic dataset', unavailable: 'Refined data unavailable. Check the local AI-A06.1 package and retry.',
     C01: 'Independent · images first', C02: 'Independent · characteristics first',
     C03: 'Cumulative · images first', C04: 'Cumulative · characteristics first',
     middle: 'Keep after stage 2', final: 'Keep after stage 3', retained: 'Requested → actual',
@@ -46,7 +47,7 @@ const copy = {
     general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
   },
   km: {
-    dataset: 'សំណុំទិន្នន័យលក្ខណៈ', unavailable: 'គ្មានទិន្នន័យកែលម្អ។ សូមពិនិត្យ AI-A06.1 រួចសាកឡើងវិញ។',
+    discard: 'បោះបង់ការកែប្រែ?', dataset: 'សំណុំទិន្នន័យលក្ខណៈ', unavailable: 'គ្មានទិន្នន័យកែលម្អ។ សូមពិនិត្យ AI-A06.1 រួចសាកឡើងវិញ។',
     C01: 'ឯករាជ្យ · រូបយោងមុន', C02: 'ឯករាជ្យ · លក្ខណៈមុន',
     C03: 'បូកបញ្ចូល · រូបយោងមុន', C04: 'បូកបញ្ចូល · លក្ខណៈមុន',
     middle: 'រក្សាក្រោយដំណាក់កាលទី២', final: 'រក្សាក្រោយដំណាក់កាលទី៣', retained: 'ស្នើ → ជាក់ស្ដែង',
@@ -128,7 +129,7 @@ function Investigation({ bird, data, rows, t, run, selected = false }: {
       <dl>{columns.map(col => <div key={col}><dt>{t[col]}</dt><dd>{value(row, col)}</dd></div>)}</dl>
       {row.contributions && <p>{t.weighted} · {contributions(row)}</p>}
       {!row.shortlist && <p>{t.outside}</p>}
-    </> : <p>{t.excluded}</p>}
+    </> : rows.length ? <p>{t.excluded}</p> : null}
     {selected && <>
       {row?.analysis ? <div className="lab-references">
         {row.analysis.individual.slice(0, row.five !== null ? 5 : row.three !== null ? 3 : 1).map(ref =>
@@ -139,7 +140,7 @@ function Investigation({ bird, data, rows, t, run, selected = false }: {
             </figcaption>
           </figure>)}
       </div> : <p>{t.missing}</p>}
-      {profile && <>
+      {profile?.characteristic && <>
         <details><summary>{t.characteristic} · {data.characteristics.version}</summary>
           {Object.entries(profile.descriptions).map(([group, lines]) =>
             <div key={group}><strong>{t[group as keyof Labels]}</strong><p lang="en">{lines.join(' ')}</p></div>)}
@@ -169,9 +170,9 @@ function StageTable({ run, rows, data, display, t, selected, select }: {
         </tr></thead>
         <tbody>{rows.slice(0, display).map(row => {
           const { second, third, finalRank, reason } = run.traces[row.id]
-          return <tr key={row.id} data-selected={selected === row.id}>
+          return <tr key={row.id} data-selected={selected === row.id} onClick={() => select(row.id)}>
             <td>{row.original}</td>
-            <td><button className="inspect" aria-pressed={selected === row.id} onClick={() => select(row.id)}>
+            <td><button className="inspect" aria-pressed={selected === row.id}>
               <BirdNames bird={data.byId.get(row.id)!} />
             </button></td>
             <td>{value(row, 'taxonomy')}</td><td>{value(row, 'characteristic')}</td><td>{value(row, 'imageScore')}</td>
@@ -213,9 +214,9 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
           {rows[0]?.hybrid && <><th>{t.weighted}</th><th>{rows[0].policy === 'P04' ? t.channels : t.available}</th><th>{t.displaced}</th></>}</tr></thead>
         <tbody>{visible.map(row => {
           const bird = data.byId.get(row.id)!
-          return <tr key={row.id} data-selected={selected === row.id}>
+          return <tr key={row.id} data-selected={selected === row.id} onClick={() => select(row.id)}>
             <td>{row.original}</td><td>{row.enhanced}</td>
-            <td><button className="inspect" aria-pressed={selected === row.id} onClick={() => select(row.id)}>
+            <td><button className="inspect" aria-pressed={selected === row.id}>
               <BirdSummary bird={bird}><BirdNames bird={bird} /></BirdSummary>
             </button></td>
             {columns.slice(2).map(key => <td key={key}>{value(row, key)}</td>)}
@@ -273,7 +274,10 @@ export default function Research({ file, crop, result, language }: Props) {
   const [refined, setRefined] = useState<ResearchData>()
   const [useRefined, setUseRefined] = useState(false)
   const [overlayState, setOverlayState] = useState<'idle' | 'loading' | 'failed'>('idle')
-  const data = useRefined ? refined : original
+  const [expanded, setExpanded] = useState<ResearchData>()
+  const [dirty, setDirty] = useState(false)
+  const [reset, setReset] = useState(0)
+  const data = expanded ?? (useRefined ? refined : original)
   async function chooseDataset(next: string) {
     if (!original) return
     setOverlayState('idle')
@@ -287,6 +291,7 @@ export default function Research({ file, crop, result, language }: Props) {
         return
       }
     }
+    setExpanded(undefined)
     setUseRefined(next === 'refined')
   }
   const [failed, setFailed] = useState(false)
@@ -332,13 +337,19 @@ export default function Research({ file, crop, result, language }: Props) {
     return { rows, run, ms: performance.now() - start }
   }, [scores, method, k, weight, representation, plan, policy, coefficient, isCascade, mode, m, n])
   if (failed) return <p role="alert">{t.setup}</p>
-  if (!data) return <p role="status">{t.loading}</p>
+  if (!data || !original) return <p role="status">{t.loading}</p>
   const rows = experiment?.rows
   const run = experiment?.run
   const winner = run ? rows?.find(row => row.id === run.populations[2][0]) : rows?.[0]
   const first = rows?.find(row => row.original === 1)
-  const active = rows?.find(row => selection?.input === result?.image && row.id === selection?.id) ?? winner
+  const selected = selection && (dirty || selection.input === result?.image) ? selection.id : winner?.id
+  const active = data.byId.get(selected ?? '') ?? data.birds[0]
   function inspect(id: string) {
+    if (dirty) {
+      if (!window.confirm(t.discard)) return
+      setDirty(false)
+      setReset(reset + 1)
+    }
     setSelection({ input: result?.image, id })
     investigation.current?.focus()
   }
@@ -379,8 +390,9 @@ export default function Research({ file, crop, result, language }: Props) {
       <h2>{t.method} <span className="badge" role="status">{rows ? t.cached : t.ready}</span></h2>
       <div>
         <label>{t.dataset}
-          <select className="input" disabled={overlayState === 'loading'} value={useRefined ? 'refined' : 'original'}
+          <select className="input" disabled={dirty || overlayState === 'loading'} value={expanded ? 'expanded' : useRefined ? 'refined' : 'original'}
             onChange={e => void chooseDataset(e.target.value)}>
+            {expanded && <option value="expanded">{expanded.characteristics.version}</option>}
             <option value="original">Original V02</option>
             <option value="refined">Refined Kingfishers V1</option>
           </select>
@@ -455,13 +467,19 @@ export default function Research({ file, crop, result, language }: Props) {
       </div>}
       <p className="lab-version">{data.characteristics.version} · BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
     </section>
-    {rows && active && <>
+    {rows && <>
       {run ? <StageTable run={run} rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />
         : <Comparison rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />}
-      <section ref={investigation} tabIndex={-1}><h2>{t.selected}</h2>
-        <Investigation run={run} bird={data.byId.get(active.id)!} rows={rows} data={data} t={t} selected />
-      </section>
-      <CaseForm run={run} data={data} rows={rows} t={t} save={save} />
     </>}
+    <section ref={investigation} tabIndex={-1}>
+      <h2>{t.selected}</h2>
+      <Investigation run={run} bird={active} rows={rows ?? []} data={data} t={t} selected />
+      <TraitEditor key={reset} id={active.id} language={language} original={original} data={data}
+        rows={rows ?? []} select={inspect} apply={setExpanded} editing={value => {
+          if (value) setSelection({ input: result?.image, id: active.id })
+          setDirty(value)
+        }} />
+    </section>
+    {rows && <CaseForm run={run} data={data} rows={rows} t={t} save={save} />}
   </>
 }

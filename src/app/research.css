@@ -45,3 +45,10 @@
 .hybrid { margin-block: var(--md); font-size: var(--small); }
 .hybrid > div { display: grid; gap: var(--sm); grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 .hybrid p { font-variant-numeric: tabular-nums; }
+.trait-editor { display: grid; gap: var(--sm); overflow-wrap: anywhere; }
+.trait-editor > *, .trait-editor input, .trait-editor textarea { min-width: 0; max-width: 100%; }
+.trait-editor pre { white-space: pre-wrap; }
+.trait-editor ul { margin: var(--xs) 0; padding-inline-start: var(--lg); }
+.trait-line { display: flex; align-items: center; gap: var(--sm); margin-block: var(--xs); }
+.trait-line textarea { min-height: 5rem; }
+@media (max-width: 32rem) { .trait-line { display: grid; } }

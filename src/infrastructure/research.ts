@@ -7,7 +7,7 @@ import { catalogue } from './catalogue'
 
 const checksum = '579abd2c82251b95a9cd4617707d2d55cce3b84b50c3eaf863e15ebaa80dab85'
 
-function vector(encoded: string) {
+export function vector(encoded: string) {
   const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0))
   if (bytes.length !== dimensions * 4) throw Error('Invalid vector size')
   const view = new DataView(bytes.buffer)
