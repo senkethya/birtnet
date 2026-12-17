@@ -68,3 +68,11 @@
 
 .lab .v05 { min-width: 0; overflow-wrap: anywhere; }
 .lab .v05-choice { display: grid; width: 100%; text-align: start; white-space: normal; margin-top: var(--xs); }
+
+.prompt-lab { margin-block: var(--md); overflow-wrap: anywhere; }
+.prompt-lab summary { cursor: pointer; padding-block: var(--sm); font-weight: 600; }
+.prompt-lab fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+.prompt-lab .prompt-row { margin-block: var(--md); border-top: 1px solid var(--line); }
+.prompt-lab output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.prompt-lab textarea.input { resize: vertical; height: auto; }
+.prompt-lab .crop-actions { flex-wrap: wrap; }

@@ -1,0 +1,48 @@
+{
+  "A": [
+    "A green bird.",
+    "A blue bird.",
+    "A brown bird.",
+    "A black bird.",
+    "A yellow bird."
+  ],
+  "B": [
+    "A bird with a green back.",
+    "A bird with a blue back.",
+    "A bird with a green breast.",
+    "A bird with a blue breast."
+  ],
+  "C": [
+    "A bird with green and black plumage.",
+    "A bird with a green back and a black bill.",
+    "A green-backed, black-billed bird.",
+    "A bird with a black back and a green bill.",
+    "A bird with a green back and a red bill.",
+    "A bird with a blue back and a black bill."
+  ],
+  "D": [
+    "A bird with blue feathers on top of its head.",
+    "A bird with a blue crown.",
+    "A blue-crowned bird.",
+    "A bird with a white stripe above its eye.",
+    "A bird with a white supercilium.",
+    "A white-browed bird."
+  ],
+  "E": [
+    "A bird with a green back.",
+    "A bird with a green back and a black bill.",
+    "A bird with a green back, a black bill and a yellow belly.",
+    "A bird with a green back, a black bill and a barred yellow belly.",
+    "A bird with a blue back, a black bill and a barred yellow belly.",
+    "A bird with a green back, a red bill and a barred yellow belly.",
+    "A bird with a green back, a black bill and a barred white belly.",
+    "A bird with a green back, a black bill and a plain yellow belly."
+  ],
+  "F": [
+    "A male pitta has a blue-green crown, a broad black facial mask, a green back and a bright blue-violet tail. It has a white chin, a blue-green upper breast, yellow underparts with black bars and a dark blue patch in the centre of the belly.",
+    "Male pitta. Crown: blue-green. Face: broad black mask. Back: green. Tail: bright blue-violet. Chin: white. Upper breast: blue-green. Underparts: yellow with black bars. Belly centre: dark blue patch.",
+    "Male pitta, blue-green crown and upper breast, broad black mask, green mantle, bright blue-violet tail, white chin, black-barred yellow underparts, dark blue central belly patch.",
+    "A male pitta has a blue-green crown, a broad black facial mask, a red back and a bright blue-violet tail. It has a white chin, a blue-green upper breast, yellow underparts with black bars and a dark blue patch in the centre of the belly.",
+    "A male pitta has a blue-green crown, a broad black facial mask, a green back and a bright blue-violet tail. It has a white chin, a blue-green upper breast, yellow underparts with black spots and a dark blue patch in the centre of the belly."
+  ]
+}

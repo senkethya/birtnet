@@ -1,0 +1,10 @@
+.scoreboard { border-top: 1px solid var(--line); margin-block: var(--md); }
+.score-fields { display: grid; gap: var(--xs) var(--md); grid-template-columns: repeat(auto-fit, minmax(min(14rem,100%), 1fr)); }
+.scoreboard label, .scoreboard .input { min-width: 0; max-width: 100%; }
+.scoreboard label:has(select) { grid-template-columns: minmax(0,1fr); }
+.score-list { max-height: 65vh; overflow: auto; }
+.score-list article { padding: var(--sm); border-bottom: 1px solid var(--line); }
+.score-list article:has(input:checked) { background: var(--subtle); }
+.score-list p { white-space: pre-wrap; margin-block: var(--xs); }
+.score-list small { display: block; color: var(--muted); margin-bottom: var(--xs); }
+.lab .scoreboard label:has(> input[type=checkbox]) { display: flex; align-items: center; gap: var(--sm); cursor: pointer; min-height: 44px; }

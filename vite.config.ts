@@ -1,3 +1,4 @@
+import { promptLab } from './scripts/data/promptLab.ts'
 import { readFile } from 'node:fs/promises'
 import { offlinePlugin } from './scripts/data/offline.ts'
 import react from '@vitejs/plugin-react'
@@ -14,6 +15,7 @@ export default defineConfig({
     name: 'birdnet-local-research',
     apply: 'serve',
     configureServer(server) {
+      promptLab(server)
       server.middlewares.use('/_research', async (request, response) => {
         const file = request.url?.slice(1) ?? ''
         const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(request.socket.remoteAddress ?? '')
