@@ -1,0 +1,16 @@
+.retrieval { grid-column: 1 / -1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.retrieval summary { cursor: pointer; font-weight: 600; padding-block: var(--sm); }
+.retrieval .crop-actions { flex-wrap: wrap; margin-block: var(--md); }
+.retrieval button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
+.retrieval-metrics, .retrieval-lists { display: grid; gap: var(--md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.retrieval-metrics > div { padding: var(--sm); background: var(--subtle); font-size: var(--small); }
+.retrieval-lists ol { max-height: 50vh; overflow: auto; padding-inline-start: 2.6rem; }
+.retrieval-lists li { padding: var(--sm); border-bottom: 1px solid var(--line); }
+.retrieval-lists .bird-names { margin-block: var(--xs); }
+.candidate-table { margin-block: var(--md); }
+.candidate-table .crop-actions { align-items: center; }
+.candidate-table table { min-width: 52rem; }
+.lab .candidate-table th { white-space: normal; overflow-wrap: normal; }
+.lab .candidate-table th button { max-width: 9rem; }
+.lab .candidate-table :is(th, td):nth-child(2) { text-align: left; min-width: 12rem; white-space: normal; }
+.lab .candidate-table td { padding-block: var(--sm); }

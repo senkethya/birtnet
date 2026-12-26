@@ -20,6 +20,15 @@ def unique(rows, field):
     return set(values)
 
 
+# A later occurrence confirmation must not rewrite the original migration evidence.
+R15_CODES = {"mohcuc1", "orblau1", "bncjuf1"}
+
+
+def confirmed_after_migration(master, bird):
+    return (master["datasetVersion"] == "0.2.3" and
+            bird["externalReferences"]["ebirdCode"] in R15_CODES)
+
+
 def validate_history(master):
     history = master["taxonomyHistory"]
     active = {b["id"]: b for b in master["species"]}
@@ -51,13 +60,14 @@ def validate_history(master):
             for target in targets:
                 require(target not in old_ids and active[target]["externalReferences"]["avibaseId"]
                         != ref["avibaseId"], "Changed concept needs a new UUID")
-        require(all(active[t]["occurrenceStatus"] == old["occurrenceStatus"] for t in targets),
+        require(all(old["occurrenceStatus"] == ("POTENTIAL" if confirmed_after_migration(master, active[t])
+                                                else active[t]["occurrenceStatus"]) for t in targets),
                 "Occurrence changed during migration")
     # New country records have no predecessor in the 0.1.0 migration.
     additions = {uid for uid, bird in active.items() if bird["externalReferences"]["ebirdCode"] == "pieavo1"}
     require(not additions & old_ids and set(linked) == active.keys() - additions and
             len(linked) == len(set(linked)) == 710, "Incomplete migration mapping")
-    if master["datasetVersion"] in ("0.2.1", "0.2.2"):
+    if master["datasetVersion"] in ("0.2.1", "0.2.2", "0.2.3"):
         require(len(additions) == 1, "Missing Pied Avocet")
 
 
@@ -92,7 +102,7 @@ def validate_khmer(master):
             require(uid not in primary, "Duplicate primary Khmer name")
             primary.add(uid)
     require(owners == primary, "Missing preferred Khmer name")
-    if master["datasetVersion"] == "0.2.2":
+    if master["datasetVersion"] in ("0.2.2", "0.2.3"):
         require(len(primary) == 633 and len(seen) == 669, "Unexpected Khmer name coverage")
 
 
@@ -145,7 +155,12 @@ def validate(master):
         sections = {r["section"] for r in refs if r["sourceId"] == "owner-v6"}
         code = external_ref["ebirdCode"]
         evidence = bird.get("occurrenceEvidence")
-        if code == "pieavo1":
+        if confirmed_after_migration(master, bird):
+            require(sections == {"additional"} and evidence == {
+                "sourceId": "owner-2026-12-19", "ebirdCode": code, "status": "RECORDED"
+            } and evidence["sourceId"] in sources, "Missing R15 occurrence confirmation")
+            status = evidence["status"]
+        elif code == "pieavo1":
             require(not refs and evidence == {"sourceId": "koh-kapik-2026", "ebirdCode": code,
                                               "status": "RECORDED", "year": 2026} and
                     evidence["sourceId"] in sources, "Missing Pied Avocet occurrence evidence")

@@ -7,6 +7,8 @@ export interface Species {
   englishName: string
   khmerName?: string
   scientificName: string
+  policy?: string
+  source?: string
   taxonomyStatus: 'MATCHED' | 'PENDING_REVIEW'
   occurrenceStatus: 'RECORDED' | 'POTENTIAL'
 }
@@ -35,7 +37,8 @@ export function checkUnit(vector: Float32Array) {
 }
 
 // Both inputs are checked unit vectors. Stable sort preserves manifest order on ties.
-export function rankCandidates(image: Float32Array, { species, vectors }: Embeddings, includePotential = false): Match[] {
+export function rankCandidates(image: Float32Array, { species, vectors }: Embeddings, includePotential = false,
+  eligible = isEligible): Match[] {
   checkUnit(image)
   if (!species.length || vectors.length !== species.length * dimensions) {
     throw new Error('Invalid matrix')
@@ -43,7 +46,7 @@ export function rankCandidates(image: Float32Array, { species, vectors }: Embedd
   const matches: Match[] = []
   for (const [row, bird] of species.entries()) {
     // Skip before scoring. Row still addresses the full, UUID-ordered matrix.
-    if (!isEligible(bird, includePotential)) continue
+    if (!eligible(bird, includePotential)) continue
     let score = 0
     const offset = row * dimensions
     for (let i = 0; i < dimensions; i++) score += image[i] * vectors[offset + i]
@@ -59,13 +62,14 @@ export function rank(image: Float32Array, data: Embeddings, includePotential = f
 export class IdentificationService {
   constructor(private encoder: ImageEncoder, private data: Embeddings) {}
 
-  async identify(pixels: Float32Array, includePotential = false, research = false) {
+  async identify(pixels: Float32Array, includePotential = false, research = false,
+    classifier?: (image: Float32Array) => Match[]) {
     const start = performance.now()
     const image = await this.encoder.encode(pixels)
     const inferenceMs = performance.now() - start
     if (import.meta.env.DEV && research) {
       return { matches: rankCandidates(image, this.data), image, inferenceMs }
     }
-    return { matches: rank(image, this.data, includePotential), inferenceMs }
+    return { matches: classifier ? classifier(image) : rank(image, this.data, includePotential), inferenceMs }
   }
 }

@@ -1,0 +1,817 @@
+{
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "baseline": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+  "encoder": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "context": 77,
+  "officialCache": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+  "version": "R16.7E",
+  "selection": "Exclude target, descending Top-10 frequency, ascending mean rank on appearances, ascending UUID",
+  "shortlists": [
+    {
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "name": "White-faced Plover",
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "mean": 1
+    },
+    {
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "name": "Kentish Plover",
+      "ranks": [
+        3,
+        3,
+        3
+      ],
+      "mean": 3
+    },
+    {
+      "uuid": "cbc70023-7945-4f9e-bf0e-b1c0d594dfc5",
+      "name": "Tibetan Sand-Plover",
+      "ranks": [
+        4,
+        4,
+        4
+      ],
+      "mean": 4
+    },
+    {
+      "uuid": "c0d85705-27d6-41eb-a686-458856f7fa9f",
+      "name": "Greater Sand-Plover",
+      "ranks": [
+        5,
+        5,
+        5
+      ],
+      "mean": 5
+    },
+    {
+      "uuid": "6603a022-5a51-4701-b991-a268e472332f",
+      "name": "Oriental Plover",
+      "ranks": [
+        6,
+        6,
+        6
+      ],
+      "mean": 6
+    },
+    {
+      "uuid": "f4ef1768-8671-4025-8632-dfcaf5dbef11",
+      "name": "Spoon-billed Sandpiper",
+      "ranks": [
+        8,
+        7,
+        7
+      ],
+      "mean": 7.333333333333333
+    },
+    {
+      "uuid": "37fc08b3-60af-45b7-b62b-8bb54d29d51b",
+      "name": "Red-necked Phalarope",
+      "ranks": [
+        7,
+        8,
+        8
+      ],
+      "mean": 7.666666666666667
+    },
+    {
+      "uuid": "5248e45f-089d-45db-a587-e59b01322116",
+      "name": "Little Tern",
+      "ranks": [
+        9,
+        9,
+        9
+      ],
+      "mean": 9
+    },
+    {
+      "uuid": "71fd8c8e-b8c1-4b6b-8cbb-0232bbc3af3e",
+      "name": "Little Ringed Plover",
+      "ranks": [
+        10,
+        10
+      ],
+      "mean": 10
+    },
+    {
+      "uuid": "b18d4fd5-2565-447e-9768-15cc4b825163",
+      "name": "Lesser Crested Tern",
+      "ranks": [
+        10
+      ],
+      "mean": 10
+    }
+  ],
+  "traits": {
+    "Malaysian Plover": "mottled sandy-brown upperparts and long lateral breast patches",
+    "White-faced Plover": "white lores and short lateral breast patches",
+    "Kentish Plover": "plain pale-brown upperparts and a fine pointed bill"
+  },
+  "prompts": [
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Charadrius peronii with common name Malaysian plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 32,
+      "vectorSha256": "d072afbeb527de692918f2f729e02d0e6967665f282b04c5d611841d76cd34a4",
+      "encoding": "R16.2 N1"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Charadriiformes Charadriidae Charadrius peronii with common name Malaysian plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 27,
+      "vectorSha256": "88cca2996229d82cb9810a9beb9f052800b03d5f04632b622fba4a0c8ea90961",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Charadriiformes Charadriidae Charadrius peronii.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 21,
+      "vectorSha256": "f90c19b4c3f12b56d994e1fbca459814463a2b0204dafbbe9792a83276e3dfaf",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Charadriiformes Charadriidae Charadrius peronii, with mottled sandy-brown upperparts and long lateral breast patches.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 35,
+      "vectorSha256": "3b9260985449b1b3a978eb0d56cc46ff42ffeb487c5abd6f6f4a69865abfd8da",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Charadriiformes Charadriidae Charadrius peronii showing mottled sandy-brown upperparts and long lateral breast patches.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 34,
+      "vectorSha256": "27faa7101ac294c4b340d082c898ea46c77534ac7bbb512f38584445003be434",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Charadriiformes Charadriidae Charadrius peronii. The bird has mottled sandy-brown upperparts and long lateral breast patches.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 37,
+      "vectorSha256": "88c83f00961d2ec667c5513ad50d0c40020ce0bddba9ac8ebf787846d012ff3a",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of a plover with mottled sandy-brown upperparts and long lateral breast patches, Charadriiformes Charadriidae Charadrius peronii.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 38,
+      "vectorSha256": "b3b1eb6f927c465200eaca5aa9bcb652a67c46c895a74654a26ef8402278091e",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Charadrius peronii with mottled sandy-brown upperparts and long lateral breast patches.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 25,
+      "vectorSha256": "aefdbeafc92bfebd0926a3cde57f8288e013fcf67c7be8d7183d63ae613ae426",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Malaysian Plover",
+      "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "scientific": "Anarhynchus peronii",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "peronii"
+      ],
+      "common": "Malaysian plover",
+      "treeColumn": "342149",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of a plover with mottled sandy-brown upperparts and long lateral breast patches.",
+      "trait": "mottled sandy-brown upperparts and long lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 22,
+      "vectorSha256": "655571838e7f33a3eaf8a2913596efb5cafd04588106ecc7821b3cb5f9450e76",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Charadrius dealbatus with common name White-faced Plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 34,
+      "vectorSha256": "9c40dcf5bb7a781087c04cba3c43e9ad04d81fbe822c7bc058f0ca28a576784b",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Charadriiformes Charadriidae Charadrius dealbatus with common name White-faced Plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 29,
+      "vectorSha256": "c67e6e7466ded7f00bbead954b13b73b4feb9e752a7602d6de6d0a2c7d39609d",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Charadriiformes Charadriidae Charadrius dealbatus.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 21,
+      "vectorSha256": "7f871cb7a383f7bd27a033a9b42ed0abdc264271c5b5450035ea8a0a9222a021",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Charadriiformes Charadriidae Charadrius dealbatus, with white lores and short lateral breast patches.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 30,
+      "vectorSha256": "189b004b0975598827d465c20934b4bc740c2bf4b89c07dc2611b7734915cbc2",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Charadriiformes Charadriidae Charadrius dealbatus showing white lores and short lateral breast patches.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 29,
+      "vectorSha256": "952037ee3c4c94d83fa92edd53aea19c5b4316c52c53aa85f92dc751355d7c45",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Charadriiformes Charadriidae Charadrius dealbatus. The bird has white lores and short lateral breast patches.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 32,
+      "vectorSha256": "a2281494c91793a88281965ce91dd90d721ab9fc6700833032eb9b5e308423ee",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of a plover with white lores and short lateral breast patches, Charadriiformes Charadriidae Charadrius dealbatus.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 33,
+      "vectorSha256": "c70030f37089b81691b799f762b36f767cbff6e52c59f1edea270c5133e9b9cc",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Charadrius dealbatus with white lores and short lateral breast patches.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 20,
+      "vectorSha256": "fd0e356e5a06472a822578be519d2b47c01277f7cdee0b466bc3f338a28297b2",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "White-faced Plover",
+      "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "scientific": "Anarhynchus dealbatus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Charadrius",
+        "dealbatus"
+      ],
+      "common": "White-faced Plover",
+      "treeColumn": "342131",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of a plover with white lores and short lateral breast patches.",
+      "trait": "white lores and short lateral breast patches",
+      "source": "R16.7E owner-approved",
+      "tokens": 17,
+      "vectorSha256": "6e7230a818ce502e2df7ae962fc04e13ecdb142eb40f0d9a84992b025ba0c317",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Anarhynchus alexandrinus with common name Kentish Plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 35,
+      "vectorSha256": "8831cf67a35589577b04f99ef8f7e3f63587f98be3764a8d40b85a5b674c552a",
+      "encoding": "R15.5 generated canonical"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P2",
+      "text": "an image of Charadriiformes Charadriidae Anarhynchus alexandrinus with common name Kentish Plover.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 30,
+      "vectorSha256": "133a256c960b6b7166cac3d9c9318cc4126c7bcd2ce6f08ec954c9e8e1acb6bf",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P3",
+      "text": "an image of Charadriiformes Charadriidae Anarhynchus alexandrinus.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 23,
+      "vectorSha256": "e278ece979ac3ba802a55e7ed4b36d4b89d05380c1c02ddef862421d8db1743e",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P4",
+      "text": "an image of Charadriiformes Charadriidae Anarhynchus alexandrinus, with plain pale-brown upperparts and a fine pointed bill.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 36,
+      "vectorSha256": "7c5864270a88ad6dab7d9ff3024373cc3c324cc1a50d48ec9f30e044e76e80eb",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P5",
+      "text": "an image of Charadriiformes Charadriidae Anarhynchus alexandrinus showing plain pale-brown upperparts and a fine pointed bill.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 35,
+      "vectorSha256": "d16c32eda0b87c10789ea25401441155c0a88a72a6d3743ee1f6fd662b68079c",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P6",
+      "text": "an image of Charadriiformes Charadriidae Anarhynchus alexandrinus. The bird has plain pale-brown upperparts and a fine pointed bill.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 38,
+      "vectorSha256": "88d29f41fe58071ac3e846176de3d74c6be0d7a5da8150b813a3601d7930e3b1",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P7",
+      "text": "an image of a plover with plain pale-brown upperparts and a fine pointed bill, Charadriiformes Charadriidae Anarhynchus alexandrinus.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 39,
+      "vectorSha256": "e8b91926bad1ce45c770f00ca2515c146a36cae1735f2f6cacb847c94bf01b6c",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P8",
+      "text": "an image of Anarhynchus alexandrinus with plain pale-brown upperparts and a fine pointed bill.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 26,
+      "vectorSha256": "02757478c3f33f8fbacc352a0cfd6d803a6eaff1f77f723daa39e85f5e1b0bb5",
+      "encoding": "R16.7E CUDA FP32"
+    },
+    {
+      "species": "Kentish Plover",
+      "uuid": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "scientific": "Anarhynchus alexandrinus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Charadriiformes",
+        "Charadriidae",
+        "Anarhynchus",
+        "alexandrinus"
+      ],
+      "common": "Kentish Plover",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P9",
+      "text": "an image of a plover with plain pale-brown upperparts and a fine pointed bill.",
+      "trait": "plain pale-brown upperparts and a fine pointed bill",
+      "source": "R16.7E owner-approved",
+      "tokens": 21,
+      "vectorSha256": "42df31c0fb49e4de985e3abdf7732d41d2c34381aa2e3aaae98b1bb6a2b45c68",
+      "encoding": "R16.7E CUDA FP32"
+    }
+  ],
+  "images": [
+    "96cda9c03f93c298e2f310edbb7e0cc58f028e4d79929620c13eb3efd227fed1",
+    "ebbf542ddfb4b8498c63c7dee3143506ca0a2f9c094792d667b08df27c5efb4c",
+    "7c3b6d7df1a734102c0d41efbe6078e8201adb4ef57ca18ac5050a4665b93bfa"
+  ],
+  "parent": "8907d9edacf08f24ac5969ee52de9e353cded205355ee0e53a01a1dcd8a3afaf",
+  "ownerReferences": [
+    "https://shorebirds.my/birds/malaysian-plover/",
+    "https://shorebirds.my/birds/kentish-plover/",
+    "https://singaporebirds.com/species/malaysian-plover",
+    "https://singaporebirds.com/interactives/shorebirds/malaysian-plover?with=white-faced-plover"
+  ],
+  "textCache": "8141499d54f62dad7d31c79a21469186c47d4a041b638a35f8b6e66c2cac5b07",
+  "frozenSha256": "132715c0ceff8b330879387c70fa4b0d414a1c486f22d7e13e1bdb14d2ddd1ce"
+}

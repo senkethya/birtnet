@@ -1,4 +1,4 @@
-/* global navigator, document, caches */
+/* global navigator, document, caches, atob, crypto, Response */
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import { mkdtemp, rm, readFile } from 'node:fs/promises'
@@ -123,6 +123,32 @@ try {
     await page.evaluate(() => navigator.storage.persisted()))
   assert.equal(downloads.length, release.files.length + 1)
   assert.equal(new Set(downloads).size, release.files.length)
+  // Recreate the previous installed mapping without downloading the encoder again.
+  const prior = await Promise.all(['official.json','official.f32'].map(async name =>
+    [name, (await readFile('tools/ai/outputs/r12/' + name)).toString('base64')]))
+  await page.evaluate(async prior => {
+    const cache = await caches.open('birdnet-ai-v1')
+    const active = await (await cache.match('/_ai/active')).json()
+    active.protocol = 2
+    for (const [name,base64] of prior) {
+      const file = active.files.find(f => f.path === 'local-ai/' + name)
+      await cache.delete('/_ai/' + file.sha256)
+      const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0))
+      file.sha256 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+        b => b.toString(16).padStart(2, '0')).join('')
+      file.bytes = bytes.length
+      await cache.put('/_ai/' + file.sha256, new Response(bytes))
+    }
+    await cache.put('/_ai/active', Response.json(active))
+  }, prior)
+  await page.reload()
+  await install.waitFor()
+  assert.match(await page.locator('.scope .count').innerText(), /R12.*542/)
+  const start = downloads.length
+  await install.click()
+  await page.locator('.scope select').waitFor()
+  assert.deepEqual(downloads.slice(start), ['/local-ai/official.json','/local-ai/official.f32'])
+  console.log('R12 update reused encoder, activated R15.5')
   const matches = await identify(page)
   await page.locator('a[href="#directory"]').click()
   await page.locator('.birds .species-link').first().click()
@@ -196,9 +222,23 @@ try {
   assert.equal(await rows.count(), 0)
   assert.equal(await preview.getAttribute('src'), photo)
   assert.ok(await reopened.getByRole('button', { name: 'Edit crop' }).isEnabled())
-  assert.equal(downloads.length, release.files.length + 1)
+  assert.equal(downloads.length, release.files.length + 3)
   assert.equal(new Set(downloads).size, release.files.length)
   assert.equal(await reopened.evaluate(() => document.body.scrollWidth), 390)
+  const tree = reopened.getByRole('checkbox', { name: 'Use BioCLIP 2 TreeOfLife' })
+  assert.ok(await tree.isChecked())
+  assert.match(await reopened.locator('.scope .count').innerText(), /^625 /)
+  await tree.uncheck()
+  assert.match(await reopened.locator('.scope .count').innerText(), /^623 /)
+  await identify(reopened)
+  await tree.check()
+  await reopened.locator('.scope select').selectOption('potential')
+  assert.match(await reopened.locator('.scope .count').innerText(), /^675 /)
+  await identify(reopened)
+  await reopened.locator('.scope select').selectOption('all')
+  assert.match(await reopened.locator('.scope .count').innerText(), /^711 /)
+  await identify(reopened)
+  assert.equal(await reopened.locator('.runtime [role=status]').innerText(), loaded)
   await reopened.getByRole('button', { name: 'Remove model' }).click()
   await reopened.locator('[data-status=idle]').waitFor()
   assert.equal(await reopened.evaluate(() => caches.has('birdnet-ai-v1')), false)

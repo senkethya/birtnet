@@ -1,0 +1,252 @@
+{
+  "tools/ai/outputs/beta-01e-int8/bioclip2-image-int8.onnx": {
+    "purpose": "Identify / prepare:ai",
+    "bytes": 310603895,
+    "sha256": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b"
+  },
+  "tools/ai/outputs/bioclip2-0.2.2/text.f32": {
+    "purpose": "Identify / prepare:ai",
+    "bytes": 2184192,
+    "sha256": "31ed97f9a5f504cb74144a81b1e160e090ea5d8dfe7978c1a69be12442ff94a1"
+  },
+  "tools/ai/outputs/r15.5/baseline.f32": {
+    "purpose": "Identify / prepare:ai",
+    "bytes": 2184192,
+    "sha256": "df4e169ce6b2a8cd5dbda7768e53ea7a3014a3b64baa91c5cdd6120412443d89"
+  },
+  "tools/ai/models/2957b322090f9cb17ae72c71981c7218a28d81e0/open_clip_config.json": {
+    "purpose": "Local encoder",
+    "bytes": 534,
+    "sha256": "1bf947e96e943fe50efd5c3e26c37f843a2fa3c358967719a68c8a6d17ce68c8"
+  },
+  "tools/ai/models/2957b322090f9cb17ae72c71981c7218a28d81e0/open_clip_model.safetensors": {
+    "purpose": "Local encoder",
+    "bytes": 1710517724,
+    "sha256": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef"
+  },
+  "tools/ai/outputs/r12/private/hub/datasets--imageomics--TreeOfLife-200M/snapshots/5f2dc493b3dc0e544438a04038ab15faa646b749/embeddings/txt_emb_species.json": {
+    "purpose": "Global taxonomy",
+    "bytes": 91586174,
+    "sha256": "4648928b006f85d83d28e5a27074ca9363465d82e778d708b369c5eaf54b8ef5"
+  },
+  "tools/ai/outputs/r12/private/hub/datasets--imageomics--TreeOfLife-200M/snapshots/5f2dc493b3dc0e544438a04038ab15faa646b749/embeddings/txt_emb_species.npy": {
+    "purpose": "Global taxonomy",
+    "bytes": 2664821888,
+    "sha256": "c72442de7b0cb7fcb55ab7ca08099d0f42fbd6769efe16ca64c1daa7a8b87db2"
+  },
+  "tools/ai/outputs/ai-a03-3/private/vectors.json": {
+    "purpose": "Research packages",
+    "bytes": 158755,
+    "sha256": "579abd2c82251b95a9cd4617707d2d55cce3b84b50c3eaf863e15ebaa80dab85"
+  },
+  "tools/ai/outputs/ai-a06-1/run-1/private/kingfishers.json": {
+    "purpose": "Research packages",
+    "bytes": 17628,
+    "sha256": "c6b9bd2f3c42498a5a6a54f6563fe267b531a527a13c25f0b5c7d939c19bc733"
+  },
+  "tools/ai/outputs/ai-a06-2a/private/stage.json": {
+    "purpose": "Research packages",
+    "bytes": 24426,
+    "sha256": "0ad9bb3967bcab4f6bdff83e1804413a49fea54503c3632a1666d4f078af65d6"
+  },
+  "tools/ai/outputs/comparison/private/prompts.json": {
+    "purpose": "Research packages",
+    "bytes": 66241,
+    "sha256": "c57fc1aa72532fc631f77529c868043b69f56936faa24d44a6b435d776bfc581"
+  },
+  "tools/ai/outputs/r11/private/r11.json": {
+    "purpose": "Research packages",
+    "bytes": 74945,
+    "sha256": "c3310d235053e39b999c22a49891275eda18ac866f01957146182cdb84497110"
+  },
+  "tools/ai/outputs/r12/official.f32": {
+    "purpose": "Research packages",
+    "bytes": 1855488,
+    "sha256": "e13c3e2cc55a0a2624d0293c05083c104a5a64e94c24959558da8d719e406ca7"
+  },
+  "tools/ai/outputs/r16.4/native.json": {
+    "purpose": "Research packages",
+    "bytes": 285945,
+    "sha256": "734935e6db9829defc93bcd5d650ffbf2a00080fb4f284e9886348954d966a52"
+  },
+  "tools/ai/outputs/v06-3/private/run-1/v06.json": {
+    "purpose": "Research packages",
+    "bytes": 2930897,
+    "sha256": "2ebc97a3d9b5eb2c0658d7d71305562d2c5c26895f729a154d51a2403a9954c3"
+  },
+  "tools/ai/outputs/v07/private/v07.json": {
+    "purpose": "Research packages",
+    "bytes": 7641164,
+    "sha256": "3170f0841b8b5778546340d154f1586e25c3122445c65e0eeaf17faf3ae4880b"
+  },
+  "tools/ai/outputs/v07/private/v071/extra.json": {
+    "purpose": "Research packages",
+    "bytes": 3559740,
+    "sha256": "bd90d3b767eca9a31a40668214a4ff9c1ceb965fd65174be30971c46886ff386"
+  },
+  "tools/ai/outputs/v08/private/v08.json": {
+    "purpose": "Research packages",
+    "bytes": 4068920,
+    "sha256": "a2b0118902811fbdf8b0c5c4bdc6b5d1a367127e53b5eeecd034d6fa7cf8c9bd"
+  },
+  "tools/ai/outputs/r16.6/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 24704,
+    "sha256": "5b9e45332fb5985f4b3548df489a2cb68fa8ca04c9183aff9f5a3020140de429"
+  },
+  "tools/ai/outputs/r16.7A/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "c075fa765fc36c155e1d635611653edba1bf2f3b8473a026b80e8b06b6860103"
+  },
+  "tools/ai/outputs/r16.7B/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "683f98ea4270ffe0217e8c050f1df8dc18443d990cce67ec2fb13179fe75d335"
+  },
+  "tools/ai/outputs/r16.7C/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "70bd2d50bcb95103c36a2f488115cc0e47296a988d4c23a980aaec632f862f20"
+  },
+  "tools/ai/outputs/r16.7C-2/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "91b510b487b9fb1bd8b479e0d4cd6b22332caab76cc56f9ddd53775ac0f9ecce"
+  },
+  "tools/ai/outputs/r16.7D/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "752f0904440633420188e272db33d905fed5b3cec3cf0ee6c653290a9e70d79c"
+  },
+  "tools/ai/outputs/r16.7E/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "8141499d54f62dad7d31c79a21469186c47d4a041b638a35f8b6e66c2cac5b07"
+  },
+  "tools/ai/outputs/r16.7E-2/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 46208,
+    "sha256": "75a6020ebb40cf576fa7e39265c9bfdd73cae94b24e364cc39180d429b41ec5a"
+  },
+  "tools/ai/outputs/r16.7F/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 101504,
+    "sha256": "30ae8886431cc49be29896de984da69a76cb81cdf9e6fff03dee1b6c6d28be22"
+  },
+  "tools/ai/outputs/r16.7F-2/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "22a1f154075d354acc4436805234392cd5c8ce36cc531b0d0453118f844947b5"
+  },
+  "tools/ai/outputs/r16.7F-3/text.npy": {
+    "purpose": "Historical prompts",
+    "bytes": 83072,
+    "sha256": "e7de67fc9e856ad648ab93d29863897394b1a699ae4a083b52dad04f770796e3"
+  },
+  "tools/ai/outputs/r14/private/images.json": {
+    "purpose": "Historical evidence",
+    "bytes": 2802018,
+    "sha256": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9"
+  },
+  "tools/ai/outputs/r14/summary.json": {
+    "purpose": "Historical evidence",
+    "bytes": 10124,
+    "sha256": "09583638e85e2f6c17624d0351cc8bafb89953c76e2046d7cbf8d74182c95655"
+  },
+  "tools/ai/outputs/r15.2/manifest.json": {
+    "purpose": "Historical evidence",
+    "bytes": 2611,
+    "sha256": "e8ebdf40257e1132be3c73af4f12690b8386a32f0da4f9953c5c23ef20a40bf1"
+  },
+  "tools/ai/outputs/r15.3/manifest.json": {
+    "purpose": "Historical evidence",
+    "bytes": 46467,
+    "sha256": "1d01325a0d0abfb4f63d47f5a36dd1be7f63a8033c89cd0af36abad7a8c1952a"
+  },
+  "tools/ai/outputs/r15.4/manifest.json": {
+    "purpose": "Historical evidence",
+    "bytes": 4913,
+    "sha256": "1da56ada5efe824897f7779ee1ccf7502bfc34aa3f946c4af7c2239742c2b38b"
+  },
+  "tools/ai/outputs/r15.5/cases.csv": {
+    "purpose": "Historical evidence",
+    "bytes": 894638,
+    "sha256": "d0b771bde1d748c7bf8e329f8fa3240fc580c2f0b0cb0501db6718bf18ce7872"
+  },
+  "tools/ai/outputs/r15.5/replay.json": {
+    "purpose": "Historical evidence",
+    "bytes": 689596,
+    "sha256": "96eff3f4e774159ad557fe69dc6300e7f96b63d93bd73ac2e5ba5bc6a8d80d99"
+  },
+  "tools/ai/outputs/r15.5/summary.json": {
+    "purpose": "Historical evidence",
+    "bytes": 6031,
+    "sha256": "68ab5824560fb816462d910f6d61fc72a89fed145a07ffc8739ce7a575c2e5a2"
+  },
+  "tools/ai/outputs/r16.6/images.npz": {
+    "purpose": "Historical evidence",
+    "bytes": 68662,
+    "sha256": "8010bdb7c855c08ea4ea0530f585a881e8bcecbec1e938847fc0f873d88b523b"
+  },
+  "tools/ai/outputs/r17.5/cases.csv": {
+    "purpose": "Historical evidence",
+    "bytes": 947930,
+    "sha256": "32b3395f7bb51131bd9e996eaf8ea0c5fa44e78ed4e78c62a59b4cce96a67107"
+  },
+  "tools/ai/outputs/r17.5/prompt-provenance.json": {
+    "purpose": "Historical evidence",
+    "bytes": 299905,
+    "sha256": "f288ca7352d031824d411610396625f6e4ebeaf5e41b68364ab89e8a94a15bac"
+  },
+  "tools/ai/outputs/r17.5/prompt-scores.csv": {
+    "purpose": "Historical evidence",
+    "bytes": 7820375,
+    "sha256": "3a1cb4542cc21c42e9863bb7ef14091fef132b147106a2d21822b9de431b324c"
+  },
+  "tools/ai/outputs/r17.5/report.html": {
+    "purpose": "Historical evidence",
+    "bytes": 3672965,
+    "sha256": "a7b2bdf4fc928af802ad563f04bbcd115e9adc2c40d9f813b33e8ba2ef3f2c93"
+  },
+  "tools/ai/outputs/r17.5/summary.json": {
+    "purpose": "Historical evidence",
+    "bytes": 53665,
+    "sha256": "843ddcd88b90cf960a3387b95e07e5f93bc43429c48a2fd004fe2bd2e0dc6855"
+  },
+  "private/research/AI-A06.2-characteristics-draft.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 18795,
+    "sha256": "e5d29941486fedb981dbd70315abd21ea60dbabf9c01a3dc6b07ba9b23b4a761"
+  },
+  "tools/ai/private/characteristics/V06.1-characteristics-draft-30-species.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 77519,
+    "sha256": "91de0b331e8c475fb5baf956062c901dc71c542a3950cd2a3a57639ce063ac07"
+  },
+  "tools/ai/private/characteristics/V06.3-characteristics-bird-type-30-species.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 106133,
+    "sha256": "f44241a93cfa6309b967049442e412f3d03d5aa05cc08c5d889c1b7300c8087d"
+  },
+  "tools/ai/private/characteristics/V07-family-vocabulary.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 63925,
+    "sha256": "7c376e8db2927ad1889c2a30e6e71c219b15910ce4700cc5b7de40aa345ffe27"
+  },
+  "tools/ai/private/characteristics/V07-genus-vocabulary.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 234500,
+    "sha256": "c0b16e48e6aa66f3d143646139dbc98b34d1a8de26e5b1a9ddb0a08d6f8f3fe7"
+  },
+  "tools/ai/private/characteristics/V08-characteristics-450-species-R11.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 2557567,
+    "sha256": "fb15d6869fb6dee181670c65acf87ff6d225e1ad5fc0c6c6b58ae2adf072c5d2"
+  },
+  "tools/ai/private/characteristics/V08-characteristics-450-species.json": {
+    "purpose": "Owner research inputs",
+    "bytes": 1565302,
+    "sha256": "e352b567740c9a69472ebfcebc52cf863363483cce2a096374913a6dc145288c"
+  }
+}

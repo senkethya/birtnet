@@ -1,3 +1,10 @@
+import { loadV08 } from '../infrastructure/v08'
+import { V07Panel } from './V07Panel'
+import { usePreference } from './usePreference'
+import { restoreExpanded, restoreMorphology, storePackage } from '../infrastructure/researchPackages'
+import { eligible } from '../infrastructure/traitDrafts'
+import { RetrievalPanel } from './RetrievalPanel'
+import { CharacteristicComparison } from './CharacteristicComparison'
 import { PromptLab } from './PromptLab'
 import { Attributes, useAttributes } from './Attributes'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
@@ -16,6 +23,8 @@ import './research.css'
 type Language = 'en' | 'km'
 const copy = {
   en: {
+    need: 'Load the encoded V06.3 package using Load V06 bundle.', packageMissing: 'Selected package unavailable. Reload it or choose another dataset.',
+    storage: 'Package could not be saved. Reload it next time.', coverage: 'Eligible characteristic coverage',
     discard: 'Discard unsaved characteristic changes?', dataset: 'Characteristic dataset', unavailable: 'Refined data unavailable. Check the local AI-A06.1 package and retry.',
     C01: 'Independent · images first', C02: 'Independent · characteristics first',
     C03: 'Cumulative · images first', C04: 'Cumulative · characteristics first',
@@ -50,6 +59,8 @@ const copy = {
     general: 'General', male: 'Male', female: 'Female', juvenile: 'Juvenile', none: 'No matches',
   },
   km: {
+    need: 'សូមផ្ទុកកញ្ចប់ V06.3 ដែលបានបម្លែងតាមរយៈប៊ូតុងផ្ទុកកញ្ចប់ V06។', packageMissing: 'រកមិនឃើញកញ្ចប់ដែលបានជ្រើស។ សូមផ្ទុកឡើងវិញ ឬជ្រើសសំណុំផ្សេង។',
+    storage: 'រក្សាទុកកញ្ចប់មិនបាន។ សូមផ្ទុកឡើងវិញលើកក្រោយ។', coverage: 'ប្រភេទមានសិទ្ធិដែលមានលក្ខណៈ',
     discard: 'បោះបង់ការកែប្រែ?', dataset: 'សំណុំទិន្នន័យលក្ខណៈ', unavailable: 'គ្មានទិន្នន័យកែលម្អ។ សូមពិនិត្យ AI-A06.1 រួចសាកឡើងវិញ។',
     C01: 'ឯករាជ្យ · រូបយោងមុន', C02: 'ឯករាជ្យ · លក្ខណៈមុន',
     C03: 'បូកបញ្ចូល · រូបយោងមុន', C04: 'បូកបញ្ចូល · លក្ខណៈមុន',
@@ -143,8 +154,9 @@ function Investigation({ bird, data, rows, t, run, selected = false }: {
             </figcaption>
           </figure>)}
       </div> : <p>{t.missing}</p>}
-      {profile?.characteristic && <>
+      {(profile?.characteristic || profile?.encodedPrompt) && <>
         <details><summary>{t.characteristic} · {data.characteristics.version}</summary>
+          {profile.encodedPrompt && <p lang="en">{profile.encodedPrompt.text} · {profile.encodedPrompt.tokens}/77</p>}
           {Object.entries(profile.descriptions).map(([group, lines]) =>
             <div key={group}><strong>{t[group as keyof Labels]}</strong><p lang="en">{lines.join(' ')}</p></div>)}
         </details>
@@ -236,14 +248,14 @@ const Comparison = memo(function Comparison({ rows, data, display, t, selected, 
   </section>
 })
 
-function CaseForm({ data, rows, t, run, save, attributes }: {
+function CaseForm({ data, rows, t, run, save, attributes, expected, setExpected }: {
+  expected?: Bird, setExpected: (bird?: Bird) => void
   attributes: ReturnType<typeof useAttributes>['result']
   run?: Run,
   data: ResearchData, rows: Prediction[], t: Labels,
   save: (expected: string | null, notes: string, conditions: string) => Promise<void>
 }) {
   const [query, setQuery] = useState('')
-  const [expected, setExpected] = useState<Bird>()
   const [notes, setNotes] = useState('')
   const [conditions, setConditions] = useState('')
   const [error, setError] = useState(false)
@@ -271,13 +283,23 @@ function CaseForm({ data, rows, t, run, save, attributes }: {
   </section>
 }
 
+function validEvidence(value: Evidence) {
+  return !!value && [value.taxonomy, value.characteristic, value.image].every(x => Number.isFinite(x) && x >= 0 && x <= 1)
+}
+
 interface Props { file?: File, crop?: Crop, result?: State['result'], language: Language }
 
 export default function Research({ file, crop, result, language }: Props) {
   const t = copy[language]
+  const [target, setTarget] = useState<{ image?: Float32Array, bird?: Bird }>()
+  const expected = target?.image === result?.image ? target?.bird : undefined
+  function setExpected(bird?: Bird) { setTarget({ image: result?.image, bird }) }
   const [original, setOriginal] = useState<ResearchData>()
   const [refined, setRefined] = useState<ResearchData>()
-  const [dataset, setDataset] = useState<'original' | 'refined' | 'expanded' | 'v06' | 'v061'>('original')
+  const [dataset, setDataset] = useState<'original' | 'refined' | 'expanded' | 'v06' | 'v061' | 'v08'>('v08')
+  const [v08, setV08] = useState<Awaited<ReturnType<typeof loadV08>>>()
+  const [v08Mode, setV08Mode] = useState<'combined' | 'anatomy'>('combined')
+  const [storageError, setStorageError] = useState(false)
   const [overlayState, setOverlayState] = useState<'idle' | 'loading' | 'failed'>('idle')
   const [expanded, setExpanded] = useState<ResearchData>()
   const [dirty, setDirty] = useState(false)
@@ -286,7 +308,7 @@ export default function Research({ file, crop, result, language }: Props) {
   const anatomy = useMorphology(original)
   const birdTypes = useMorphology(original, 'B')
   const morphology = dataset === 'v061' ? anatomy : birdTypes
-  const data = dataset === 'v06' || dataset === 'v061' ? morphology.view : dataset === 'expanded' ? expanded : dataset === 'refined' ? refined : original
+  const data = dataset === 'v08' ? v08?.[v08Mode] : dataset === 'v06' || dataset === 'v061' ? morphology.view : dataset === 'expanded' ? expanded : dataset === 'refined' ? refined : original
   async function chooseDataset(next: typeof dataset) {
     if (!original) return
     setOverlayState('idle')
@@ -303,36 +325,52 @@ export default function Research({ file, crop, result, language }: Props) {
     setDataset(next)
   }
   const [failed, setFailed] = useState(false)
-  const [mode, setMode] = useState<Method | Architecture | Cascade>('characteristic')
-  const [shots, setShots] = useState<'reference' | 'three' | 'five'>('five')
-  const [layers, setLayers] = useState({ taxonomy: 0, characteristic: .5, image: .5 })
-  const [choice, setPolicy] = useState<Policy>('P01')
-  const [coefficient, setCoefficient] = useState(.25)
+  const [mode, setMode] = usePreference<Method | Architecture | Cascade>('method', 'characteristic',
+    ['taxonomy', 'characteristic', 'reference', 'three', 'five', 'H01', 'H02', 'H03', ...cascades])
+  const [shots, setShots] = usePreference<'reference' | 'three' | 'five'>('shots', 'five', ['reference', 'three', 'five'])
+  const [layers, setLayers] = usePreference<Evidence>('layers', { taxonomy: 0, characteristic: .5, image: .5 }, validEvidence)
+  const [choice, setPolicy] = usePreference<Policy>('policy', 'P01', ['P01', 'P02', 'P03', 'P04'])
+  const [coefficient, setCoefficient] = usePreference<number>('coefficient', .25, [.25, .5, .75])
   const policy = mode === 'H03' ? choice : 'P01'
-  const [joint, setJoint] = useState({ taxonomy: .5, characteristic: .5, image: .5 })
-  const [imageMode, setImageMode] = useState<Representation>('maximum')
+  const [joint, setJoint] = usePreference<Evidence>('joint', { taxonomy: .5, characteristic: .5, image: .5 },
+    value => validEvidence(value) && value.taxonomy + value.characteristic + value.image > 0)
+  const [imageMode, setImageMode] = usePreference<Representation>('hybridRepresentation', 'maximum', ['maximum', 'prototype', 'mean'])
   const hybrid = mode === 'H01' || mode === 'H02' || mode === 'H03'
   const plan = useMemo(() => hybrid ? hybridPlan(mode, mode === 'H03' ? joint : layers) : undefined,
     [mode, hybrid, joint, layers])
   const isCascade = mode === 'C01' || mode === 'C02' || mode === 'C03' || mode === 'C04'
   const method = hybrid || isCascade ? shots : mode
   const multiple = method === 'three' || method === 'five'
-  const [singleMode, setSingleMode] = useState<Representation>('prototype')
+  const [singleMode, setSingleMode] = usePreference<Representation>('singleRepresentation', 'prototype', ['maximum', 'prototype', 'mean'])
   const representation = hybrid || isCascade ? imageMode : singleMode
   const setRepresentation = hybrid || isCascade ? setImageMode : setSingleMode
   const [weights, setWeights] = useState(readWeights)
-  const [k, setK] = useState(20)
-  const [middle, setMiddle] = useState(10)
-  const [end, setEnd] = useState(5)
+  const [k, setK] = usePreference<number>('k', 20, counts)
+  const [middle, setMiddle] = usePreference<number>('middle', 10, [2, 3, ...counts])
+  const [end, setEnd] = usePreference<number>('end', 5, [2, 3, ...counts])
   const m = Math.min(middle, k)
   const n = Math.min(end, m)
-  const [display, setDisplay] = useState(50)
+  const [display, setDisplay] = usePreference<number>('display', 50, counts)
   const [selection, setSelection] = useState<{ input?: Float32Array, id: string }>()
   const investigation = useRef<HTMLElement>(null)
   useEffect(() => rememberWeights(weights), [weights])
   useEffect(() => {
     let active = true
-    loadResearch().then(value => { if (active) setOriginal(value) }, () => { if (active) setFailed(true) })
+    loadResearch().then(async base => {
+      if (!active) return
+      const [current, previous, overlay, latest] = await Promise.all([
+        restoreMorphology(base, 'v06').catch(() => undefined),
+        restoreMorphology(base, 'v061').catch(() => undefined),
+        restoreExpanded(base).catch(() => undefined),
+        loadV08(base).catch(() => undefined),
+      ])
+      if (!active) return
+      birdTypes.setLoaded(current)
+      anatomy.setLoaded(previous)
+      setExpanded(overlay)
+      setV08(latest)
+      setOriginal(base)
+    }, () => { if (active) setFailed(true) })
     return () => { active = false }
   }, [])
   const scores = useMemo(() => result?.image && data && measure(result.matches, result.image, data.profiles), [result, data])
@@ -346,13 +384,15 @@ export default function Research({ file, crop, result, language }: Props) {
   }, [scores, method, k, weight, representation, plan, policy, coefficient, isCascade, mode, m, n])
   const attributes = useAttributes(data, result?.image)
   if (failed) return <p role="alert">{t.setup}</p>
-  if (!data || !original) return <p role="status">{t.loading}</p>
+  if (!original) return <p role="status">{t.loading}</p>
+  const coverage = data && [...data.profiles.values()].filter(p => p.characteristic && eligible.has(p.id)).length
+  const catalogue = data ?? original
   const rows = experiment?.rows
   const run = experiment?.run
   const winner = run ? rows?.find(row => row.id === run.populations[2][0]) : rows?.[0]
   const first = rows?.find(row => row.original === 1)
   const selected = selection && (dirty || selection.input === result?.image) ? selection.id : winner?.id
-  const active = data.byId.get(selected ?? '') ?? data.birds[0]
+  const active = catalogue.byId.get(selected ?? '') ?? catalogue.birds[0]
   function inspect(id: string) {
     if (dirty) {
       if (!window.confirm(t.discard)) return
@@ -433,17 +473,35 @@ export default function Research({ file, crop, result, language }: Props) {
         <label>{t.dataset}
           <select className="input" disabled={dirty || loadingBundle || overlayState === 'loading'} value={dataset}
             onChange={e => void chooseDataset(e.target.value as typeof dataset)}>
-            {birdTypes.pack && <option value="v06">V06.3</option>}
-            {anatomy.pack && <option value="v061">V06.1</option>}
-            {expanded && <option value="expanded">{expanded.characteristics.version}</option>}
+            <option value="v08">V08</option>
+            <option value="v06">V06.3</option>
+            {(anatomy.pack || dataset === 'v061') && <option value="v061">V06.1</option>}
+            {(expanded || dataset === 'expanded') && <option value="expanded">{expanded?.characteristics.version ?? 'Expanded V02'}</option>}
             <option value="original">Original V02</option>
             <option value="refined">Refined Kingfishers V1</option>
           </select>
         </label>
+        {dataset === 'v08' && !v08 && <p role="alert">{language === 'en'
+          ? 'V08 failed to load. Check the local encoded v08.json package and reload, or select another dataset.'
+          : 'មិនអាចផ្ទុក V08 បានទេ។ ពិនិត្យ v08.json ហើយផ្ទុកឡើងវិញ ឬជ្រើសសំណុំទិន្នន័យផ្សេង។'}</p>}
+        {dataset === 'v08' && v08 && <p>{language === 'en'
+          ? 'Experimental descriptions · biological review pending'
+          : 'ការពិពណ៌នាសាកល្បង · រង់ចាំការផ្ទៀងផ្ទាត់'}</p>}
+        {dataset === 'v08' && v08 && <label>{language === 'en' ? 'V08 evidence' : 'ភស្តុតាង V08'}
+          <select className="input" value={v08Mode} onChange={e => setV08Mode(e.target.value as typeof v08Mode)}>
+            <option value="combined">B + bareGroup</option>
+            <option value="anatomy">{language === 'en' ? 'B · Anatomy only' : 'B · តែកាយវិភាគ'}</option>
+          </select>
+        </label>}
+        {dataset === 'v06' && !birdTypes.pack && <p role="alert">{t.need}</p>}
+        {!data && dataset !== 'v08' && dataset !== 'v06' && <p role="alert">{t.packageMissing}</p>}
+        {storageError && <p role="alert">{t.storage}</p>}
         <BundleLoader base={original} language={language} locked={dirty} loading={loadingBundle}
-          busy={setLoadingBundle} activate={pack => {
+          busy={setLoadingBundle} activate={async (pack, file) => {
             const newer = pack.version === 'V06.3'
             const target = newer ? birdTypes : anatomy
+            setStorageError(false)
+            await storePackage(newer ? 'v06' : 'v061', file).catch(() => setStorageError(true))
             target.setLoaded(pack)
             setDataset(newer ? 'v06' : 'v061')
             setOverlayState('idle')
@@ -488,26 +546,41 @@ export default function Research({ file, crop, result, language }: Props) {
         <input type="range" min="0" max="100" value={weight}
           onChange={e => setWeights({ ...weights, [method]: Number(e.target.value) })} />
       </label>}
-      <p>{t.eligible} 623 · {t.profiles} {data.profiles.size} {rows && <>· {t.shortlist} {rows.filter(r => r.covered && r.shortlist).length}/{k}</>}</p>
-      {rows && first && winner && <div className="lab-leaders">
+      {data && <p className="lab-version"><strong>{data.characteristics.version} · {t.coverage} {coverage}/{eligible.size}</strong> · {t.profiles} {data.profiles.size}
+        {rows && <> · {t.shortlist} {rows.filter(r => r.covered && r.shortlist).length}/{k}</>}
+      </p>}
+      {data && rows && first && winner && <div className="lab-leaders">
         <div>{t.original}<BirdNames bird={data.byId.get(first.id)!} /></div>
         <div>{t.enhanced}<BirdNames bird={data.byId.get(winner.id)!} /></div>
         <p>{t.changed} · {first.id === winner.id ? t.no : t.yes}</p>
         <p>{t.inference} {result?.inferenceMs.toFixed(1)} ms · {t.timing} {experiment?.ms.toFixed(3)} ms</p>
       </div>}
-      <PromptLab birds={data.byId} file={file} crop={crop} image={result?.image} language={language} />
-      <Attributes model={attributes} data={data} language={language} selected={active.id} select={inspect} />
-      <p className="lab-version">{data.characteristics.version} · BioCLIP 2 · {data.meta.revision} · {data.meta.dataset}</p>
+      <PromptLab expected={expected} birds={catalogue.byId} file={file} crop={crop} image={result?.image} language={language} />
+      {data && <Attributes model={attributes} data={data} language={language} selected={active.id} select={inspect} />}
+      <p className="lab-version">BioCLIP 2 · {original.meta.revision} · {original.meta.dataset}</p>
     </section>
-    {rows && <>
+    {result?.image && <V07Panel adaptive={v08?.adaptive} image={result.image} data={catalogue} matches={result.matches} scores={scores} language={language} />}
+    {data && (dataset === 'v06' || dataset === 'v08') && scores && result?.image && <RetrievalPanel key={dataset} data={data} image={result.image} scores={scores} expected={expected} language={language} />}
+    {data && rows && scores && winner && result?.image && <CharacteristicComparison expected={expected} choose={setExpected}
+      winner={winner.id} language={language} context={{
+        data, rows, scores, image: result.image, run, retrieval: k,
+        method: plan ? mode + ' · ' + policy : mode,
+        pack: dataset === 'v06' || dataset === 'v061' ? morphology.pack : undefined,
+        probe: morphology.probe,
+        diagnosticReferences: method === 'taxonomy' || method === 'characteristic',
+        references: multiple ? method + ' · ' + representation : method === 'reference' ? 'one' : 'five · maximum (diagnostic)',
+      }} />}
+    {data && rows && <>
       {run ? <StageTable run={run} rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />
         : <Comparison rows={rows} data={data} t={t} display={display} selected={active.id} select={inspect} />}
     </>}
     <section ref={investigation} tabIndex={-1}>
       <h2>{t.selected}</h2>
-      <Investigation run={run} bird={active} rows={rows ?? []} data={data} t={t} selected />
-      <TraitEditor key={reset} id={active.id} language={language} original={original} data={data}
-        rows={rows ?? []} select={inspect} apply={next => {
+      {data && <Investigation run={run} bird={active} rows={rows ?? []} data={data} t={t} selected />}
+      <TraitEditor key={reset} id={active.id} language={language} original={original} data={data ?? { ...original, profiles: new Map(), characteristics: { ...original.characteristics, version: '—' } }}
+        rows={rows ?? []} select={inspect} apply={async (next, encoded) => {
+          setStorageError(false)
+          await storePackage('expanded', encoded).catch(() => setStorageError(true))
           setExpanded(next)
           setDataset('expanded')
           setOverlayState('idle')
@@ -516,6 +589,6 @@ export default function Research({ file, crop, result, language }: Props) {
           setDirty(value)
         }} />
     </section>
-    {rows && <CaseForm attributes={attributes.result} run={run} data={data} rows={rows} t={t} save={save} />}
+    {data && rows && <CaseForm expected={expected} setExpected={setExpected} attributes={attributes.result} run={run} data={data} rows={rows} t={t} save={save} />}
   </>
 }

@@ -1,0 +1,8 @@
+# Byte-pinned inputs must survive checkout on Windows, macOS and Linux.
+tools/ai/outputs/**/*.json -text whitespace=cr-at-eol
+tools/ai/outputs/**/*.csv -text whitespace=cr-at-eol
+/C-V*.json -text whitespace=cr-at-eol
+/R*.json -text whitespace=cr-at-eol
+/R*.csv -text whitespace=cr-at-eol
+data/master/*.json text eol=lf
+data/occurrence/*.json text eol=lf

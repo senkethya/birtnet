@@ -67,7 +67,7 @@ export class Runtime {
     window.clearTimeout(this.timer)
     if (message.type === 'ready') {
       this.publish({ ...this.state, status: 'ready', loadMs: performance.now() - this.started })
-      if (this.pending) this.identify(this.pending.file, this.pending.includePotential, this.pending.crop)
+      if (this.pending) this.identify(this.pending.file, this.pending.includePotential, this.pending.crop, this.state.provider, this.pending.official)
     } else if (message.type === 'result') {
       this.pending = undefined
       this.publish({ ...this.state, status: 'ready', result: message })
@@ -91,14 +91,14 @@ export class Runtime {
     }
   }
 
-  identify(file: File, includePotential = false, crop?: Crop, provider: Provider = 'wasm') {
+  identify(file: File, includePotential: boolean | 'all' = false, crop?: Crop, provider: Provider = 'wasm', official = false) {
     if (this.state.status === 'idle') {
-      this.pending = { type: 'identify', file, includePotential, crop }
+      this.pending = { type: 'identify', file, includePotential, crop, official }
       this.load(provider)
       return
     }
     if (this.state.status !== 'ready' || !this.worker) return
-    this.pending = { type: 'identify', file, includePotential, crop }
+    this.pending = { type: 'identify', file, includePotential, crop, official }
     this.publish({ ...this.state, status: 'running', error: undefined, result: undefined })
     this.send(this.pending)
   }

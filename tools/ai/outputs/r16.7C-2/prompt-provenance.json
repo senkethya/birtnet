@@ -1,0 +1,828 @@
+{
+  "selection": "Exclude Blue Pitta. Descending Top-10 appearances, ascending mean rank on appearances, ascending UUID.",
+  "shortlists": [
+    {
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "name": "Fairy Pitta",
+      "ranks": [
+        3,
+        3
+      ],
+      "mean": 3
+    },
+    {
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "name": "Eared Pitta",
+      "ranks": [
+        1,
+        6
+      ],
+      "mean": 3.5
+    },
+    {
+      "uuid": "d7d2a892-a28e-40b6-828e-de8e68d67ad9",
+      "name": "Asian Stubtail",
+      "ranks": [
+        6,
+        2
+      ],
+      "mean": 4
+    },
+    {
+      "uuid": "e8c13617-73fb-4037-a3e5-d926abb5a400",
+      "name": "Chestnut-headed Partridge",
+      "ranks": [
+        4,
+        7
+      ],
+      "mean": 5.5
+    },
+    {
+      "uuid": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "name": "Bar-bellied Pitta",
+      "ranks": [
+        5,
+        9
+      ],
+      "mean": 7
+    },
+    {
+      "uuid": "178349d4-88e3-477b-a837-f6c4ceb91c91",
+      "name": "Rufous-throated Fulvetta",
+      "ranks": [
+        1
+      ],
+      "mean": 1
+    },
+    {
+      "uuid": "20c08fc8-b4d6-478c-8d25-ca44e514e87b",
+      "name": "Rufous-capped Babbler",
+      "ranks": [
+        4
+      ],
+      "mean": 4
+    },
+    {
+      "uuid": "285e31ed-e011-496f-9758-715fd800f17b",
+      "name": "Orange-necked Partridge",
+      "ranks": [
+        7
+      ],
+      "mean": 7
+    },
+    {
+      "uuid": "c3611bb1-bc45-4cf8-8cca-e465163ff50e",
+      "name": "Speckled Piculet",
+      "ranks": [
+        8
+      ],
+      "mean": 8
+    },
+    {
+      "uuid": "f1a8b559-5a4e-4f79-ae2b-29ad9bc1ad4a",
+      "name": "Puff-throated Babbler",
+      "ranks": [
+        8
+      ],
+      "mean": 8
+    },
+    {
+      "uuid": "ddacea97-2f2f-40d4-acca-643a48d4607a",
+      "name": "Green Cochoa",
+      "ranks": [
+        9
+      ],
+      "mean": 9
+    },
+    {
+      "uuid": "186e6e96-9b79-4cd8-b499-2a3ddf3968ac",
+      "name": "Scaly-crowned Babbler",
+      "ranks": [
+        10
+      ],
+      "mean": 10
+    },
+    {
+      "uuid": "f328cb4e-5c27-4d84-a411-0ae10b3a5662",
+      "name": "Siberian Thrush",
+      "ranks": [
+        10
+      ],
+      "mean": 10
+    }
+  ],
+  "prompts": [
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta cyanea with common name Blue Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 29,
+      "vectorSha256": "2f2503c11ca6ab3619affb231e783bc6ee40c5119f7f9f922cea9ff45b0e9966",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Passeriformes Pittidae Pitta cyanea with common name Blue Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 24,
+      "vectorSha256": "5a7a4ec90ab57f8ca465840e9e5a852743a5d8759e722160bc6a8960f5e8d79d",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Passeriformes Pittidae Pitta cyanea.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 18,
+      "vectorSha256": "58485fe7f5bee31bcfbcca310edf6656848039dd1f7d3609283584dd0a8dbac4",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Passeriformes Pittidae Pitta cyanea, with finely spotted pale underparts.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 25,
+      "vectorSha256": "0aa495b7ec0aff415e023033f9b5bc9902007e6ee797cd1642451a146f7c89fc",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Passeriformes Pittidae Pitta cyanea showing finely spotted pale underparts.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 24,
+      "vectorSha256": "2b4a2b838d9e7a32dad6f28d455d181a5bebf8158fd819021522c0d7643faa35",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Passeriformes Pittidae Pitta cyanea. The bird has finely spotted pale underparts.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 27,
+      "vectorSha256": "28b12f8429112f0015fa5b4a20bdd891601e17c265ce5213ae4129db6dfabc51",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of a pitta with finely spotted pale underparts, Passeriformes Pittidae Pitta cyanea.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 28,
+      "vectorSha256": "30872d9ac6115dd9fd290f261703f780d0e85c756ac3965864243006c8d51969",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Pitta cyanea with finely spotted pale underparts.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 17,
+      "vectorSha256": "b1d95932aa2ed2d2e3347ac09d45b207ddab0bfeed41539a1f1788d900296a7c",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Blue Pitta",
+      "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "scientific": "Hydrornis cyaneus",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "cyanea"
+      ],
+      "common": "Blue Pitta",
+      "treeColumn": "347961",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of a pitta with finely spotted pale underparts.",
+      "trait": "finely spotted pale underparts",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 15,
+      "vectorSha256": "6180b083e0fdaeaad0956dfd2534b38a537f3702b5f1b0c5efe73612495f6812",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta nympha with common name Fairy Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 29,
+      "vectorSha256": "1f29620af29eebad548b6ff40db1e49ebc350243b3ad637731a0fdd850ce534f",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Passeriformes Pittidae Pitta nympha with common name Fairy Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 24,
+      "vectorSha256": "1ed60cb3b358d87fc20fb968728f2896c549d004b9212df64a752beea9fde1db",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Passeriformes Pittidae Pitta nympha.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 18,
+      "vectorSha256": "bc579249795fa4360d17f4bf0ffdd709acfe4b590a92d947c2cfa3bf365b04b1",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Passeriformes Pittidae Pitta nympha, with a chestnut crown and restricted blue wing patch.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 28,
+      "vectorSha256": "3349d210604ef1616fefae0fde29314ed19e68b0f3365be4a8f270720e1f6943",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Passeriformes Pittidae Pitta nympha showing a chestnut crown and restricted blue wing patch.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 27,
+      "vectorSha256": "0bee2c765cda95f8145e05aa704ab2bba67615a7e63fd6a6870df55bf15e2688",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Passeriformes Pittidae Pitta nympha. The bird has a chestnut crown and restricted blue wing patch.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 30,
+      "vectorSha256": "fe39a214e49b171ab177d7fdba697f8938bf4c4728d731a2790f951b67e5ca5b",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of a pitta with a chestnut crown and restricted blue wing patch, Passeriformes Pittidae Pitta nympha.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 31,
+      "vectorSha256": "5634c365fc0152198697a5fe4d69c9965aaa26cd133ffeb1c21cecaaedec216c",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Pitta nympha with a chestnut crown and restricted blue wing patch.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 20,
+      "vectorSha256": "2f801202c5980337464bb61412f1e653abf440bb815949f0a4ec3df9902246b5",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Fairy Pitta",
+      "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "scientific": "Pitta nympha",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Pitta",
+        "nympha"
+      ],
+      "common": "Fairy Pitta",
+      "treeColumn": "347975",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of a pitta with a chestnut crown and restricted blue wing patch.",
+      "trait": "a chestnut crown and restricted blue wing patch",
+      "source": "R16.7C-2 owner-approved",
+      "tokens": 18,
+      "vectorSha256": "f22e735b701a4f28038652473da147a14dca1e8d2ca8c9bfc478b4fb3118e96a",
+      "encoding": "R16.7C-2 CUDA FP32"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Anthocincla phayrei with common name Eared Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 31,
+      "vectorSha256": "c2781d5a6e1c44d8cd81be593e044a63b355b0ab9a3a70903df9f7077cc2dc63",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Passeriformes Pittidae Anthocincla phayrei with common name Eared Pitta.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 26,
+      "vectorSha256": "51d066a516ff77c55868a5da39f3da1d4eea4562e3c4ee501ebaf44e9cc13942",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Passeriformes Pittidae Anthocincla phayrei.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 20,
+      "vectorSha256": "fab5a4deaf71a334165943680c072a0c5bd10a13acfc7e3b799b758ff8bb41fe",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Passeriformes Pittidae Anthocincla phayrei, with pale crown tufts.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 26,
+      "vectorSha256": "a5cea297d842debeabc81cadeb0e0fc64d59c700291e5e130d9c5a76a081cbb5",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Passeriformes Pittidae Anthocincla phayrei showing pale crown tufts.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 25,
+      "vectorSha256": "1e26a9b444e90144b82a9953acc224d733d641ee514d1628f822dcf53d4a447b",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Passeriformes Pittidae Anthocincla phayrei. The bird has pale crown tufts.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 28,
+      "vectorSha256": "a876016906ef308421965fb999230b7cae3c749a79dbbaad6ca49b9bca3dceb1",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of a pitta with pale crown tufts, Passeriformes Pittidae Anthocincla phayrei.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 29,
+      "vectorSha256": "08f037e5da2d58bbcd33a93c300b588ef613db46c00cbba4ba8679c8acf24971",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Anthocincla phayrei with pale crown tufts.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 18,
+      "vectorSha256": "107539d640f717e42c91b8e28d8b072aad76d2746d4c33191f2ce1c2d3c74112",
+      "encoding": "R16.7C reused"
+    },
+    {
+      "species": "Eared Pitta",
+      "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "scientific": "Hydrornis phayrei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Passeriformes",
+        "Pittidae",
+        "Anthocincla",
+        "phayrei"
+      ],
+      "common": "Eared Pitta",
+      "treeColumn": "347949",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of a pitta with pale crown tufts.",
+      "trait": "pale crown tufts",
+      "source": "https://birdforum.net/opus/Eared_Pitta",
+      "tokens": 14,
+      "vectorSha256": "2f7072e8956a0aa8c6242bb74f0e5ffe6fdd6d507119533c14336a05fbebfe95",
+      "encoding": "R16.7C reused"
+    }
+  ],
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "baseline": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+  "encoder": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "context": 77,
+  "officialCache": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+  "textCache": "91b510b487b9fb1bd8b479e0d4cd6b22332caab76cc56f9ddd53775ac0f9ecce",
+  "frozenSha256": "9d5fd1d9afb8c98863b34901e1d5ff9274ced48e76fc62772519b28d17e7d6fc",
+  "version": "R16.7C-2",
+  "traits": {
+    "Blue Pitta": "finely spotted pale underparts",
+    "Fairy Pitta": "a chestnut crown and restricted blue wing patch",
+    "Eared Pitta": "pale crown tufts"
+  },
+  "parent": {
+    "cases.csv": "54c5f900dc9a6fe156e37bc8d15954c78a1f468d91c4178bf66b9cc20377d0e9",
+    "frozen-inputs.json": "ee352ed4d2d717840a8b2abf8e3be0fce99c983574fbfbe82c1c449f649315c3",
+    "prompt-provenance.json": "6568786d404c49e3f0c2be4cff4f21b005c9485b4691f289911835b665d14d7d",
+    "summary.json": "a046f1b939bd9d3174f97c805e083475e0ef5814ecc637adf055153f0131418f",
+    "text.npy": "70bd2d50bcb95103c36a2f488115cc0e47296a988d4c23a980aaec632f862f20"
+  },
+  "images": [
+    "08a63aa6e85dedf172a324dfb1fe969b0bb49902ce81e0f5ee6e7527cccfb735",
+    "76605d1ade503bd0e797fe8ba96e8d039d0c074f2e1d614a80f7eddd510652ca"
+  ]
+}

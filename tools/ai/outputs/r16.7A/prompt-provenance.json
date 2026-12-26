@@ -1,0 +1,743 @@
+{
+  "prompts": [
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Sumatran Woodpecker.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.6 fixed",
+      "tokens": 28,
+      "vectorSha256": "31c967e1553249e762be556f7a5a6d1ca4a987a0a8487de8b666b46678a0dbe5",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P2",
+      "text": "an image of Piciformes Picidae Picus canus with common name Sumatran Woodpecker.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.6 fixed",
+      "tokens": 23,
+      "vectorSha256": "089787f18e97bfcdc079359950a07eb9611c770fdc8ac79c6735f260e765f7df",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P3",
+      "text": "an image of Piciformes Picidae Picus canus.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.6 fixed",
+      "tokens": 17,
+      "vectorSha256": "cb8575c68f356b1e495fbf45701f292a5a1bac0742e67c3b902f978108500d14",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P4",
+      "text": "an image of Piciformes Picidae Picus canus, with plain grey-green underparts.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.6 fixed",
+      "tokens": 25,
+      "vectorSha256": "578c58d9a48db83172c02cc80abe19c163cd388a75173db76d899d4db0440dc6",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P5",
+      "text": "an image of Piciformes Picidae Picus canus showing plain grey-green underparts.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.6 fixed",
+      "tokens": 24,
+      "vectorSha256": "caffc44f447e3d97a9f799dfbbfd5c42313070bb6edbef17d5ce5a6a65058161",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P6",
+      "text": "an image of Piciformes Picidae Picus canus. The bird has plain grey-green underparts.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.6 fixed",
+      "tokens": 27,
+      "vectorSha256": "b9ce08ff0cdf5e61f5f0e91ba2f472aa29c0d87f596b7ff2b99907fcf07ba068",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P7",
+      "text": "an image of a woodpecker with plain grey-green underparts, Piciformes Picidae Picus canus.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.6 fixed",
+      "tokens": 27,
+      "vectorSha256": "f7a7815e6b052a772b45d7a3afd6dbf39fdeabad07530fbfe941359805ed3760",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P8",
+      "text": "an image of Picus canus with plain grey-green underparts.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.6 fixed",
+      "tokens": 17,
+      "vectorSha256": "00105548f9942b7930ab523ff86ca9c1d67464de54f4d557f5d75b8f3060a243",
+      "encoding": "R16.6 cached"
+    },
+    {
+      "species": "Gray-headed Woodpecker",
+      "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "scientific": "Picus canus",
+      "treeColumn": 350898,
+      "treeCommon": "Sumatran Woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "canus"
+      ],
+      "position": "P9",
+      "text": "an image of a woodpecker with plain grey-green underparts.",
+      "trait": "plain grey-green underparts",
+      "traitSources": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "origin": "R16.5C-2 restored as supplied",
+      "tokens": 15,
+      "vectorSha256": "986a27419cefaf24a5aade4420849c19fba23edb52b7d4dfd9be4ab987032382",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus xanthopygaeus with common name Streak-throated woodpecker.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.1 pinned reconstruction",
+      "tokens": 34,
+      "vectorSha256": "6fb572cc5a3911b07dc92114bbac5a63ad9ad6340165964d5da2b3eff87699ea",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P2",
+      "text": "an image of Piciformes Picidae Picus xanthopygaeus with common name Streak-throated woodpecker.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 29,
+      "vectorSha256": "79340d1f79a55b8d7fcce7cab8491103ca9e227f8cec65953b669023a884224f",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P3",
+      "text": "an image of Piciformes Picidae Picus xanthopygaeus.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 21,
+      "vectorSha256": "a6f3b4c46d2d08d34599237ad9d3e2bde12cb6e5a9ed71b68f2f23fec779164b",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P4",
+      "text": "an image of Piciformes Picidae Picus xanthopygaeus, with a streaked throat.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 27,
+      "vectorSha256": "5b388b8e253e115110d8deb9dd2e7d7376324ed953669fe02251363aa25b1f7e",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P5",
+      "text": "an image of Piciformes Picidae Picus xanthopygaeus showing a streaked throat.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 26,
+      "vectorSha256": "e26120a96f8f530a4712ca575f1d0d2f84ef7fa2ce57f8bae88df893edd89ba0",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P6",
+      "text": "an image of Piciformes Picidae Picus xanthopygaeus. The bird has a streaked throat.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 29,
+      "vectorSha256": "3b07d3a4c080c1d54246f7c548a277ca9fffb05aab2a92a446b088bfbf368d2c",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P7",
+      "text": "an image of a woodpecker with a streaked throat, Piciformes Picidae Picus xanthopygaeus.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 29,
+      "vectorSha256": "9f75eb2aa9fe7a7caf8a4310e6da479dde9dd6d63445dc660ac756fc29d382c9",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P8",
+      "text": "an image of Picus xanthopygaeus with a streaked throat.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 19,
+      "vectorSha256": "1b179a25a25ec02a149670e90da25813336ea66d89b2521b09fe603c3cfdb1a8",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Streak-throated Woodpecker",
+      "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "scientific": "Picus xanthopygaeus",
+      "treeColumn": 350909,
+      "treeCommon": "Streak-throated woodpecker",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "xanthopygaeus"
+      ],
+      "position": "P9",
+      "text": "an image of a woodpecker with a streaked throat.",
+      "trait": "a streaked throat",
+      "traitSources": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 13,
+      "vectorSha256": "78d07993a05fee4aa4910875845ebc3b543749e13957f446c71765e59dec6454",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus chlorolophus with common name Lesser yellownape.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.1 pinned reconstruction",
+      "tokens": 31,
+      "vectorSha256": "5c3e79b19b88d4258be0b5c1db869d8cee5c04684f2e9612f1ef29e193f742a3",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P2",
+      "text": "an image of Piciformes Picidae Picus chlorolophus with common name Lesser yellownape.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 26,
+      "vectorSha256": "419fee1b5bc059c86bd105bf4db26fd5479d899073ebd6b633e1050c6d17382f",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P3",
+      "text": "an image of Piciformes Picidae Picus chlorolophus.",
+      "trait": null,
+      "traitSources": [],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 19,
+      "vectorSha256": "e279b596ffd3c894718a4c71449e20e8d99cdcea8ccb21b7f5dcb6cf78cbdffb",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P4",
+      "text": "an image of Piciformes Picidae Picus chlorolophus, with white-barred underparts.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 26,
+      "vectorSha256": "5f6db51d36555780c087854352207281eeb5ac81612df2645571d546909bfc8f",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P5",
+      "text": "an image of Piciformes Picidae Picus chlorolophus showing white-barred underparts.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 25,
+      "vectorSha256": "0d428ba85fecb26d0b253f17040e06740e4587a381222c8a1acb35d1d3c5600b",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P6",
+      "text": "an image of Piciformes Picidae Picus chlorolophus. The bird has white-barred underparts.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 28,
+      "vectorSha256": "c8de014256deda5cf474e48c330c5bfe46b8398dd7c719ba89f987c9d444b37e",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P7",
+      "text": "an image of a woodpecker with white-barred underparts, Piciformes Picidae Picus chlorolophus.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 28,
+      "vectorSha256": "e4e0901c47325c50ad1f28c6c91d9b765ec8b455a52f5dd1bf9d88bf44d2efde",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P8",
+      "text": "an image of Picus chlorolophus with white-barred underparts.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 18,
+      "vectorSha256": "b33a81989aed145baaa8c8d3c2359f02271baa6b69f1d83b3deac7102f4b8a35",
+      "encoding": "R16.7A independent CUDA FP32"
+    },
+    {
+      "species": "Lesser Yellownape",
+      "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "scientific": "Picus chlorolophus",
+      "treeColumn": 350899,
+      "treeCommon": "Lesser yellownape",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Piciformes",
+        "Picidae",
+        "Picus",
+        "chlorolophus"
+      ],
+      "position": "P9",
+      "text": "an image of a woodpecker with white-barred underparts.",
+      "trait": "white-barred underparts",
+      "traitSources": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "origin": "R16.7A matching template using TreeOfLife metadata and C-V10 reference material",
+      "tokens": 14,
+      "vectorSha256": "182760e8ba3b106cd3d1f9f8b8d4728cb90828a7fd16033cea7e24ecf0897af3",
+      "encoding": "R16.7A independent CUDA FP32"
+    }
+  ],
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "baseline": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+  "encoder": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "context": 77,
+  "method": "Literal texts, independent L2-normalized vectors. No cross-prompt pooling. Counts include boundaries.",
+  "inputs": {
+    "cases.csv": "2d6cbc48cbd682c196336bce77b0f49891562c42ed2b19cc7f80cdbdd569a8f9",
+    "summary.json": "35fca660e0baceef2e95ffb1904a1095734330bc7322e974ed08943a07c1c4b8",
+    "prompt-provenance.json": "310005b22736e0c23630cdc97101228439459a6fe7e0fb0803a2aae0770309f0",
+    "images.npz": "8010bdb7c855c08ea4ea0530f585a881e8bcecbec1e938847fc0f873d88b523b",
+    "text.npy": "5b9e45332fb5985f4b3548df489a2cb68fa8ca04c9183aff9f5a3020140de429"
+  },
+  "officialCache": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+  "textCache": "c075fa765fc36c155e1d635611653edba1bf2f3b8473a026b80e8b06b6860103",
+  "traits": "C-V10 drafts cross-checked against linked references. No approval status change."
+}

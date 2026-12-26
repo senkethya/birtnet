@@ -13,14 +13,14 @@ const labels = {
     save: 'Save draft', cancel: 'Cancel', approve: 'Mark reviewed', saved: 'Draft saved',
     reviewed: 'Reviewed — embedding not generated', encoded: 'Encoded — active version', draft: 'Unreviewed draft',
     none: 'No staged description', missing: 'No active characteristic evidence', rank: 'Characteristic rank',
-    unavailable: 'Outside default identification', details: 'View details', staged: 'Staged text · Original V02 base',
+    unavailable: 'Outside default identification', details: 'View details', staged: 'Staged text',
     bound: 'Bound', eligible: 'Eligible', approved: 'Reviewed', vectors: 'Encoded', history: 'Earlier versions',
     export: 'Export complete backup', restore: 'Import backup', load: 'Load and activate encoded package',
     conflict: 'Existing edits conflict. Export a backup first or reload to check other changes.',
-    v06: 'Use Load V06 bundle below Characteristic dataset for v06.json.',
-    draftFile: 'Source draft detected. Use the generated v06.json under Load V06 bundle.',
+    v06: 'Characteristic datasets load separately from editor backups.',
+    draftFile: 'Source drafts are not editor backups.',
     invalid: 'Backup validation failed. Check the catalogue, species and revision history.',
-    mismatch: 'V02 package validation failed. Check its checksum and matching reviewed backup revision.',
+    mismatch: 'Editor package validation failed. Check its checksum and matching reviewed backup revision.',
     malformed: 'Cannot parse JSON. Select a complete file.', imported: 'Backup imported',
     problem: 'Check for blank or repeated lines. Review requires descriptive text and a source or attribution.',
     failed: 'Cannot open stage. Check storage and run a06_editor.py.', discard: 'Discard unsaved changes?',
@@ -34,14 +34,14 @@ const labels = {
     save: 'រក្សាទុកព្រាង', cancel: 'បោះបង់', approve: 'បានពិនិត្យ', saved: 'បានរក្សាទុកព្រាង',
     reviewed: 'បានពិនិត្យ — មិនទាន់បង្កើតវ៉ិចទ័រ', encoded: 'បានបង្កើត — កំណែកំពុងប្រើ', draft: 'ព្រាងមិនទាន់ពិនិត្យ',
     none: 'មិនមានសេចក្ដីព្រាង', missing: 'មិនមានលក្ខណៈសកម្ម', rank: 'លំដាប់លក្ខណៈ',
-    unavailable: 'ក្រៅបញ្ជីសម្គាល់លំនាំដើម', details: 'មើលលម្អិត', staged: 'ព្រាងផ្អែកលើ Original V02',
+    unavailable: 'ក្រៅបញ្ជីសម្គាល់លំនាំដើម', details: 'មើលលម្អិត', staged: 'អត្ថបទព្រាង',
     bound: 'បានផ្គូផ្គង', eligible: 'អាចប្រើ', approved: 'បានពិនិត្យ', vectors: 'បានបង្កើត', history: 'កំណែមុន',
     export: 'នាំចេញទិន្នន័យទាំងអស់', restore: 'នាំចូលទិន្នន័យ', load: 'បើកនិងប្រើកញ្ចប់ដែលបានគណនា',
     conflict: 'ទិន្នន័យខុសគ្នា។ សូមនាំចេញទុកសិន ឬបើកទំព័រឡើងវិញ។',
-    v06: 'សូមប្រើ ផ្ទុកកញ្ចប់ V06 ក្រោមសំណុំទិន្នន័យលក្ខណៈសម្រាប់ v06.json។',
-    draftFile: 'នេះជាសេចក្ដីព្រាង។ ប្រើ v06.json ដែលបានបង្កើតក្នុងផ្នែកផ្ទុកកញ្ចប់ V06។',
+    v06: 'សំណុំទិន្នន័យលក្ខណៈត្រូវបានផ្ទុកដាច់ដោយឡែក។',
+    draftFile: 'សេចក្ដីព្រាងមិនមែនជាឯកសារបម្រុងទេ។',
     invalid: 'សូមពិនិត្យបញ្ជីបក្សី និងប្រវត្តិកំណែឯកសារបម្រុង។',
-    mismatch: 'សូមពិនិត្យលេខផ្ទៀងផ្ទាត់ និងកំណែឯកសារបម្រុង V02។',
+    mismatch: 'សូមពិនិត្យលេខផ្ទៀងផ្ទាត់ និងកំណែឯកសារបម្រុង។',
     malformed: 'មិនអាចអាន JSON។ សូមជ្រើសឯកសារពេញលេញ។', imported: 'បាននាំចូល',
     problem: 'ពិនិត្យបន្ទាត់ទទេ ឬស្ទួន។ ត្រូវការអត្ថបទនិងប្រភពដើម្បីអនុម័ត។',
     failed: 'សូមពិនិត្យការផ្ទុក និងដំណើរការ a06_editor.py', discard: 'បោះបង់ការកែប្រែ?',
@@ -52,7 +52,7 @@ const labels = {
 
 type Props = {
   original: ResearchData, data: ResearchData, language: 'en' | 'km', id: string,
-  rows: Prediction[], select: (id: string) => void, apply: (data: ResearchData) => void,
+  rows: Prediction[], select: (id: string) => void, apply: (data: ResearchData, encoded: string) => Promise<void>,
   editing: (dirty: boolean) => void,
 }
 
@@ -132,7 +132,7 @@ export function TraitEditor({ original, data, id, language, rows, select, apply,
       if (encoded) {
         const next = await activate(text, original, seed, snapshot)
         if (localStorage.getItem(key) !== raw) return setNotice(t.conflict)
-        apply(next)
+        await apply(next, text)
       } else {
         const next = parseBackup(text, seed, original)
         for (const [uuid, list] of Object.entries(snapshot.history)) {
@@ -152,8 +152,8 @@ export function TraitEditor({ original, data, id, language, rows, select, apply,
       sources: [...new Set([...item.sources, 'Owner observation'])] } })
   }
   return <div className="trait-editor">
-    <h3>{t.title} · {data.characteristics.version}</h3>
-    <p>{seed.base.version} · {t.bound} {snapshot.entries.length} · {t.eligible} {snapshot.entries.filter(e => eligible.has(e.id)).length}
+    <h3>{t.title}</h3>
+    <p>{t.bound} {snapshot.entries.length} · {t.eligible} {snapshot.entries.filter(e => eligible.has(e.id)).length}
       {' · '}{t.approved} {snapshot.entries.filter(e => e.status === 'approved').length}
       {' · '}{t.vectors} {[...data.profiles.values()].filter(p => p.characteristic).length}</p>
     <TraitSpeciesPicker birds={data.birds} selected={bird} entries={snapshot.entries}

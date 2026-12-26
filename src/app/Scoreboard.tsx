@@ -1,3 +1,6 @@
+import { ComparisonHistory } from './Comparison'
+import { revision } from '../infrastructure/release'
+import { identity } from './researchContext'
 import { useState } from 'react'
 import { appearances, backup, capture, downloadBoard, expectations, markdown, mergeBoard,
   parseBoard, persist, readBoard, type Evaluation, type Labels, type Measurement } from '../infrastructure/scoreboard'
@@ -44,6 +47,8 @@ const copy = {
 type Birds = Map<string, Bird>
 type Text = typeof copy.en
 interface Props {
+  expectedBird?: Bird
+  experiment: string
   birds: Birds
   language: keyof typeof copy
   file?: File
@@ -51,19 +56,20 @@ interface Props {
   scores: (Measurement & { id: string, number: number })[]
 }
 
-function Fields({ birds, t, value, change }: {
-  birds: Birds, t: Text, value: Labels, change: (labels: Labels) => void
+function Fields({ birds, t, value, change, current }: {
+  current?: boolean, birds: Birds, t: Text, value: Labels, change: (labels: Labels) => void
 }) {
   const bird = birds.get(value.speciesId)
   return <div className="score-fields">
-    <label>{t.experiment}<input className="input" list="score-experiments" maxLength={120} value={value.experiment}
+    {!current && <><label>{t.experiment}<input className="input" list="score-experiments" maxLength={120} value={value.experiment}
       onChange={e => change({ ...value, experiment: e.target.value })} /></label>
     <label>{t.species}<select className="input" value={value.speciesId} onChange={e =>
       change({ ...value, speciesId: e.target.value, species: birds.get(e.target.value)?.englishName ?? '' })}>
       <option value="">—</option>
       {[...birds.values()].sort((a,b) => a.englishName.localeCompare(b.englishName)).map(b =>
         <option key={b.id} value={b.id}>{[b.englishName, b.khmerName, b.scientificName].filter(Boolean).join(' · ')}</option>)}
-    </select></label>
+    </select></label></>}
+    {current && <strong>{value.experiment}</strong>}
     {bird && <BirdNames bird={bird} />}
     <label>{t.appearance}<select className="input" value={value.appearance} onChange={e =>
       change({ ...value, appearance: e.target.value as Labels['appearance'] })}>
@@ -90,11 +96,12 @@ function initialBoard(birds: Birds) {
   } catch { return { raw: null, rows: [] } }
 }
 
-export function Scoreboard({ birds, file, crop, scores, language }: Props) {
+export function Scoreboard({ birds, file, crop, scores, language, expectedBird, experiment }: Props) {
   const t = copy[language]
   const [board, setBoard] = useState(() => initialBoard(birds))
   const [notice, setNotice] = useState<'saved' | 'failed' | 'invalid' | 'copied' | 'denied' | 'importDone'>()
-  const [labels, setLabels] = useState(empty)
+  const [draft, setLabels] = useState(empty)
+  const labels = { ...draft, experiment, speciesId: expectedBird?.id ?? '', species: expectedBird?.englishName ?? '' }
   const [source, setSource] = useState(file)
   const [prompt, setPrompt] = useState('')
   const [edit, setEdit] = useState<Evaluation>()
@@ -104,7 +111,7 @@ export function Scoreboard({ birds, file, crop, scores, language }: Props) {
   const [ids, setIds] = useState<string[]>([])
   if (source !== file) {
     setSource(file)
-    setLabels({ ...empty, experiment: labels.experiment })
+    setLabels(empty)
   }
   const experiments = [...new Set(board.rows.map(row => row.experiment))].sort()
   const visible = board.rows.filter(r => (!filter || filter === r.experiment) &&
@@ -140,25 +147,30 @@ export function Scoreboard({ birds, file, crop, scores, language }: Props) {
     } catch { setNotice('denied') }
   }
   function record(items: Measurement[]) {
-    if (file) save([...board.rows, ...capture({ ...labels, experiment: labels.experiment.trim() }, file.name, crop, items)])
+    if (!file) return
+    const bird = identity(expectedBird)
+    const added = capture({ ...labels, experiment: experiment.trim() }, file.name, crop, items)
+    save([...board.rows, ...added.map(r => ({ ...r, revision, scientificName: bird?.scientificName ?? '',
+      family: bird?.family ?? '', genus: bird?.genus ?? '' }))])
   }
   function remove() {
     if (window.confirm(t.confirm)) save(board.rows.filter(r => !ids.includes(r.id)))
   }
   if (board.raw === null) return <p role="alert">{t.failed}</p>
-  return <details className="scoreboard">
-    <summary>V05.3.1 · {t.title} ({board.rows.length})</summary>
+  return <details className="scoreboard research-block">
+    <summary>{t.title} ({board.rows.length})</summary>
     <p>{t.local}</p>
+    <ComparisonHistory en={language === 'en'} />
     <datalist id="score-experiments">{experiments.map(name => <option key={name} value={name} />)}</datalist>
     {file && current ? <>
       <p>{file.name} · {crop ? t.cropped : t.original}</p>
-      <Fields birds={birds} t={t} value={labels} change={setLabels} />
+      <Fields current birds={birds} t={t} value={labels} change={setLabels} />
       <label>{t.result}<select className="input" value={current.id} onChange={e => setPrompt(e.target.value)}>
         {scores.map(s => <option key={s.id} value={s.id}>#{s.number} · {s.cosine.toFixed(6)} · {s.prompt}</option>)}
       </select></label>
       <div className="crop-actions">
-        <button className="button primary" disabled={!complete(labels)} onClick={() => record([current])}>{t.one}</button>
-        <button className="button" disabled={!complete(labels)} onClick={() => record(scores)}>{t.all} ({scores.length})</button>
+        <button className="button primary" disabled={!experiment.trim()} onClick={() => record([current])}>{t.one}</button>
+        <button className="button" disabled={!experiment.trim()} onClick={() => record(scores)}>{t.all} ({scores.length})</button>
       </div>
     </> : <p>{t.pending}</p>}
     <p role="status">{notice && t[notice]}</p>
@@ -192,15 +204,19 @@ export function Scoreboard({ birds, file, crop, scores, language }: Props) {
         <strong>{r.cosine.toFixed(6)} · {r.tokens} {t.tokens} · {r.experiment}</strong>
       </label>
       <p>{r.prompt}</p>
-      <BirdNames bird={birds.get(r.speciesId)!} />
+      {r.speciesId && <BirdNames bird={birds.get(r.speciesId)!} />}
       <p>{r.photo} · {t[r.appearance]} · {r.crop ? t.cropped + ' ' + JSON.stringify(r.crop) : t.original}</p>
       <p>{t.target} · {r.target} · {t[r.expected]}</p>
       {r.notes && <p>{r.notes}</p>}
       <small>{r.timestamp} · {r.model}</small>
       {edit?.id === r.id ? <>
-        <Fields birds={birds} t={t} value={edit} change={value => setEdit({ ...edit, ...value })} />
+        <Fields birds={birds} t={t} value={edit} change={value => {
+          const bird = identity(birds.get(value.speciesId))
+          setEdit({ ...edit, ...value, ...(edit.revision ? { scientificName: bird?.scientificName ?? '',
+            genus: bird?.genus ?? '', family: bird?.family ?? '' } : {}) })
+        }} />
         <div className="crop-actions">
-          <button className="button" disabled={!complete(edit)} onClick={() =>
+          <button className="button" disabled={edit.revision ? !edit.experiment.trim() : !complete(edit)} onClick={() =>
             save(board.rows.map(row => row.id === r.id ? edit : row))}>{t.save}</button>
           <button className="button" onClick={() => setEdit(undefined)}>{t.cancel}</button>
         </div>

@@ -19,6 +19,10 @@ export interface Evaluation extends Labels, Measurement {
   crop: Crop | null
   model: string
   timestamp: string
+  scientificName?: string
+  family?: string
+  genus?: string
+  revision?: string
 }
 
 const key = 'birdnet.research.scoreboard.v1'
@@ -32,8 +36,10 @@ export function capture(labels: Labels, photo: string, crop: Crop | undefined, s
   }))
 }
 
-const columns: (keyof Evaluation)[] = ['experiment', 'species', 'photo', 'appearance', 'crop', 'target',
+const original: (keyof Evaluation)[] = ['experiment', 'species', 'photo', 'appearance', 'crop', 'target',
   'prompt', 'cosine', 'tokens', 'expected', 'notes', 'model', 'timestamp', 'speciesId', 'id']
+
+const columns: (keyof Evaluation)[] = [...original, 'scientificName', 'family', 'genus', 'revision']
 
 function validText(value: unknown, max = 2048) {
   return typeof value === 'string' && value.trim().length > 0 && value.length <= max
@@ -45,15 +51,20 @@ function validCrop(c: Crop | null) {
     c.x >= 0 && c.y >= 0 && c.width > 0 && c.height > 0)
 }
 
-export function parseBoard(raw: string, birds: ReadonlyMap<string, { englishName: string }>): Evaluation[] {
+export function parseBoard(raw: string, birds: ReadonlyMap<string, { englishName: string, scientificName?: string, family?: string }>): Evaluation[] {
   const data = JSON.parse(raw)
   if (data.version !== key || !Array.isArray(data.records)) throw Error('Unknown backup')
   const ids = new Set<string>()
   for (const r of data.records as Evaluation[]) {
-    if (Object.keys(r).length !== columns.length || !columns.every(k => Object.hasOwn(r, k)) ||
+    const bird = birds.get(r.speciesId)
+    const current = Object.hasOwn(r, 'revision')
+    const fields = current ? columns : original
+    if (Object.keys(r).length !== fields.length || !fields.every(k => Object.hasOwn(r, k)) ||
+        (current && (!validText(r.revision) || r.family !== (bird?.family ?? '') ||
+          r.scientificName !== (bird?.scientificName ?? '') || r.genus !== (bird?.scientificName?.split(' ')[0] ?? ''))) ||
         typeof r.id !== 'string' || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(r.id) || ids.has(r.id) ||
-        !validText(r.species) || birds.get(r.speciesId)?.englishName !== r.species ||
-        !validText(r.experiment, 120) || !validText(r.target, 256) ||
+        (!(current && r.speciesId === '' && r.species === '') && (!validText(r.species) || bird?.englishName !== r.species)) ||
+        !validText(r.experiment, 120) || (!(current && r.target === '') && !validText(r.target, 256)) ||
         !validText(r.prompt) || !validText(r.photo) || !validText(r.model) ||
         typeof r.notes !== 'string' || r.notes.length > 4096 || !validCrop(r.crop) ||
         !appearances.includes(r.appearance) || !expectations.includes(r.expected) ||
@@ -91,7 +102,7 @@ export function persist(previous: string, next: string) {
 }
 
 function cells(row: Evaluation) {
-  return columns.map(k => k === 'crop' ? row.crop ? JSON.stringify(row.crop) : 'original' : String(row[k]))
+  return columns.map(k => k === 'crop' ? row.crop ? JSON.stringify(row.crop) : 'original' : String(row[k] ?? ''))
 }
 
 export function csv(rows: Evaluation[]) {

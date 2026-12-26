@@ -1,0 +1,1470 @@
+{
+  "datasetVersion": "C-V10.0-diagnostic-patch-42-draft",
+  "schemaVersion": 1,
+  "researchOnly": true,
+  "publicationApproved": false,
+  "created": "2026-12-21",
+  "baseline": "R15.5",
+  "purpose": "Compare image similarity to diagnostic anatomical descriptions only; do not alter taxonomy, embeddings, eligibility or public species knowledge.",
+  "inputHashes": {
+    "bySpecies(4).csv": "c9c6404d0b26177db776d6ce653131a5f5882607f0c577185c70030f8d3b77c4",
+    "confusion-pairs.csv": "28263aa3c5a8ebe0bb9fb7b5044d78428f332fac3e4ce5f29454181ece2fa9eb",
+    "failed-cases.csv": "beb40741056061d3f137918b43737820885267993ef05395a8974f99c2177cf3",
+    "weak-species(3).csv": "dc256c142abb2055707017543b974da04ddb1d061295a4b58c04d320d2996010",
+    "shortlist-recovery.csv": "a75fc14f5f4b8c2ea81c19925c80d1999d041d9a92f3a62c4c320e8912f4c2d5",
+    "V08-characteristics-450-species(1).json": "e352b567740c9a69472ebfcebc52cf863363483cce2a096374913a6dc145288c"
+  },
+  "summary": {
+    "species": 42,
+    "errorTargets": 19,
+    "primaryConfusionPairs": 25,
+    "primaryIncorrectPhotos": 41,
+    "baselineTop1Correct": 254,
+    "top5Recovery": 39,
+    "top10Recovery": 41,
+    "variantCount": 67,
+    "v08Encoded": 31
+  },
+  "species": [
+    {
+      "speciesId": "421704a9-a123-4370-bc6f-16aa12556b1a",
+      "englishName": "Amur Paradise-Flycatcher",
+      "scientificName": "Terpsiphone incei",
+      "family": "Monarchidae",
+      "genus": "Terpsiphone",
+      "representation": "generated_canonical",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "group-only-no-pair-separation",
+      "variants": [
+        {
+          "scope": "adult male rufous morph",
+          "text": "Slender monarch flycatcher, glossy dark crested head, blue eye ring, rufous back and tail, pale lower underparts, long central tail streamers."
+        },
+        {
+          "scope": "adult male white morph",
+          "text": "Slender monarch flycatcher, glossy dark crested head, blue eye ring, white body and elongated white central tail feathers."
+        },
+        {
+          "scope": "female or short-tailed plumage",
+          "text": "Slender monarch flycatcher, dark crested head, rufous wings and tail, greyish breast, pale belly."
+        }
+      ],
+      "identificationTipDraft": "Shared appearance with Blyth's; no photo-only override between these taxa.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0250/033000"
+      ]
+    },
+    {
+      "speciesId": "134a84a2-dfae-4ade-b7ed-8dc2dd935d8b",
+      "englishName": "Annam Prinia",
+      "scientificName": "Prinia rocki",
+      "family": "Cisticolidae",
+      "genus": "Prinia",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 1,
+      "correctTop1": 1,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "group-only-no-pair-separation",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Dull brown prinia, sturdy pointed bill, long graduated tail, subtle upperpart streaks and pale underparts."
+        }
+      ],
+      "identificationTipDraft": "Historical split; available sources do not establish a reliable visual separator from Brown.",
+      "sourceUrls": [
+        "https://wanee.asia/annam-prinia-top-2-locations/"
+      ]
+    },
+    {
+      "speciesId": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "englishName": "Asian Barred Owlet",
+      "scientificName": "Glaucidium cuculoides",
+      "family": "Strigidae",
+      "genus": "Glaucidium",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 3,
+      "correctTop1": 3,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult front or side",
+          "text": "Round-headed brown owl, densely barred crown and upperparts, barred upper breast, pale lower underparts with dark longitudinal streaking."
+        },
+        {
+          "scope": "adult rear",
+          "text": "Round-headed brown owl, fine pale horizontal barring across crown and back, barred wings and tail."
+        }
+      ],
+      "identificationTipDraft": "Rear view is less reliable; pattern and proportions vary.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Asian_Barred_Owlet"
+      ]
+    },
+    {
+      "speciesId": "c178c6be-b1a9-4d81-a2e4-6c0e40c770d7",
+      "englishName": "Asian Green Bee-eater",
+      "scientificName": "Merops orientalis",
+      "family": "Meropidae",
+      "genus": "Merops",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 4,
+      "correctTop1": 3,
+      "errors": 1,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Slender green bee-eater, rusty crown, narrow black eye stripe and throat band, elongated central tail feathers, slender curved black bill."
+        }
+      ],
+      "identificationTipDraft": "Tail streamers may be worn or absent in young birds.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Asian_Green_Bee-eater"
+      ]
+    },
+    {
+      "speciesId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "englishName": "Banded Kingfisher",
+      "scientificName": "Lacedo pulchella",
+      "family": "Alcedinidae",
+      "genus": "Lacedo",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 21,
+      "correctTop1": 18,
+      "errors": 3,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Large-headed kingfisher, pointed red bill, blue crest, chestnut face, white throat, buff breast, blue and black transverse wing and tail bars."
+        },
+        {
+          "scope": "adult female",
+          "text": "Large-headed kingfisher, pointed red bill, rufous and black barred crown and back, pale breast with dark bars, barred tail."
+        }
+      ],
+      "identificationTipDraft": "Both sexes have banding but very different colours.",
+      "sourceUrls": [
+        "https://vietnamwildlife.org/2024/04/04/sa-van-banded-kingfisher/"
+      ]
+    },
+    {
+      "speciesId": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "englishName": "Bar-bellied Pitta",
+      "scientificName": "Hydrornis elliotii",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 12,
+      "correctTop1": 10,
+      "errors": 2,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Compact short-tailed pitta, green crown and back, black face mask, yellow breast and flanks crossed by narrow dark bars, blue tail."
+        },
+        {
+          "scope": "adult female",
+          "text": "Compact short-tailed pitta, buff-brown head and breast, dark face with pale streaks, green back, yellow central belly."
+        }
+      ],
+      "identificationTipDraft": "Barring and head pattern matter more than overall colour.",
+      "sourceUrls": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=42"
+      ]
+    },
+    {
+      "speciesId": "dac458cd-899d-4228-980e-b8740ca49966",
+      "englishName": "Black-backed Dwarf-Kingfisher",
+      "scientificName": "Ceyx erithaca",
+      "family": "Alcedinidae",
+      "genus": "Ceyx",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 11,
+      "correctTop1": 11,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Tiny kingfisher, long red bill and very short tail, pink-purple rump, dark blue-black wings, bright orange underparts."
+        }
+      ],
+      "identificationTipDraft": "Rump is often hidden.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0200/028400"
+      ]
+    },
+    {
+      "speciesId": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "englishName": "Black-headed Parrotbill",
+      "scientificName": "Paradoxornis margaritae",
+      "family": "Paradoxornithidae",
+      "genus": "Paradoxornis",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 4,
+      "correctTop1": 3,
+      "errors": 1,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Deep orange-yellow bill, contrasting black and grey head, whitish eye ring and facial markings, rufous-brown back, pale buff-white underparts."
+        }
+      ],
+      "identificationTipDraft": "Use bill depth and facial pattern together; historical split is not a new mapping decision.",
+      "sourceUrls": [
+        "https://birdforum.net/opus/Black-headed_Parrotbill",
+        "https://avianevonus.com/wp-content/uploads/2020/02/ng-et-al.-2019.-first-nest-description-and-altitudinal-range-extension-of-the-south-indochinese-endemic-black-headed-parrotbill-psittiparus-margaritae.pdf#page=1"
+      ]
+    },
+    {
+      "speciesId": "c212fa25-6f72-44df-bc6d-c701fb40a808",
+      "englishName": "Black-naped Monarch",
+      "scientificName": "Hypothymis azurea",
+      "family": "Monarchidae",
+      "genus": "Hypothymis",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender blue monarch flycatcher, rounded head, small black nape patch, narrow black throat band, pale lower belly, moderate tail."
+        },
+        {
+          "scope": "adult female",
+          "text": "Monarch flycatcher with subdued blue head, grey-brown back and wings, pale belly and slender tail."
+        }
+      ],
+      "identificationTipDraft": "Female lacks male's strong black markings.",
+      "sourceUrls": [
+        "https://www.npcil.nic.in/WriteReadData/CMS/201712250515294735715Birds_of_Kaiga.pdf#page=189"
+      ]
+    },
+    {
+      "speciesId": "e12de59d-b85f-490f-b2bc-c1267e0e6667",
+      "englishName": "Black-throated Sunbird",
+      "scientificName": "Aethopyga saturata",
+      "family": "Nectariniidae",
+      "genus": "Aethopyga",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 5,
+      "correctTop1": 3,
+      "errors": 2,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender downcurved bill, metallic purple-blue crown, dark throat, maroon-brown mantle, pale yellow belly, elongated central tail feathers."
+        },
+        {
+          "scope": "adult female",
+          "text": "Small olive sunbird with slender curved bill, plain olive upperparts, subdued underparts and dark tail."
+        }
+      ],
+      "identificationTipDraft": "Female plumage is not reliably separated from other sunbirds by this draft.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Black-throated_Sunbird",
+        "https://patricklepetit.jalbum.net/_FAUNA%20OF%20THAILAND/LIBRARY/Birds_of_Thailand-1.pdf#page=132"
+      ]
+    },
+    {
+      "speciesId": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "englishName": "Blue Pitta",
+      "scientificName": "Hydrornis cyaneus",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 22,
+      "correctTop1": 20,
+      "errors": 2,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Compact short-tailed pitta, blue back, orange hindcrown, dark eye stripe and moustache, pale underparts marked with dark spots."
+        },
+        {
+          "scope": "adult female",
+          "text": "Compact short-tailed pitta, dull olive upperparts, blue tail, dark facial stripes, pale spotted underparts, subdued orange nape."
+        }
+      ],
+      "identificationTipDraft": "Female differs substantially; do not rely on blue alone.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Blue_Pitta"
+      ]
+    },
+    {
+      "speciesId": "664ff82e-2c89-4ed4-8bc0-4a5925469cb2",
+      "englishName": "Blyth's Paradise-Flycatcher",
+      "scientificName": "Terpsiphone affinis",
+      "family": "Monarchidae",
+      "genus": "Terpsiphone",
+      "representation": "generated_canonical",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 7,
+      "correctTop1": 1,
+      "errors": 6,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "group-only-no-pair-separation",
+      "variants": [
+        {
+          "scope": "adult male rufous morph",
+          "text": "Slender monarch flycatcher, glossy dark crested head, blue eye ring, rufous back and tail, pale lower underparts, long central tail streamers."
+        },
+        {
+          "scope": "adult male white morph",
+          "text": "Slender monarch flycatcher, glossy dark crested head, blue eye ring, white body and elongated white central tail feathers."
+        },
+        {
+          "scope": "female or short-tailed plumage",
+          "text": "Slender monarch flycatcher, dark crested head, rufous wings and tail, greyish breast, pale belly."
+        }
+      ],
+      "identificationTipDraft": "Shared appearance with Amur; no photo-only override between these taxa.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Blyth%27s_Paradise-Flycatcher"
+      ]
+    },
+    {
+      "speciesId": "074f760a-c790-4992-b282-951a8223d250",
+      "englishName": "Brown Prinia",
+      "scientificName": "Prinia polychroa",
+      "family": "Cisticolidae",
+      "genus": "Prinia",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 1,
+      "correctTop1": 0,
+      "errors": 1,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "group-only-no-pair-separation",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Brown prinia, sturdy pointed bill and long graduated tail."
+        }
+      ],
+      "identificationTipDraft": "Available source does not establish a reliable visual separator from Annam; keep pair unresolved.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Brown_Prinia"
+      ]
+    },
+    {
+      "speciesId": "d76b0232-41aa-499e-979f-12b61bbf271e",
+      "englishName": "Brown-streaked Flycatcher",
+      "scientificName": "Muscicapa williamsoni",
+      "family": "Muscicapidae",
+      "genus": "Muscicapa",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Small brown flycatcher, pointed bill with pale lower mandible, diffuse brown streaks over pale breast and flanks, whitish belly."
+        }
+      ],
+      "identificationTipDraft": "Diffuse streaks can disappear in poor light.",
+      "sourceUrls": [
+        "https://www.fuwen.net/index.php/home/wildlife-singapore/forest-birds/flycatcher/brown-streaked-flycatcher"
+      ]
+    },
+    {
+      "speciesId": "fa5d8986-3f83-48a0-b914-01d26e3360c9",
+      "englishName": "Chestnut-headed Bee-eater",
+      "scientificName": "Merops leschenaulti",
+      "family": "Meropidae",
+      "genus": "Merops",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Slender green bee-eater, chestnut crown and nape, yellow throat bordered by chestnut and black bands, blue rump, dark curved bill."
+        }
+      ],
+      "identificationTipDraft": "Compare extent of chestnut and throat pattern; tail length is age-sensitive.",
+      "sourceUrls": [
+        "https://projectnoah.org/spottings/chestnut-headed-bee-eater-8"
+      ]
+    },
+    {
+      "speciesId": "e8c13617-73fb-4037-a3e5-d926abb5a400",
+      "englishName": "Chestnut-headed Partridge",
+      "scientificName": "Arborophila cambodiana",
+      "family": "Phasianidae",
+      "genus": "Arborophila",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 8,
+      "correctTop1": 4,
+      "errors": 4,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Round-bodied short-tailed partridge, rich chestnut head and breast, bold black and white scalloped flank feathers."
+        }
+      ],
+      "identificationTipDraft": "Use head plus flank pattern rather than brown plumage alone.",
+      "sourceUrls": [
+        "https://api.pageplace.de/preview/DT0400.9781472932822_A26856228/preview-9781472932822_A26856228.pdf#page=15"
+      ]
+    },
+    {
+      "speciesId": "70d0349d-3e46-46f5-9b41-72731f2f5fcc",
+      "englishName": "Collared Falconet",
+      "scientificName": "Microhierax caerulescens",
+      "family": "Falconidae",
+      "genus": "Microhierax",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 1,
+      "correctTop1": 0,
+      "errors": 1,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Tiny compact hooked-billed raptor, dark crown and mask, white hindneck collar, white throat and rusty lower belly, square-ended dark tail."
+        }
+      ],
+      "identificationTipDraft": "Check collar and dark facial mask.",
+      "sourceUrls": [
+        "https://www.natureclubsurat.org/wp-content/uploads/Birds-of-Indian-Subcontinent.pdf#page=98"
+      ]
+    },
+    {
+      "speciesId": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "englishName": "Collared Owlet",
+      "scientificName": "Taenioptynx brodiei",
+      "family": "Strigidae",
+      "genus": "Taenioptynx",
+      "representation": "generated_canonical",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 6,
+      "correctTop1": 0,
+      "errors": 6,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult front or side",
+          "text": "Tiny round-headed owl, pale crown spots, barred back and tail, white lower breast and belly, dark spots along flanks."
+        },
+        {
+          "scope": "adult rear",
+          "text": "Tiny round-headed owl, two contrasting false eye patches on hindneck, barred brown back and wings, barred short tail."
+        }
+      ],
+      "identificationTipDraft": "False eye-spots are visible only from the back.",
+      "sourceUrls": [
+        "https://birdforum.net/opus/Collared_Owlet"
+      ]
+    },
+    {
+      "speciesId": "eb15e9ef-f89d-4e5b-8d61-e1beb8b1c454",
+      "englishName": "Crimson Sunbird",
+      "scientificName": "Aethopyga siparaja",
+      "family": "Nectariniidae",
+      "genus": "Aethopyga",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender curved bill, crimson throat and upper breast, crimson upperparts, metallic dark blue crown and tail, dark grey lower underparts."
+        },
+        {
+          "scope": "adult female",
+          "text": "Small sunbird, slender curved bill, grey-olive upperparts, pale yellowish underparts, dark eyes."
+        }
+      ],
+      "identificationTipDraft": "Female plumage overlaps other sunbirds.",
+      "sourceUrls": [
+        "https://www.nparks.gov.sg/publications-resources/articles/what-is-that-red-bird"
+      ]
+    },
+    {
+      "speciesId": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "englishName": "Eared Pitta",
+      "scientificName": "Hydrornis phayrei",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 3,
+      "correctTop1": 3,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Compact pitta, rufous-brown back, dark crown and face, pale black-edged crown tufts, pale throat and dark-spotted buff underparts."
+        },
+        {
+          "scope": "adult female",
+          "text": "Compact pitta, muted rufous-brown upperparts, short pale crown tufts, dark face, buff underparts with prominent dark spots."
+        }
+      ],
+      "identificationTipDraft": "Ear-like feathers can be flattened or obscured.",
+      "sourceUrls": [
+        "https://birdforum.net/opus/Eared_Pitta"
+      ]
+    },
+    {
+      "speciesId": "d75a1dfb-ec1f-4bc0-a866-cffc364300eb",
+      "englishName": "Eastern Marsh Harrier",
+      "scientificName": "Circus spilonotus",
+      "family": "Accipitridae",
+      "genus": "Circus",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 5,
+      "correctTop1": 4,
+      "errors": 1,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Long-winged hooked-billed raptor, whitish head and breast streaked dark, blackish mantle, pale belly, grey tail and black outer wing tips."
+        }
+      ],
+      "identificationTipDraft": "Adult male only; female and juvenile prompts require separate source review.",
+      "sourceUrls": [
+        "https://malaysianbird.report/wp-content/uploads/13-Harrier-Identification-Malaysian-Bird-Report-June-2024.pdf#page=4"
+      ]
+    },
+    {
+      "speciesId": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "englishName": "Fairy Pitta",
+      "scientificName": "Pitta nympha",
+      "family": "Pittidae",
+      "genus": "Pitta",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 12,
+      "correctTop1": 12,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Compact short-tailed pitta, chestnut crown with dark centre, broad pale eyebrow, black face stripe, green back, blue wing patch, pale belly and red vent."
+        }
+      ],
+      "identificationTipDraft": "Vent and wing patch may be hidden.",
+      "sourceUrls": [
+        "https://ksdae.menlhk.go.id/assets/publikasi/BUKU_PANDUAN_IDENTIFIKASI_BURUNG_DILINDUNG.pdf#page=132"
+      ]
+    },
+    {
+      "speciesId": "4c302cc1-b85a-4aae-868d-8824a2cdc5e6",
+      "englishName": "Gray-chinned Minivet",
+      "scientificName": "Pericrocotus solaris",
+      "family": "Campephagidae",
+      "genus": "Pericrocotus",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender long-tailed minivet, grey cheeks and throat, dark wings with red wing bar, flame-red breast, belly and rump."
+        },
+        {
+          "scope": "adult female",
+          "text": "Slender long-tailed minivet, grey crown, pale throat, olive mantle, yellow underparts and rump, broad yellow wing bar."
+        }
+      ],
+      "identificationTipDraft": "Regional crown tone varies.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0230/030700"
+      ]
+    },
+    {
+      "speciesId": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "englishName": "Gray-headed Woodpecker",
+      "scientificName": "Picus canus",
+      "family": "Picidae",
+      "genus": "Picus",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 7,
+      "correctTop1": 4,
+      "errors": 3,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Green woodpecker, grey face and neck, small red forecrown, dark moustache stripe, relatively plain grey-green underparts."
+        },
+        {
+          "scope": "adult female",
+          "text": "Green woodpecker, grey head and neck, dark moustache stripe, plain grey-green underparts and dark wing feathers."
+        }
+      ],
+      "identificationTipDraft": "Regional head colour varies.",
+      "sourceUrls": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ]
+    },
+    {
+      "speciesId": "9a83e219-8d32-4c0c-a635-273e43444bf8",
+      "englishName": "Japanese Sparrowhawk",
+      "scientificName": "Tachyspiza gularis",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Small hooked-billed hawk, dark grey upperparts, pale throat, reddish wash and pale barring below, red iris, narrow dark tail bands."
+        },
+        {
+          "scope": "adult female",
+          "text": "Small hooked-billed hawk, grey-brown upperparts, narrow central throat stripe, grey-brown barring on pale breast and belly, yellow iris."
+        }
+      ],
+      "identificationTipDraft": "Tail proportions and bars are view-dependent; juvenile not covered.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0180/025400"
+      ]
+    },
+    {
+      "speciesId": "4e83030a-b4c5-42e2-84e8-06a604cd0a67",
+      "englishName": "Lesser Shortwing",
+      "scientificName": "Brachypteryx leucophris",
+      "family": "Muscicapidae",
+      "genus": "Brachypteryx",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 2,
+      "correctTop1": 1,
+      "errors": 1,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Small compact brown forest bird, short pale eyebrow, very short wings and tail, pale belly, coloured breast and flanks, long pinkish legs."
+        }
+      ],
+      "identificationTipDraft": "Breast and upperparts vary geographically; verify local race.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Lesser_Shortwing",
+        "https://avifauna.hkbws.org.hk/species/0400/048900"
+      ]
+    },
+    {
+      "speciesId": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "englishName": "Lesser Yellownape",
+      "scientificName": "Picus chlorolophus",
+      "family": "Picidae",
+      "genus": "Picus",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Green woodpecker, bright yellow nape crest, red facial stripes, rusty wing panel, pale barred underparts."
+        },
+        {
+          "scope": "adult female",
+          "text": "Green woodpecker, yellow nape crest, rusty wing panel, pale bars on underparts and flight feathers."
+        }
+      ],
+      "identificationTipDraft": "Red facial marks differ by sex.",
+      "sourceUrls": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ]
+    },
+    {
+      "speciesId": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "englishName": "Malaysian Plover",
+      "scientificName": "Anarhynchus peronii",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 6,
+      "correctTop1": 3,
+      "errors": 3,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Little round-bodied plover, short bill, mottled sandy-brown upperparts, white neck ring, dark neck collar and long lateral breast patches, pale legs."
+        },
+        {
+          "scope": "adult female",
+          "text": "Little round-bodied plover, short bill, mottled sandy-brown upperparts, white collar, orange-brown neck and elongated breast patches, pale legs."
+        }
+      ],
+      "identificationTipDraft": "Compare feather pattern, collar and body proportions together.",
+      "sourceUrls": [
+        "https://shorebirds.my/birds/malaysian-plover/"
+      ]
+    },
+    {
+      "speciesId": "285e31ed-e011-496f-9758-715fd800f17b",
+      "englishName": "Orange-necked Partridge",
+      "scientificName": "Arborophila davidi",
+      "family": "Phasianidae",
+      "genus": "Arborophila",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Round-bodied short-tailed partridge, black and white face, black throat collar, orange neck patch, grey underside, black-patterned flanks."
+        }
+      ],
+      "identificationTipDraft": "Neck patch may be obscured.",
+      "sourceUrls": [
+        "https://www.birdforum.net/opus/Orange-necked_Partridge"
+      ]
+    },
+    {
+      "speciesId": "00ee7bc3-bc6b-45ce-8215-4b64b9e1ced7",
+      "englishName": "Red Avadavat",
+      "scientificName": "Amandava amandava",
+      "family": "Estrildidae",
+      "genus": "Amandava",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male breeding",
+          "text": "Small finch, thick conical red bill, red plumage with white wing and flank spots, dark wings and tail."
+        },
+        {
+          "scope": "adult female or nonbreeding",
+          "text": "Small finch, short thick red bill, brown-grey upperparts, buff underparts, red rump and dark tail."
+        }
+      ],
+      "identificationTipDraft": "Female and nonbreeding plumages are less red.",
+      "sourceUrls": [
+        "https://www.allaboutbirds.org/guide/Red_Avadavat/id"
+      ]
+    },
+    {
+      "speciesId": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+      "englishName": "Ruddy Kingfisher",
+      "scientificName": "Halcyon coromanda",
+      "family": "Alcedinidae",
+      "genus": "Halcyon",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 2,
+      "correctTop1": 1,
+      "errors": 1,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Large-headed kingfisher, strong rose-red bill, rusty head, purplish rufous back and tail, bright blue rump, orange underparts."
+        }
+      ],
+      "identificationTipDraft": "Rump may be hidden; regional plumage varies.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0200/027900"
+      ]
+    },
+    {
+      "speciesId": "178349d4-88e3-477b-a837-f6c4ceb91c91",
+      "englishName": "Rufous-throated Fulvetta",
+      "scientificName": "Schoeniparus rufogularis",
+      "family": "Pellorneidae",
+      "genus": "Schoeniparus",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Small babbler, rufous crown with dark side stripes, pale eyebrow, dark cheek, rufous throat band, pale belly, small bill."
+        }
+      ],
+      "identificationTipDraft": "Inspect head stripes and throat instead of overall reddish colour.",
+      "sourceUrls": [
+        "https://birdforum.net/opus/Rufous-throated_Fulvetta"
+      ]
+    },
+    {
+      "speciesId": "a4987029-4ea5-473e-be34-38bf48c8230f",
+      "englishName": "Scaly-breasted Partridge",
+      "scientificName": "Tropicoperdix chloropus",
+      "family": "Phasianidae",
+      "genus": "Tropicoperdix",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Round-bodied short-tailed partridge, dark crown, pale patterned face, finely vermiculated brown upperparts, warm buff-orange belly."
+        }
+      ],
+      "identificationTipDraft": "Subspecies variation needs local review.",
+      "sourceUrls": [
+        "https://patricklepetit.jalbum.net/_FAUNA%20OF%20THAILAND/LIBRARY/Birds_of_Thailand-1.pdf#page=34"
+      ]
+    },
+    {
+      "speciesId": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "englishName": "Shikra",
+      "scientificName": "Tachyspiza badia",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "representation": "VERIFIED_SYNONYM",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 1,
+      "correctTop1": 0,
+      "errors": 1,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Small hooked-billed hawk, pale grey upperparts, fine rufous barring below, red iris, yellow cere and long tail with incomplete dark bars."
+        },
+        {
+          "scope": "adult female",
+          "text": "Small hooked-billed hawk, grey-brown upperparts, coarse rufous bars reaching abdomen, yellow iris, yellow cere and long barred tail."
+        }
+      ],
+      "identificationTipDraft": "Do not infer identity from occurrence alone; juvenile not covered.",
+      "sourceUrls": [
+        "https://stgeorgebirdfest.com/wp-content/uploads/2017/04/Accipiters.Thailand.ID_.2014.pdf#page=7"
+      ]
+    },
+    {
+      "speciesId": "d6e65d92-c491-41d2-8d14-8604e89975a2",
+      "englishName": "Short-eared Owl",
+      "scientificName": "Asio flammeus",
+      "family": "Strigidae",
+      "genus": "Asio",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Round-faced owl, dark patches surrounding yellow eyes, pale streaked breast, short ear tufts, broad rounded wings with dark wrist marks."
+        }
+      ],
+      "identificationTipDraft": "Wrist marks require an open wing view.",
+      "sourceUrls": [
+        "https://www.allaboutbirds.org/guide/Short-eared_Owl/id"
+      ]
+    },
+    {
+      "speciesId": "89d4b770-5ea1-448e-881f-24337e5584c9",
+      "englishName": "Small Minivet",
+      "scientificName": "Pericrocotus cinnamomeus",
+      "family": "Campephagidae",
+      "genus": "Pericrocotus",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 2,
+      "correctTop1": 1,
+      "errors": 1,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender minivet, slate-grey crown and back, dark throat, orange breast fading to pale lower belly, black wings with orange patches."
+        },
+        {
+          "scope": "adult female",
+          "text": "Slender minivet, pale grey head and upperparts, whitish throat, pale yellow underparts and yellow wing patches."
+        }
+      ],
+      "identificationTipDraft": "Female carotenes differ.",
+      "sourceUrls": [
+        "https://tfri.icfre.gov.in/bulletin_board/bulletin43.pdf#page=111"
+      ]
+    },
+    {
+      "speciesId": "bdf83bd2-f475-46a3-90f0-49913aeb93dd",
+      "englishName": "Stork-billed Kingfisher",
+      "scientificName": "Pelargopsis capensis",
+      "family": "Alcedinidae",
+      "genus": "Pelargopsis",
+      "representation": "published",
+      "primaryRole": "observed-error-target",
+      "evaluatedPhotos": 6,
+      "correctTop1": 5,
+      "errors": 1,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Large kingfisher, massive pointed red bill, brownish head, buff neck and underparts, blue-green back and wings, blue tail."
+        }
+      ],
+      "identificationTipDraft": "Bill proportions are particularly useful.",
+      "sourceUrls": [
+        "https://rsis.ramsar.org/RISapp/files/31454058/documents/IN2487_lit210902.pdf#page=170"
+      ]
+    },
+    {
+      "speciesId": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "englishName": "Streak-throated Woodpecker",
+      "scientificName": "Picus xanthopygaeus",
+      "family": "Picidae",
+      "genus": "Picus",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Green woodpecker, pale eye and eyebrow, red crown, pale throat and breast with dark streaks, yellow rump."
+        },
+        {
+          "scope": "adult female",
+          "text": "Green woodpecker, black crown, pale eye and eyebrow, pale streaked throat and breast, yellow rump."
+        }
+      ],
+      "identificationTipDraft": "Throat and breast streaking are important.",
+      "sourceUrls": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ]
+    },
+    {
+      "speciesId": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "englishName": "White-faced Plover",
+      "scientificName": "Anarhynchus dealbatus",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male breeding",
+          "text": "Pale sandy plover, extensive white face and lores, black forehead bar, rusty crown, broad white collar, short dark breast patches, pale pinkish legs."
+        },
+        {
+          "scope": "adult female or nonbreeding",
+          "text": "Pale sandy plover, extensive pale face, broad white neck collar, smooth pale upperparts, short lateral breast marks and pale legs."
+        }
+      ],
+      "identificationTipDraft": "Nonbreeding and juvenile birds need additional review.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0080/010900",
+        "https://singaporebirds.com/interactives/shorebirds/white-faced-plover"
+      ]
+    },
+    {
+      "speciesId": "4f00195c-4710-4e3a-8b36-b669c3f6be9e",
+      "englishName": "White-rumped Falcon",
+      "scientificName": "Neohierax insignis",
+      "family": "Falconidae",
+      "genus": "Neohierax",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Slender small hooked-billed raptor, grey head, streaked pale upper mantle, white rump and underparts, long dark tail."
+        },
+        {
+          "scope": "adult female",
+          "text": "Slender small hooked-billed raptor, chestnut crown, pale underparts, white rump, long dark tail."
+        }
+      ],
+      "identificationTipDraft": "Female crown differs; rump can be concealed.",
+      "sourceUrls": [
+        "https://wildlifeatrisk.org/wp-content/uploads/2019/01/books.P7.-Birds-of-Phu-Quoc.pdf#page=66"
+      ]
+    },
+    {
+      "speciesId": "63296677-e635-48bb-b452-deb8772c4efa",
+      "englishName": "White-tailed Robin",
+      "scientificName": "Myiomela leucura",
+      "family": "Muscicapidae",
+      "genus": "Myiomela",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 0,
+      "correctTop1": 0,
+      "errors": 0,
+      "v08DraftPresent": false,
+      "v08EncodedAtR155": false,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult male",
+          "text": "Dark blue robin, brighter blue forehead and shoulder, contrasting white patches at the tail base, slender bill."
+        },
+        {
+          "scope": "adult female",
+          "text": "Brown robin, pale brown underparts, contrasting white patches at tail base, slender bill."
+        }
+      ],
+      "identificationTipDraft": "Tail-base white may be concealed.",
+      "sourceUrls": [
+        "https://avifauna.hkbws.org.hk/species/0400/049500"
+      ]
+    },
+    {
+      "speciesId": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "englishName": "Yellow-eyed Babbler",
+      "scientificName": "Chrysomma sinense",
+      "family": "Paradoxornithidae",
+      "genus": "Chrysomma",
+      "representation": "published",
+      "primaryRole": "observed-competitor",
+      "evaluatedPhotos": 10,
+      "correctTop1": 10,
+      "errors": 0,
+      "v08DraftPresent": true,
+      "v08EncodedAtR155": true,
+      "reviewStatus": "source-informed-draft-owner-review-pending",
+      "allowAutomaticOverride": false,
+      "diagnosticProbePolicy": "research-compare-only",
+      "variants": [
+        {
+          "scope": "adult",
+          "text": "Short black bill, orange-yellow eye rim, white eyebrow and lores, cinnamon wings, pale buff underparts, long graduated tail."
+        }
+      ],
+      "identificationTipDraft": "Eye rim is less pronounced in young birds.",
+      "sourceUrls": [
+        "https://www.npcil.nic.in/WriteReadData/CMS/201712250515294735715Birds_of_Kaiga.pdf#page=131"
+      ]
+    }
+  ],
+  "confusionPairs": [
+    {
+      "targetId": "c178c6be-b1a9-4d81-a2e4-6c0e40c770d7",
+      "target": "Asian Green Bee-eater",
+      "competitorId": "fa5d8986-3f83-48a0-b914-01d26e3360c9",
+      "competitor": "Chestnut-headed Bee-eater",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "target": "Banded Kingfisher",
+      "competitorId": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+      "competitor": "Ruddy Kingfisher",
+      "primaryMisses": 2,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "target": "Banded Kingfisher",
+      "competitorId": "d76b0232-41aa-499e-979f-12b61bbf271e",
+      "competitor": "Brown-streaked Flycatcher",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "target": "Bar-bellied Pitta",
+      "competitorId": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "competitor": "Blue Pitta",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "target": "Bar-bellied Pitta",
+      "competitorId": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "competitor": "Fairy Pitta",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "target": "Black-headed Parrotbill",
+      "competitorId": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "competitor": "Yellow-eyed Babbler",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "e12de59d-b85f-490f-b2bc-c1267e0e6667",
+      "target": "Black-throated Sunbird",
+      "competitorId": "eb15e9ef-f89d-4e5b-8d61-e1beb8b1c454",
+      "competitor": "Crimson Sunbird",
+      "primaryMisses": 2,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "target": "Blue Pitta",
+      "competitorId": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "competitor": "Eared Pitta",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "target": "Blue Pitta",
+      "competitorId": "178349d4-88e3-477b-a837-f6c4ceb91c91",
+      "competitor": "Rufous-throated Fulvetta",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "664ff82e-2c89-4ed4-8bc0-4a5925469cb2",
+      "target": "Blyth's Paradise-Flycatcher",
+      "competitorId": "421704a9-a123-4370-bc6f-16aa12556b1a",
+      "competitor": "Amur Paradise-Flycatcher",
+      "primaryMisses": 5,
+      "policy": "no-photo-only-species-override"
+    },
+    {
+      "targetId": "664ff82e-2c89-4ed4-8bc0-4a5925469cb2",
+      "target": "Blyth's Paradise-Flycatcher",
+      "competitorId": "c212fa25-6f72-44df-bc6d-c701fb40a808",
+      "competitor": "Black-naped Monarch",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "074f760a-c790-4992-b282-951a8223d250",
+      "target": "Brown Prinia",
+      "competitorId": "134a84a2-dfae-4ade-b7ed-8dc2dd935d8b",
+      "competitor": "Annam Prinia",
+      "primaryMisses": 1,
+      "policy": "no-photo-only-species-override"
+    },
+    {
+      "targetId": "e8c13617-73fb-4037-a3e5-d926abb5a400",
+      "target": "Chestnut-headed Partridge",
+      "competitorId": "a4987029-4ea5-473e-be34-38bf48c8230f",
+      "competitor": "Scaly-breasted Partridge",
+      "primaryMisses": 2,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "e8c13617-73fb-4037-a3e5-d926abb5a400",
+      "target": "Chestnut-headed Partridge",
+      "competitorId": "285e31ed-e011-496f-9758-715fd800f17b",
+      "competitor": "Orange-necked Partridge",
+      "primaryMisses": 2,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "70d0349d-3e46-46f5-9b41-72731f2f5fcc",
+      "target": "Collared Falconet",
+      "competitorId": "4f00195c-4710-4e3a-8b36-b669c3f6be9e",
+      "competitor": "White-rumped Falcon",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "target": "Collared Owlet",
+      "competitorId": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "competitor": "Asian Barred Owlet",
+      "primaryMisses": 6,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "d75a1dfb-ec1f-4bc0-a866-cffc364300eb",
+      "target": "Eastern Marsh Harrier",
+      "competitorId": "d6e65d92-c491-41d2-8d14-8604e89975a2",
+      "competitor": "Short-eared Owl",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "target": "Gray-headed Woodpecker",
+      "competitorId": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "competitor": "Lesser Yellownape",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "target": "Gray-headed Woodpecker",
+      "competitorId": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "competitor": "Streak-throated Woodpecker",
+      "primaryMisses": 2,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+      "target": "Ruddy Kingfisher",
+      "competitorId": "dac458cd-899d-4228-980e-b8740ca49966",
+      "competitor": "Black-backed Dwarf-Kingfisher",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "4e83030a-b4c5-42e2-84e8-06a604cd0a67",
+      "target": "Lesser Shortwing",
+      "competitorId": "63296677-e635-48bb-b452-deb8772c4efa",
+      "competitor": "White-tailed Robin",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "target": "Malaysian Plover",
+      "competitorId": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "competitor": "White-faced Plover",
+      "primaryMisses": 3,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "target": "Shikra",
+      "competitorId": "9a83e219-8d32-4c0c-a635-273e43444bf8",
+      "competitor": "Japanese Sparrowhawk",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "89d4b770-5ea1-448e-881f-24337e5584c9",
+      "target": "Small Minivet",
+      "competitorId": "4c302cc1-b85a-4aae-868d-8824a2cdc5e6",
+      "competitor": "Gray-chinned Minivet",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    },
+    {
+      "targetId": "bdf83bd2-f475-46a3-90f0-49913aeb93dd",
+      "target": "Stork-billed Kingfisher",
+      "competitorId": "00ee7bc3-bc6b-45ce-8215-4b64b9e1ced7",
+      "competitor": "Red Avadavat",
+      "primaryMisses": 1,
+      "policy": "diagnostic-probe"
+    }
+  ]
+}

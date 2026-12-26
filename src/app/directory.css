@@ -49,3 +49,55 @@
 .species-link { color: inherit; text-decoration: none; }
 .species-link::after { content: ""; position: absolute; inset: 0; }
 .species-link:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+
+.directory .filters { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+.taxon-picker { position: relative; min-width: 0; grid-column: 1 / -1; }
+.taxon-picker summary { padding-block: .6rem; }
+.taxon-options {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  padding: var(--xs);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  max-height: min(23rem,55vh);
+  overflow: auto;
+}
+.taxon-options input { width: 100%; cursor: text; }
+.taxon-options button {
+  width: 100%; display: block; text-align: left; padding: var(--sm);
+  min-height: 44px; background: none; border: 0; color: inherit; font: inherit;
+  font-size: var(--small); cursor: pointer;
+}
+.taxon-options button:hover, .taxon-options [aria-pressed=true] { background: var(--quiet); }
+.taxon-links { grid-column: 2; font-size: var(--label); }
+.taxon-link {
+  display: block; position: relative; color: var(--ink); text-underline-offset: .2em;
+  padding-block: var(--xs); min-height: 30px;
+}
+.taxon-link small { display: block; color: var(--muted); }
+.directory .birds .thumbnail { grid-row: 1 / 4; }
+.detail-layout { display: grid; gap: var(--xl); align-items: start; grid-template-columns: minmax(0,1fr); }
+.related h3 { margin: var(--lg) 0 var(--sm); font-size: var(--body); }
+.related .birds li { grid-template-columns: 3.75rem minmax(0,1fr); gap: var(--sm); }
+.related .birds .thumbnail { grid-row: auto; }
+.related .badge { margin-top: var(--xs); }
+.related > a { margin-top: var(--md); }
+@media (min-width: 44rem) {
+  .directory .filters { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .taxon-picker { grid-column: span 3; }
+  .filters select { grid-column: span 2; }
+  .directory .birds .thumbnail, .taxon-links { grid-area: auto; }
+  .directory > .birds li { grid-template-columns: 4rem minmax(0,1fr) 27% 20%; }
+}
+@media (min-width: 56rem) {
+  .detail-layout { grid-template-columns: minmax(0,2fr) minmax(17rem,1fr); }
+  .detail-layout .species-detail {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "identity" "gallery" "facts";
+    grid-template-rows: auto;
+  }
+  .related { border-left: 1px solid var(--line); padding-left: var(--lg); }
+}

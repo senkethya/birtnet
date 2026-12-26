@@ -1,0 +1,267 @@
+{
+  "version": "R17.0",
+  "profiles": [
+    {
+      "id": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "birdType": "woodpecker",
+      "characteristics": [
+        "plain grey-green underparts"
+      ],
+      "review": "approved for research",
+      "version": "R16.7A",
+      "source": [
+        "https://victoriancollections.net.au/items/6124a30ead4f44171eee18da"
+      ],
+      "text": "an image of a woodpecker with plain grey-green underparts.",
+      "tokens": 15,
+      "row": 8,
+      "sha256": "986a27419cefaf24a5aade4420849c19fba23edb52b7d4dfd9be4ab987032382"
+    },
+    {
+      "id": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+      "birdType": "woodpecker",
+      "characteristics": [
+        "a streaked throat"
+      ],
+      "review": "approved for research",
+      "version": "R16.7A",
+      "source": [
+        "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V15.pdf#page=56"
+      ],
+      "text": "an image of a woodpecker with a streaked throat.",
+      "tokens": 13,
+      "row": 17,
+      "sha256": "78d07993a05fee4aa4910875845ebc3b543749e13957f446c71765e59dec6454"
+    },
+    {
+      "id": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+      "birdType": "woodpecker",
+      "characteristics": [
+        "white-barred underparts"
+      ],
+      "review": "approved for research",
+      "version": "R16.7A",
+      "source": [
+        "https://dfe.gov.in/uploads/documents/chidiya-the-flight-of-colors-publication-01-07-2023.pdf#page=124"
+      ],
+      "text": "an image of a woodpecker with white-barred underparts.",
+      "tokens": 14,
+      "row": 26,
+      "sha256": "182760e8ba3b106cd3d1f9f8b8d4728cb90828a7fd16033cea7e24ecf0897af3"
+    },
+    {
+      "id": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "birdType": "owlet",
+      "characteristics": [
+        "pale crown spots"
+      ],
+      "review": "approved for research",
+      "version": "R16.7B",
+      "source": [
+        "https://www.owlpages.com/owls/species.php?s=1880"
+      ],
+      "text": "an image of an owlet with pale crown spots.",
+      "tokens": 13,
+      "row": 8,
+      "sha256": "4771be257623779de1f184cdbae73e31acdd211399f661ba351454217744893b"
+    },
+    {
+      "id": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "birdType": "owlet",
+      "characteristics": [
+        "a barred brown breast"
+      ],
+      "review": "approved for research",
+      "version": "R16.7B",
+      "source": [
+        "https://www.owlpages.com/owls/species.php?s=2130"
+      ],
+      "text": "an image of an owlet with a barred brown breast.",
+      "tokens": 14,
+      "row": 17,
+      "sha256": "61602ea87e68129e81bc0410f9234e2acefee1c4ed33f08c5f9921a93eb3ef26"
+    },
+    {
+      "id": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "birdType": "owlet",
+      "characteristics": [
+        "white-spotted brown wings"
+      ],
+      "review": "approved for research",
+      "version": "R16.7B",
+      "source": [
+        "https://www.owlpages.com/owls/species.php?s=3000"
+      ],
+      "text": "an image of an owlet with white-spotted brown wings.",
+      "tokens": 15,
+      "row": 26,
+      "sha256": "9ca2b4e1efa8d01c1f1a533564ae541d21a5c4e745e16eb80cf38f79440790d3"
+    },
+    {
+      "id": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "birdType": "pitta",
+      "characteristics": [
+        "finely spotted pale underparts"
+      ],
+      "review": "approved for research",
+      "version": "R16.7C-2",
+      "source": [
+        "R16.7C-2 owner-approved"
+      ],
+      "text": "an image of a pitta with finely spotted pale underparts.",
+      "tokens": 15,
+      "row": 8,
+      "sha256": "6180b083e0fdaeaad0956dfd2534b38a537f3702b5f1b0c5efe73612495f6812"
+    },
+    {
+      "id": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+      "birdType": "pitta",
+      "characteristics": [
+        "a chestnut crown",
+        "restricted blue wing patch"
+      ],
+      "review": "approved for research",
+      "version": "R16.7C-2",
+      "source": [
+        "R16.7C-2 owner-approved"
+      ],
+      "text": "an image of a pitta with a chestnut crown and restricted blue wing patch.",
+      "tokens": 18,
+      "row": 17,
+      "sha256": "f22e735b701a4f28038652473da147a14dca1e8d2ca8c9bfc478b4fb3118e96a"
+    },
+    {
+      "id": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "birdType": "pitta",
+      "characteristics": [
+        "pale crown tufts"
+      ],
+      "review": "approved for research",
+      "version": "R16.7C-2",
+      "source": [
+        "https://birdforum.net/opus/Eared_Pitta"
+      ],
+      "text": "an image of a pitta with pale crown tufts.",
+      "tokens": 14,
+      "row": 26,
+      "sha256": "2f7072e8956a0aa8c6242bb74f0e5ffe6fdd6d507119533c14336a05fbebfe95"
+    },
+    {
+      "id": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "birdType": "pitta",
+      "characteristics": [
+        "barred yellowish underparts"
+      ],
+      "review": "approved for research",
+      "version": "R16.7D",
+      "source": [
+        "https://www.birdforum.net/opus/Bar-bellied_Pitta"
+      ],
+      "text": "an image of a pitta with barred yellowish underparts.",
+      "tokens": 15,
+      "row": 8,
+      "sha256": "00c2f5b2a07f7bc5cdae1890ce6d00bfb4c19c4457d0d025946741db192df18b"
+    },
+    {
+      "id": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "birdType": "plover",
+      "characteristics": [
+        "mottled sandy-brown upperparts",
+        "long lateral breast patches"
+      ],
+      "review": "approved for research",
+      "version": "R16.7E",
+      "source": [
+        "R16.7E owner-approved"
+      ],
+      "text": "an image of a plover with mottled sandy-brown upperparts and long lateral breast patches.",
+      "tokens": 22,
+      "row": 8,
+      "sha256": "655571838e7f33a3eaf8a2913596efb5cafd04588106ecc7821b3cb5f9450e76"
+    },
+    {
+      "id": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "birdType": "plover",
+      "characteristics": [
+        "white lores",
+        "short lateral breast patches"
+      ],
+      "review": "approved for research",
+      "version": "R16.7E",
+      "source": [
+        "R16.7E owner-approved"
+      ],
+      "text": "an image of a plover with white lores and short lateral breast patches.",
+      "tokens": 17,
+      "row": 17,
+      "sha256": "6e7230a818ce502e2df7ae962fc04e13ecdb142eb40f0d9a84992b025ba0c317"
+    },
+    {
+      "id": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "birdType": "plover",
+      "characteristics": [
+        "plain pale-brown upperparts",
+        "a fine pointed bill"
+      ],
+      "review": "approved for research",
+      "version": "R16.7E",
+      "source": [
+        "R16.7E owner-approved"
+      ],
+      "text": "an image of a plover with plain pale-brown upperparts and a fine pointed bill.",
+      "tokens": 21,
+      "row": 26,
+      "sha256": "42df31c0fb49e4de985e3abdf7732d41d2c34381aa2e3aaae98b1bb6a2b45c68"
+    },
+    {
+      "id": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "birdType": "parrotbill",
+      "characteristics": [
+        "a deep yellowish bill"
+      ],
+      "review": "approved for research",
+      "version": "R16.7F-3",
+      "source": [
+        "R16.7F-3 owner selection"
+      ],
+      "text": "an image of a parrotbill with a deep yellowish bill.",
+      "tokens": 17,
+      "row": 8,
+      "sha256": "82f94ecbf06e58c5b0596974c5bc4c6f35e1078a491a2f839add2d0a69f267ef"
+    },
+    {
+      "id": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "birdType": "babbler",
+      "characteristics": [
+        "a broad orange eye-ring",
+        "a short black bill"
+      ],
+      "review": "approved for research",
+      "version": "R16.7F",
+      "source": [
+        "https://birdforum.net/opus/Yellow-eyed_Babbler"
+      ],
+      "text": "an image of a babbler with a broad orange eye-ring and a short black bill.",
+      "tokens": 21,
+      "row": 19,
+      "sha256": "0cd62905121ade746ac2a84ddc822620c78df8637831fb69cdfc122ed182846e"
+    },
+    {
+      "id": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "birdType": "shrike-babbler",
+      "characteristics": [
+        "a broad white eyebrow",
+        "a grey mantle"
+      ],
+      "review": "approved for research",
+      "version": "R16.7F",
+      "source": [
+        "https://www.birdforum.net/opus/Pteruthius_aeralatus"
+      ],
+      "text": "an image of a shrike-babbler with a broad white eyebrow and a grey mantle.",
+      "tokens": 21,
+      "row": 30,
+      "sha256": "c7cacc7dc9ca14e7a951c2a5c185d002eaab87835a9bcbf51add27d5536665c7"
+    }
+  ]
+}

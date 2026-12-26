@@ -7,6 +7,8 @@ const files = {
   'dataset.json': 'data/master/manifest.json',
   'embeddings.json': embeddings + '/manifest.json',
   'text.f32': embeddings + '/text.f32',
+  'official.json': outputs + '/r15.5/baseline.json',
+  'official.f32': outputs + '/r15.5/baseline.f32',
   'encoder.onnx': outputs + '/beta-01e-int8/bioclip2-image-int8.onnx',
 }
 

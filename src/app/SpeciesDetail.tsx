@@ -1,19 +1,23 @@
+import { relatives, type Taxonomy } from '../modules/bird/taxonomy'
+import { Related, TaxonLink } from './Taxonomy'
 import type { Bird } from '../modules/bird/catalogue'
 import { BirdNames } from '../shared/BirdNames'
 import type { Copy } from './Directory'
 import { PhotoGallery } from './PhotoGallery'
 import './detail.css'
 
-interface Props { fromResults?: boolean, bird?: Bird, language: 'en' | 'km', t: Copy }
+interface Props { index?: Taxonomy, search?: string, fromResults?: boolean, bird?: Bird, language: 'en' | 'km', t: Copy }
 
-export function SpeciesDetail({ bird, language, t, fromResults }: Props) {
-  const back = <a className="back" href={fromResults ? '#identify' : '#directory'}>← {fromResults ? t.backResults : t.back}</a>
+export function SpeciesDetail({ index, search = "", bird, language, t, fromResults }: Props) {
+  const back = <a className="back" href={fromResults ? '#identify' : '#directory' + search}>← {fromResults ? t.backResults : t.back}</a>
   if (!bird) return <>{back}<h1>{t.missingBird}</h1></>
   const descriptionLanguage = bird.overview[language] ? language : bird.overview.en ? 'en' : 'km'
   const description = bird.overview[descriptionLanguage]
+  const data = index && relatives(bird,index)
   const potential = bird.occurrence === 'POTENTIAL'
   return <>
     {back}
+    <div className="detail-layout">
     <article className="species-detail">
       <div className="identity">
         <BirdNames bird={bird} heading />
@@ -26,7 +30,8 @@ export function SpeciesDetail({ bird, language, t, fromResults }: Props) {
       <div className="facts">
         <dl>
           <dt>{t.orderLabel}</dt><dd lang="la">{bird.order}</dd>
-          <dt>{t.familyLabel}</dt><dd lang="la">{bird.family}</dd>
+          <dt>{t.familyLabel}</dt><dd>{data ? <TaxonLink group={data.family} level="family" t={t} detailed /> : bird.family}</dd>
+          {data && <><dt>{t.genusLabel}</dt><dd><TaxonLink group={data.genus} level="genus" t={t} detailed /></dd></>}
           {!!bird.khmerAlternatives?.length && <>
             <dt>{t.alsoKnown}</dt><dd lang="km">{bird.khmerAlternatives.join(' · ')}</dd>
           </>}
@@ -45,5 +50,7 @@ export function SpeciesDetail({ bird, language, t, fromResults }: Props) {
         </p> : <p>{t.noOverview}</p>}
       </div>
     </article>
+    {data && <Related data={data} t={t} search={search} />}
+    </div>
   </>
 }

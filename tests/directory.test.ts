@@ -19,7 +19,7 @@ describe('directory catalogue', () => {
     expect(birds.filter(bird => bird.khmerAlternatives?.length)).toHaveLength(36)
     expect(findBirds(birds, { ...initialFilters, occurrence: 'RECORDED' })).toHaveLength(658)
     expect(findBirds(birds, { ...initialFilters, occurrence: 'POTENTIAL' })).toHaveLength(53)
-    expect(findBirds(birds, { ...initialFilters, family: 'Anatidae' })).toHaveLength(13)
+    expect(findBirds(birds, { ...initialFilters, family: master.families.find(f => f.scientificName === 'Anatidae')!.id })).toHaveLength(13)
   })
 
   test('searches normalized English, scientific and historical names', () => {
@@ -70,7 +70,7 @@ describe('directory catalogue', () => {
 
   test('combines photo, family and occurrence filters and sorts without mutating rows', () => {
     const sample = [{ ...birds[0], thumbnail: 'example.webp' }, ...birds.slice(1)]
-    expect(findBirds(sample, { ...initialFilters, family: 'Anatidae', photos: 'with',
+    expect(findBirds(sample, { ...initialFilters, family: master.families.find(f => f.scientificName === 'Anatidae')!.id, photos: 'with',
       occurrence: 'RECORDED' })).toEqual([sample[0]])
     expect(findBirds(sample, { ...initialFilters, photos: 'without' })).toHaveLength(710)
     const sorted = findBirds(sample, { ...initialFilters, sort: 'alphabetical' })

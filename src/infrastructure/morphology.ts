@@ -8,7 +8,7 @@ export type Variant = typeof variants[number]
 export const groups = ['head', 'upper', 'under', 'tail', 'overall'] as const
 type Region = typeof groups[number]
 interface Row {
-  atoms: { prompt: string, appearance: 'general' | 'male' | 'female' | 'juvenile', scored: boolean, region: Region }[]
+  atoms: { part: string, prompt: string, appearance: 'general' | 'male' | 'female' | 'juvenile', scored: boolean, region: Region }[]
   prompts: Record<'A' | 'B' | 'C' | 'D', string[]>
   regions: Region[]
 }

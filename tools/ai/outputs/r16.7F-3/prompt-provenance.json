@@ -1,0 +1,393 @@
+{
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "baseline": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+  "encoder": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "context": 77,
+  "officialCache": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+  "version": "R16.7F-3",
+  "parent": {
+    "D:/birtnet/tools/ai/outputs/r16.7F/cases.csv": "38bfeb40c03ff0ecc51c27a98e569b6482b2a22668e7c489932c508b5bdc7872",
+    "D:/birtnet/tools/ai/outputs/r16.7F/cumulative.csv": "4dd2de59ed51239373ab7c8628373ff6e22db9ecf17dedb9710d0ee3d39737ac",
+    "D:/birtnet/tools/ai/outputs/r16.7F/established-scores.csv": "d8ba1b5a030c9a8dc8cb2e24652b0fad908cbf1bccb113b4cf91856829dcc643",
+    "D:/birtnet/tools/ai/outputs/r16.7F/frozen-inputs.json": "0b50209a213ad6b75f8fe57c3255733ea522829e499b32b79fc55c8ba4a78cde",
+    "D:/birtnet/tools/ai/outputs/r16.7F/prompt-provenance.json": "0cc133d48e32aaeb5db7d1c412a6a12a26068277045bca97883e5bce9839b370",
+    "D:/birtnet/tools/ai/outputs/r16.7F/summary.json": "475fa6e873650918847d1825d3158ad0d14baad5e1384173b437c05ab1b22b5f",
+    "D:/birtnet/tools/ai/outputs/r16.7F/supporters.csv": "4001e6afeb01f1425f10d71af1653323cd848b8dbc0d7a4add2aa0214cdad21a",
+    "D:/birtnet/tools/ai/outputs/r16.7F/text.npy": "30ae8886431cc49be29896de984da69a76cb81cdf9e6fff03dee1b6c6d28be22",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/cases.csv": "21aa505e834aaab5607a4404f430546ccfbad26a5a1126f8c0793bbc04684f68",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/comparison.csv": "9d37039b8f63baef274719f0340d1fb9cc98dd63a17ab9494e03ccf377e8c978",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/frozen-inputs.json": "04ed4edcaced76720a50e8f031c3b231e346e9d3c3744de0e123b7c8c43fc014",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/prompt-provenance.json": "4758da11d7bd425da8e9072e2eafdbef115b15d5b3d9fb0009c01463afcd1115",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/summary.json": "b3cb9dcc859a9febd81758c093a5782efdaa266bfd088728ec0faa799a62a90e",
+    "D:/birtnet/tools/ai/outputs/r16.7F-2/text.npy": "22a1f154075d354acc4436805234392cd5c8ce36cc531b0d0453118f844947b5"
+  },
+  "prompts": [
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P1",
+      "original": "an image of Animalia Chordata Aves Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+      "text": "an image of Animalia Chordata Aves Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+      "originalTokens": 37,
+      "tokens": 37,
+      "vectorSha256": "f4408e98a9082470d7e26942f5cb1bcfcd79e1bb4edea6cc4c827ecdb2a78ab2",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P2",
+      "original": "an image of Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+      "text": "an image of Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+      "originalTokens": 32,
+      "tokens": 32,
+      "vectorSha256": "9d82607b9d5919473d21d702154a6f77ad62ee969471367eb1551aeb18afdec2",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P3",
+      "original": "an image of Passeriformes Sylviidae Psittiparus margaritae.",
+      "text": "an image of Passeriformes Sylviidae Psittiparus margaritae.",
+      "originalTokens": 22,
+      "tokens": 22,
+      "vectorSha256": "9610c73df89d40ce71a667858ef72dcdb33d3b8a6065e66c30e61d722f1d5212",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P4",
+      "original": "an image of Passeriformes Sylviidae Psittiparus margaritae, with a black crown and a deep yellowish bill.",
+      "text": "an image of Passeriformes Sylviidae Psittiparus margaritae, with a deep yellowish bill.",
+      "originalTokens": 33,
+      "tokens": 29,
+      "vectorSha256": "a44d51434ac7020acbf07e8e99c46e71bcaa4f369ec442b38271a12da4c19d99",
+      "encoding": "R16.7F-3 CUDA FP32"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P5",
+      "original": "an image of Passeriformes Sylviidae Psittiparus margaritae showing a black crown and a deep yellowish bill.",
+      "text": "an image of Passeriformes Sylviidae Psittiparus margaritae showing a deep yellowish bill.",
+      "originalTokens": 32,
+      "tokens": 28,
+      "vectorSha256": "310573a2bbe898d1c2e400b4a1e3c43ae6d1767d225fad8e4b9afa9eb8d447af",
+      "encoding": "R16.7F-3 CUDA FP32"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P6",
+      "original": "an image of Passeriformes Sylviidae Psittiparus margaritae. The bird has a black crown and a deep yellowish bill.",
+      "text": "an image of Passeriformes Sylviidae Psittiparus margaritae. The bird has a deep yellowish bill.",
+      "originalTokens": 35,
+      "tokens": 31,
+      "vectorSha256": "7a6a60b5f187dd1a5035e70f4a9380848a323f4b178e5af92ebebe7efa961ed6",
+      "encoding": "R16.7F-3 CUDA FP32"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P7",
+      "original": "an image of a parrotbill with a black crown and a deep yellowish bill, Passeriformes Sylviidae Psittiparus margaritae.",
+      "text": "an image of a parrotbill with a deep yellowish bill, Passeriformes Sylviidae Psittiparus margaritae.",
+      "originalTokens": 38,
+      "tokens": 34,
+      "vectorSha256": "90389611aed4a44ad72daf23c936c7ec439d5437b1c5a912d8efe07d2fb3cbcc",
+      "encoding": "R16.7F-3 CUDA FP32"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P8",
+      "original": "an image of Psittiparus margaritae with a black crown and a deep yellowish bill.",
+      "text": "an image of Psittiparus margaritae with a deep yellowish bill.",
+      "originalTokens": 24,
+      "tokens": 20,
+      "vectorSha256": "272d6b50a265f3ba859b4d49ca905e5da6bf5c7b4b236bc5866ef084aca00b12",
+      "encoding": "R16.7F-3 CUDA FP32"
+    },
+    {
+      "species": "Black-headed Parrotbill",
+      "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "position": "P9",
+      "original": "an image of a parrotbill with a black crown and a deep yellowish bill.",
+      "text": "an image of a parrotbill with a deep yellowish bill.",
+      "originalTokens": 21,
+      "tokens": 17,
+      "vectorSha256": "82f94ecbf06e58c5b0596974c5bc4c6f35e1078a491a2f839add2d0a69f267ef",
+      "encoding": "R16.7F P9B reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P1",
+      "original": "an image of Animalia Chordata Aves Passeriformes Sylviidae Chrysomma sinense with common name Yellow-eyed Babbler.",
+      "text": "an image of Animalia Chordata Aves Passeriformes Sylviidae Chrysomma sinense with common name Yellow-eyed Babbler.",
+      "originalTokens": 32,
+      "tokens": 32,
+      "vectorSha256": "8e9d67ec64b14e19a963cc845f12477e338987d3a3b8719392afea0777bbd409",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P2",
+      "original": "an image of Passeriformes Sylviidae Chrysomma sinense with common name Yellow-eyed Babbler.",
+      "text": "an image of Passeriformes Sylviidae Chrysomma sinense with common name Yellow-eyed Babbler.",
+      "originalTokens": 27,
+      "tokens": 27,
+      "vectorSha256": "c36ab226ae055a824c94f12fab87941fc3c28085b3e55c0e430dd09b8ef42934",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P3",
+      "original": "an image of Passeriformes Sylviidae Chrysomma sinense.",
+      "text": "an image of Passeriformes Sylviidae Chrysomma sinense.",
+      "originalTokens": 19,
+      "tokens": 19,
+      "vectorSha256": "89caf1804a2c4939704c0581c61dae0dc5baf1f341f55e5bd8cf0e37a6ad347b",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P4",
+      "original": "an image of Passeriformes Sylviidae Chrysomma sinense, with a broad orange eye-ring and a short black bill.",
+      "text": "an image of Passeriformes Sylviidae Chrysomma sinense, with a broad orange eye-ring and a short black bill.",
+      "originalTokens": 32,
+      "tokens": 32,
+      "vectorSha256": "24d39c0114d6ba51612a92a26c9b86cc42d5dd71f1c9b1cd5a41cecadb081ba6",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P5",
+      "original": "an image of Passeriformes Sylviidae Chrysomma sinense showing a broad orange eye-ring and a short black bill.",
+      "text": "an image of Passeriformes Sylviidae Chrysomma sinense showing a broad orange eye-ring and a short black bill.",
+      "originalTokens": 31,
+      "tokens": 31,
+      "vectorSha256": "064405b8e0c5beb43b59afd1ca9f30d33ec43ae48febec9e7140187f46158ece",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P6",
+      "original": "an image of Passeriformes Sylviidae Chrysomma sinense. The bird has a broad orange eye-ring and a short black bill.",
+      "text": "an image of Passeriformes Sylviidae Chrysomma sinense. The bird has a broad orange eye-ring and a short black bill.",
+      "originalTokens": 34,
+      "tokens": 34,
+      "vectorSha256": "5ca047f10763392c277d06e411823b01a43542114393f9d7947f5448293877b7",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P7",
+      "original": "an image of a babbler with a broad orange eye-ring and a short black bill, Passeriformes Sylviidae Chrysomma sinense.",
+      "text": "an image of a babbler with a broad orange eye-ring and a short black bill, Passeriformes Sylviidae Chrysomma sinense.",
+      "originalTokens": 35,
+      "tokens": 35,
+      "vectorSha256": "775705438143d4f33ddace7f5c038c5367fb1c649248672f3e89702de1588057",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P8",
+      "original": "an image of Chrysomma sinense with a broad orange eye-ring and a short black bill.",
+      "text": "an image of Chrysomma sinense with a broad orange eye-ring and a short black bill.",
+      "originalTokens": 23,
+      "tokens": 23,
+      "vectorSha256": "8c11d6575f6654bd87ed8b75ec4ce890870beb880b42b2e99789cddbc6f115c9",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "Yellow-eyed Babbler",
+      "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+      "position": "P9",
+      "original": "an image of a babbler with a broad orange eye-ring and a short black bill.",
+      "text": "an image of a babbler with a broad orange eye-ring and a short black bill.",
+      "originalTokens": 21,
+      "tokens": 21,
+      "vectorSha256": "0cd62905121ade746ac2a84ddc822620c78df8637831fb69cdfc122ed182846e",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P1",
+      "original": "an image of Animalia Chordata Aves Passeriformes Vireonidae Pteruthius aeralatus with common name Blyth's shrike-babbler.",
+      "text": "an image of Animalia Chordata Aves Passeriformes Vireonidae Pteruthius aeralatus with common name Blyth's shrike-babbler.",
+      "originalTokens": 37,
+      "tokens": 37,
+      "vectorSha256": "cc12f3df2dc7fc7c4841030a07268adc7586a3e9d7ecc1b6dfef241d9cd616ee",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P2",
+      "original": "an image of Passeriformes Vireonidae Pteruthius aeralatus with common name Blyth's shrike-babbler.",
+      "text": "an image of Passeriformes Vireonidae Pteruthius aeralatus with common name Blyth's shrike-babbler.",
+      "originalTokens": 32,
+      "tokens": 32,
+      "vectorSha256": "6539bceccba4d5a2d2aca9759e5b39b96938e493959a1ad1eca52fea0664d934",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P3",
+      "original": "an image of Passeriformes Vireonidae Pteruthius aeralatus.",
+      "text": "an image of Passeriformes Vireonidae Pteruthius aeralatus.",
+      "originalTokens": 21,
+      "tokens": 21,
+      "vectorSha256": "798151578d9d180d0efe9310f989a811a4c5b6989f3db05bcea9e734fa8c7606",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P4",
+      "original": "an image of Passeriformes Vireonidae Pteruthius aeralatus, with a broad white eyebrow and a grey mantle.",
+      "text": "an image of Passeriformes Vireonidae Pteruthius aeralatus, with a broad white eyebrow and a grey mantle.",
+      "originalTokens": 31,
+      "tokens": 31,
+      "vectorSha256": "1d3364ccc442c028a1ffc9ba94756ccc3661979454ad34a72a93f6420e394ffb",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P5",
+      "original": "an image of Passeriformes Vireonidae Pteruthius aeralatus showing a broad white eyebrow and a grey mantle.",
+      "text": "an image of Passeriformes Vireonidae Pteruthius aeralatus showing a broad white eyebrow and a grey mantle.",
+      "originalTokens": 30,
+      "tokens": 30,
+      "vectorSha256": "1bd56aea3dae0bf9cbe81e043ec85837d2f7872e1453d7f39d75555dc1f4dbc1",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P6",
+      "original": "an image of Passeriformes Vireonidae Pteruthius aeralatus. The bird has a broad white eyebrow and a grey mantle.",
+      "text": "an image of Passeriformes Vireonidae Pteruthius aeralatus. The bird has a broad white eyebrow and a grey mantle.",
+      "originalTokens": 33,
+      "tokens": 33,
+      "vectorSha256": "ea4aea6f4ff9d3577e9a81c5fd6001e36f8671e8c3b7ba3ebfba657159614272",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P7",
+      "original": "an image of a shrike-babbler with a broad white eyebrow and a grey mantle, Passeriformes Vireonidae Pteruthius aeralatus.",
+      "text": "an image of a shrike-babbler with a broad white eyebrow and a grey mantle, Passeriformes Vireonidae Pteruthius aeralatus.",
+      "originalTokens": 37,
+      "tokens": 37,
+      "vectorSha256": "fd57a8c5ece5c84eb808d3bc7e1b27f0dc36de71116c0efffde5eac38e2a264f",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P8",
+      "original": "an image of Pteruthius aeralatus with a broad white eyebrow and a grey mantle.",
+      "text": "an image of Pteruthius aeralatus with a broad white eyebrow and a grey mantle.",
+      "originalTokens": 22,
+      "tokens": 22,
+      "vectorSha256": "d1eede638cc7fe0c9fc2b8742c3934ebd853a7ec7b3016bd5363e076812c2d38",
+      "encoding": "R16.7F reused"
+    },
+    {
+      "species": "White-browed Shrike-Babbler",
+      "uuid": "cddb4e1c-4f52-43ae-9f25-c318222108fa",
+      "position": "P9",
+      "original": "an image of a shrike-babbler with a broad white eyebrow and a grey mantle.",
+      "text": "an image of a shrike-babbler with a broad white eyebrow and a grey mantle.",
+      "originalTokens": 21,
+      "tokens": 21,
+      "vectorSha256": "c7cacc7dc9ca14e7a951c2a5c185d002eaab87835a9bcbf51add27d5536665c7",
+      "encoding": "R16.7F reused"
+    }
+  ],
+  "approved": "a deep yellowish bill",
+  "photoId": "F01",
+  "image": "ce2fe83b0d581528c7426a29f96697ceffb3cc2b400cacdc429b13bf71770d46",
+  "reuse": {
+    "species": "Black-headed Parrotbill",
+    "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+    "scientific": "Paradoxornis margaritae",
+    "lineage": [
+      "Animalia",
+      "Chordata",
+      "Aves",
+      "Passeriformes",
+      "Sylviidae",
+      "Psittiparus",
+      "margaritae"
+    ],
+    "common": "Black-headed Parrotbill",
+    "treeColumn": "348731",
+    "representation": "published",
+    "position": "P9B",
+    "text": "an image of a parrotbill with a deep yellowish bill.",
+    "trait": "a deep yellowish bill",
+    "source": "https://birdforum.net/opus/Black-headed_Parrotbill",
+    "tokens": 17,
+    "vectorSha256": "82f94ecbf06e58c5b0596974c5bc4c6f35e1078a491a2f839add2d0a69f267ef",
+    "encoding": "R16.7F CUDA FP32"
+  },
+  "selection": "Post hoc selection from F01 in R16.7F",
+  "textCache": "e7de67fc9e856ad648ab93d29863897394b1a699ae4a083b52dad04f770796e3",
+  "frozenSha256": "f01f328f91d2fe78f9bf24945840d4a66e2b6da164c1dbfd66e403423698fee5"
+}

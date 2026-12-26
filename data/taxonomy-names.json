@@ -1,0 +1,286 @@
+{
+  "sourceId": "ebird-2026",
+  "sourceSha256": "383f59e7c52b41c3826201bf22861e4876e12bbcae77696e38b3668095d1eaf4",
+  "field": "FAMILY_COM_NAME",
+  "names": {
+    "0ae720a4-93f4-43f4-9ee2-40c252756455": {
+      "en": "Ducks, Geese, and Waterfowl"
+    },
+    "2e92a13e-6b88-41a7-b4d7-34204f2d168c": {
+      "en": "Pheasants, Grouse, and Allies"
+    },
+    "63e37c6f-db4d-482f-b2a6-7eb04884dc71": {
+      "en": "Flamingos"
+    },
+    "080aff95-a92f-48b5-ad35-91c8d5c3fc55": {
+      "en": "Grebes"
+    },
+    "d149b70f-9990-4dfd-9fb5-9580931eaa23": {
+      "en": "Bustards"
+    },
+    "38a4aee5-7963-4341-b83d-a5cb5ee8e707": {
+      "en": "Cuckoos"
+    },
+    "e9aa78aa-b7ad-4b25-938f-a02fa6ffceff": {
+      "en": "Pigeons and Doves"
+    },
+    "66a1eb71-14ad-4154-b723-b6c77dfc401c": {
+      "en": "Cranes"
+    },
+    "1cc80932-9779-40ff-9d9b-8060d47388a9": {
+      "en": "Finfoots"
+    },
+    "fe994bf8-64fa-4f39-803c-8c5bcc3d3ea4": {
+      "en": "Rails, Gallinules, and Coots"
+    },
+    "7e19fb8c-f8ff-42ba-9336-2f2335b20c2d": {
+      "en": "Thick-knees"
+    },
+    "1af4ad14-2a84-4948-bbe5-efa5ab0c7956": {
+      "en": "Stilts and Avocets"
+    },
+    "d7d1a72d-bdc8-4642-9451-5ff4905a935e": {
+      "en": "Plovers and Lapwings"
+    },
+    "1897883a-a175-4c98-9969-1b9022ac0eea": {
+      "en": "Painted-Snipes"
+    },
+    "a15e421c-7fe1-432d-9edd-51b317d42392": {
+      "en": "Jacanas"
+    },
+    "1596399d-d762-40fd-a4fc-b6158cecbee6": {
+      "en": "Sandpipers and Allies"
+    },
+    "a8909d2e-86f7-489a-8b0a-0a3ecf78fb2a": {
+      "en": "Buttonquail"
+    },
+    "96a97b8d-cb27-4244-9abe-e474ad5f3082": {
+      "en": "Pratincoles and Coursers"
+    },
+    "105e9919-c675-4a24-9538-c5a3e46bd4ea": {
+      "en": "Skuas and Jaegers"
+    },
+    "a4c4e45e-4d89-476f-9b7b-fb6b25640639": {
+      "en": "Gulls, Terns, and Skimmers"
+    },
+    "c5f1ed42-e839-4a3b-99af-c60846e2df0a": {
+      "en": "Shearwaters and Petrels"
+    },
+    "6774670b-7373-4e68-972d-8ffd9d0b4f4f": {
+      "en": "Storks"
+    },
+    "3da46435-bb83-4fee-baa1-cccfdec52c49": {
+      "en": "Frigatebirds"
+    },
+    "78d07f71-c3eb-4041-bba4-f6d573be984c": {
+      "en": "Boobies and Gannets"
+    },
+    "1803fe08-2c17-4691-b55b-9e70b8997ca8": {
+      "en": "Anhingas"
+    },
+    "6af17779-4a95-46d2-bb28-d4cfe69ff6a0": {
+      "en": "Cormorants and Shags"
+    },
+    "fd1e6f69-537d-472c-abe0-460c7a0b64b5": {
+      "en": "Ibises and Spoonbills"
+    },
+    "0152ea0b-5290-487f-976a-5d50693b444f": {
+      "en": "Pelicans"
+    },
+    "f17b59fc-9e18-44fe-a082-7a72388c32af": {
+      "en": "Herons, Egrets, and Bitterns"
+    },
+    "b169320a-8e26-4cdf-826f-420abf65c4dc": {
+      "en": "Nightjars and Allies"
+    },
+    "badecc40-3722-4345-b647-a3fa30de27bf": {
+      "en": "Frogmouths"
+    },
+    "b61d01cf-2112-4b55-bc6e-23f65caa1de7": {
+      "en": "Treeswifts"
+    },
+    "fa8cf0bb-bb93-40b2-b617-02e22063579a": {
+      "en": "Swifts"
+    },
+    "54729b30-dc87-440e-bd1c-84b122a1ba57": {
+      "en": "Barn-Owls"
+    },
+    "00b17a41-e6be-4fb5-9fab-e887273ffaea": {
+      "en": "Owls"
+    },
+    "e63fcb25-853e-40c1-afa4-7c5e36d5474d": {
+      "en": "Osprey"
+    },
+    "aaaffd10-8869-465b-a441-f7acc8e9c8b6": {
+      "en": "Hawks, Eagles, and Kites"
+    },
+    "ef5b733a-495c-4b5e-a8f9-96de5ea29c1d": {
+      "en": "Trogons"
+    },
+    "073f6b9d-7f23-4100-a3a8-fe846f63fd45": {
+      "en": "Hoopoes"
+    },
+    "2c52843b-2941-45e5-a9bf-43325e71ccd1": {
+      "en": "Hornbills"
+    },
+    "ea3ee8ce-8d2c-4403-866e-100352f55cee": {
+      "en": "Rollers"
+    },
+    "3623578b-1888-48d7-82f7-32d6b93716ce": {
+      "en": "Bee-eaters"
+    },
+    "64273f09-612a-4744-8edb-71f5b666b9e1": {
+      "en": "Kingfishers"
+    },
+    "c34a4da9-d0f1-4557-bcc1-30637e4c95cf": {
+      "en": "Asian Barbets"
+    },
+    "7721a4b9-f8a8-4dfc-bcc5-eed137bed7b8": {
+      "en": "Woodpeckers"
+    },
+    "3797de2d-1293-48c0-9177-2dda6df354a8": {
+      "en": "Falcons and Caracaras"
+    },
+    "11159400-f15b-4344-be9d-cf85df6c9e80": {
+      "en": "Old World Parrots"
+    },
+    "b2c507cd-99c0-4d02-b42c-8d0d5f3d1800": {
+      "en": "Asian and Grauer's Broadbills"
+    },
+    "053664f7-8521-47ea-a689-51c7f8a4c9e8": {
+      "en": "Pittas"
+    },
+    "6d5b5a5f-49c8-4881-ac27-3456a75feb90": {
+      "en": "Thornbills and Allies"
+    },
+    "0eb73b2d-873f-4763-8f36-8bbacaf66cd7": {
+      "en": "Cuckooshrikes"
+    },
+    "80b3bf56-dfa2-4231-b8ea-3d6fe3e0d102": {
+      "en": "Woodswallows, Bellmagpies, and Allies"
+    },
+    "a7bfca50-b16f-47a8-9dfe-3ec3730f4f33": {
+      "en": "Ioras"
+    },
+    "447197f4-603a-44b7-b8a2-3a6a2554055f": {
+      "en": "Vangas, Helmetshrikes, and Allies"
+    },
+    "a470caeb-ff23-4365-8cab-61ddcfeba517": {
+      "en": "Vireos, Shrike-Babblers, and Erpornis"
+    },
+    "75b2dab6-1482-4083-91e2-6fdcae1b614c": {
+      "en": "Old World Orioles"
+    },
+    "e30a7c12-caea-4311-b8c1-051b9d2413d7": {
+      "en": "Whistlers and Allies"
+    },
+    "c6c42e7d-0149-4bc4-a67b-c524422c7767": {
+      "en": "Fantails"
+    },
+    "63889156-c4f7-442d-8b9f-45fcc4f72d16": {
+      "en": "Drongos"
+    },
+    "1c5c3e17-00f6-4251-8670-569ab3829fd9": {
+      "en": "Monarch Flycatchers"
+    },
+    "9edc882c-200d-4661-8de4-c62ae850e887": {
+      "en": "Shrikes"
+    },
+    "21e6326d-df6b-477a-ae25-e607f508b676": {
+      "en": "Crows, Jays, and Magpies"
+    },
+    "c4b9765d-a5d1-4b5b-b416-fd466f3cec6d": {
+      "en": "Fairy Flycatchers"
+    },
+    "f22fe1dc-f754-4252-95e9-ce0af2c77cee": {
+      "en": "Tits, Chickadees, and Titmice"
+    },
+    "8e538de5-dc2e-49f0-93a9-8e52c9d4eeab": {
+      "en": "Larks"
+    },
+    "b5436ba8-90b0-4072-a7e5-b8c172d378de": {
+      "en": "Cisticolas and Allies"
+    },
+    "99883dbf-94f7-4bbb-94a3-7c12e2e53211": {
+      "en": "Reed Warblers and Allies"
+    },
+    "140a8ece-d549-45bc-91c7-3b05c4bd4570": {
+      "en": "Grassbirds and Allies"
+    },
+    "ac53488e-921e-474c-804d-6dbf6ead6bc3": {
+      "en": "Cupwings"
+    },
+    "09b9d5e1-26ed-4de4-b8b2-5aae0750f007": {
+      "en": "Swallows"
+    },
+    "8c3281ff-d2d1-4bbe-819f-f4ad647ff549": {
+      "en": "Long-tailed Tits"
+    },
+    "f0ab4a2e-d65b-415a-a3c3-6a0fd94b84c1": {
+      "en": "Bush Warblers and Allies"
+    },
+    "abad7ebc-a2bc-4d04-87d1-5e37bff2c05a": {
+      "en": "Leaf Warblers"
+    },
+    "4f9bcb2a-356e-40fe-808a-5099775d9e80": {
+      "en": "Bulbuls"
+    },
+    "2a742169-88bf-444d-9a27-d6ee3d34682b": {
+      "en": "Parrotbills"
+    },
+    "ef382f40-aa39-47d1-b38f-ce1cca909ad2": {
+      "en": "White-eyes, Yuhinas, and Allies"
+    },
+    "09e10235-09ea-4c9a-a2d6-a2cd214a7886": {
+      "en": "Tree-Babblers, Scimitar-Babblers, and Allies"
+    },
+    "17f0174c-6416-4801-8102-69321d6d164c": {
+      "en": "Ground Babblers and Allies"
+    },
+    "b5995769-913b-40ea-a758-f810facae12f": {
+      "en": "Laughingthrushes and Allies"
+    },
+    "9f787713-e6d6-4431-a70f-f86a07a84c96": {
+      "en": "Nuthatches"
+    },
+    "810c64d1-d8ca-45eb-b42a-0275536ce1ba": {
+      "en": "Starlings"
+    },
+    "e120ff7f-4378-4813-ae2d-642515d2bfca": {
+      "en": "Thrushes and Allies"
+    },
+    "bf59cfd9-4cbf-4a0d-96a0-201552b87617": {
+      "en": "Old World Flycatchers"
+    },
+    "5dedb366-6b1e-4abf-8d00-9fe130198d05": {
+      "en": "Flowerpeckers"
+    },
+    "cb4887a0-f0b8-4ec2-b3a1-f879d896a4c2": {
+      "en": "Sunbirds and Spiderhunters"
+    },
+    "bb3df8b8-f1fd-42d5-98bd-b41431f9afae": {
+      "en": "Leafbirds"
+    },
+    "51a46326-99ce-41a3-8860-bc0d7192f91a": {
+      "en": "Fairy-bluebirds"
+    },
+    "239269d3-8c14-4620-bd95-87f6ab00430f": {
+      "en": "Weavers and Allies"
+    },
+    "9001dca6-182e-4f51-8071-65349e4fee8d": {
+      "en": "Waxbills and Allies"
+    },
+    "a82db1f1-4891-45bd-8b88-cb9d0f136e85": {
+      "en": "Old World Sparrows"
+    },
+    "69472ecd-7aa0-4166-b6aa-45112b4ce42e": {
+      "en": "Wagtails and Pipits"
+    },
+    "fc182c73-8f1b-44e4-b571-667281163ac2": {
+      "en": "Finches, Euphonias, and Allies"
+    },
+    "7333b2f3-fb1a-4d85-9a28-8781fff5e715": {
+      "en": "Old World Buntings"
+    }
+  }
+}

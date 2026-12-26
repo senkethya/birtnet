@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
 
-const inputs = ['birds.json', 'dataset.json', 'embeddings.json', 'text.f32', 'encoder.onnx']
+const inputs = ['birds.json', 'dataset.json', 'embeddings.json', 'text.f32', 'official.json', 'official.f32', 'encoder.onnx']
 
 function digest(bytes: Buffer | string) {
   return createHash('sha256').update(bytes).digest('hex')
@@ -16,7 +16,7 @@ function describe(root: string, runtime: string[]) {
   })
   const manifest = JSON.parse(readFileSync(join(root, 'local-ai/embeddings.json'), 'utf8'))
   return JSON.stringify({
-    protocol: 1, model: manifest.revision, embeddings: manifest.sha256,
+    protocol: 3, model: manifest.revision, embeddings: manifest.sha256,
     dataset: manifest.datasetVersion, master: manifest.masterSha256, files,
   })
 }

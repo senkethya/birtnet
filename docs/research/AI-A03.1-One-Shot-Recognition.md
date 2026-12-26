@@ -4,6 +4,35 @@ One reference per species improved first choices from **21 to 37 of 49** at both
 
 ## Master research scorecard
 
+### R15.5 · [Frozen official-compatible baseline](R15.5-Recognition-Baseline.md)
+
+R15.4 verified-only with Besra potential retains 625 recorded candidates (601 published and 24 generated). On the 300 primary R14 hashes, Top-1/3/5/10/20 hits were **254/288/293/295/295**. Available-target Top-1 was 254/295 (86.10%), MRR 0.917439. Five unavailable targets, 21 review cases and one unresolved label are tracked separately. Of 41 available-target misses, 34 remained in Top-3 and 39 in Top-5. These are ceilings before any assistance. No production activation.
+
+### R09 · [Hierarchical recognition evaluation](R09-Hierarchical-Recognition-Evaluation.md)
+
+Global B got **186/311** current unique labelled photos right. G07 family B got **150/311** (four corrections, 40 regressions). G07 genus C got **66/311** versus global C **32/311**, with only one scorable candidate in 36 of those 66 wins. Among 97 additions global B got 53 right and G07 family B got 38. The final inventory has no conflicting labels. These overlapping research cohorts do not establish deployment accuracy.
+
+### V07.1 · [Taxonomic prompt optimization](V07.1-Taxonomic-Prompt-Optimization.md)
+
+Family Top-1 correct counts by partition. Only genus methods produce genus rankings. The linked report gives both levels, candidate retention, margins and paired changes. Quails contains five Rain Quail and four Barred Buttonquail photos. Two owl hashes also occur in uncovered. These exploratory counts are separate from species identification accuracy.
+
+| Method | Held 49 | Uncovered 100 | Covered control 11 | Reference 30 | Kingfishers 15 | Owls 9 | Quails 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| F01 | 23 | 8 | 3 | 14 | 15 | 0 | 0 |
+| F02 | 28 | 41 | 4 | 15 | 4 | 1 | 0 |
+| F03 | 32 | 33 | 3 | 22 | 7 | 1 | 3 |
+| F04 | 46 | 35 | 3 | 26 | 14 | 1 | 4 |
+| G01 | 36 | 40 | 3 | 24 | 9 | 7 | 4 |
+| G02 | 35 | 61 | 3 | 27 | 15 | 7 | 4 |
+| G03 | 45 | 63 | 3 | 25 | 14 | 7 | 3 |
+| G04 | 49 | 68 | 3 | 26 | 15 | 9 | 4 |
+| G05 | 40 | 66 | 10 | 27 | 15 | 8 | 4 |
+| G06 | 39 | 63 | 4 | 25 | 14 | 8 | 7 |
+| G07 | 46 | 69 | 6 | 25 | 13 | 8 | 6 |
+| G08 | 35 | 67 | 3 | 27 | 15 | 8 | 5 |
+
+G06 and G08 separated the two quail genera on 9/9 in isolation. G06 achieved 7/9 families across the full catalogue and G08 achieved 5/9. On uncovered, G07 reached 55/100 genus Top-1 versus 41/100 for G04, while family Top-5 dropped from 95 to 83. No method recovered any of the 16 Paradoxornithidae cases at rank one.
+
 ### V06.1 · [Structured morphological characteristics](V06.1-Structured-Morphology.md)
 
 Counts out of 49 frozen held files. Across all 28 covered candidates the strongest V06 Top-1 results came entirely from Banded Kingfisher. P02 uses the original Top-20 and equal available evidence including five-shot maximum. Changes are against expanded V02 within each stage.

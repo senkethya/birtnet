@@ -8,11 +8,14 @@ const validate = vi.hoisted(() => vi.fn())
 vi.mock('../src/infrastructure/assets', () => ({ repository: () => ({ load: validate }) }))
 
 const pins = { ...hashes }
-const entries = new Map<string, Response>()
+const entries = new Map<string, ArrayBuffer>()
 const cache = {
-  async match(path: string) { return entries.get(path)?.clone() },
+  async match(path: string) {
+    const bytes = entries.get(path)
+    return bytes && new Response(bytes)
+  },
   async put(path: string, response: Response) {
-    entries.set(path, new Response(await response.arrayBuffer()))
+    entries.set(path, await response.arrayBuffer())
   },
   async keys() { return [...entries.keys()].map(url => new Request(url)) },
   async delete(path: Request | string) { return entries.delete(typeof path === 'string' ? path : path.url) },
@@ -64,7 +67,8 @@ beforeEach(async () => {
   const files = await Promise.all(Object.keys(pins).map(name => file('local-ai/' + name, name)))
   hashes['encoder.onnx'] = files[0].sha256
   hashes['text.f32'] = files[1].sha256
-  release = { protocol: 1, model: revision, dataset: '0.2.2', master: region.masterSha256,
+  hashes['official.f32'] = files.find(file => file.path.endsWith('official.f32'))!.sha256
+  release = { protocol: 3, model: revision, dataset: '0.2.2', master: region.masterSha256,
     embeddings: hashes['text.f32'], files }
   await restart()
 })
@@ -78,10 +82,10 @@ test('explicit approval, byte totals, concurrent install guard and removal', asy
   expect(requests).toEqual([])
   expect(state.total).toBe(release.files.reduce((sum, f) => sum + f.bytes, 0))
   await Promise.all([installer.install(), installer.install()])
-  expect(requests).toHaveLength(5)
+  expect(requests).toHaveLength(release.files.length)
   expect(state.installed).toEqual(release)
   await restart()
-  expect([state.error, entries.size]).toEqual([undefined, 6])
+  expect([state.error, entries.size]).toEqual([undefined, release.files.length + 1])
   expect(state.installed).toEqual(release)
   expect(state.total).toBe(0)
   await installer.remove()
@@ -112,7 +116,7 @@ test('insufficient space blocks all downloads', async () => {
 test('evicted and corrupt entries are detected on restart and only those files are repaired', async () => {
   await installer.install()
   entries.delete(key(release.files[0].sha256))
-  entries.set(key(release.files[1].sha256), new Response('damaged'))
+  await cache.put(key(release.files[1].sha256), new Response('damaged'))
   requests.length = 0
   await restart()
   expect(state.installed).toBeUndefined()
@@ -135,13 +139,20 @@ test('a failed compatible update keeps the previous package usable and retries w
   validate.mockRejectedValueOnce(new Error('Incompatible catalogue'))
   await installer.install()
   expect(state.error).toBe('corrupt')
-  expect(await entries.get(key('active'))!.clone().json()).toEqual(first)
+  expect(await new Response(entries.get(key('active'))).json()).toEqual(first)
   await restart()
   expect(state.installed).toEqual(first)
   await installer.install()
   expect(requests).toEqual([path])
   expect(state.installed).toEqual(release)
   expect(entries.has(key(first.files[2].sha256))).toBe(false)
+})
+
+test('read legacy installations without accepting an incomplete new installation', () => {
+  const old = { ...release, protocol: 1, files: release.files.filter(f => !f.path.includes('official.')) }
+  expect(validateRelease(old, false, true)).toEqual(old)
+  expect(() => validateRelease(old, false)).toThrow()
+  expect(() => validateRelease({ ...release, files: old.files }, false, true)).toThrow()
 })
 
 test('rejects missing dependencies, unknown paths and incompatible pins', () => {

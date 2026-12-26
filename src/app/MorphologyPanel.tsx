@@ -1,3 +1,4 @@
+import { usePreference } from './usePreference'
 import { useMemo, useState } from 'react'
 import { BundleError, compatibleControl, type BundleIssue, control, templates, type Probe, groups, loadMorphology, morphologyData, traitRank, variants, type Morphology, type Variant } from '../infrastructure/morphology'
 import type { ResearchData } from '../infrastructure/research'
@@ -54,22 +55,25 @@ const copy = {
 
 export function useMorphology(base?: ResearchData, initial: Variant = 'A') {
   const [pack, setLoaded] = useState<Morphology>()
-  const [variant, setVariant] = useState<Variant>(initial)
-  const [probe, setProbe] = useState(control)
+  const [variant, setVariant] = usePreference<Variant>('variant.' + initial, initial, variants)
+  const [mode, setMode] = usePreference<Probe['mode']>('probe.mode', control.mode, ['anatomy', 'type', 'text', 'mean'])
+  const [level, setLevel] = usePreference<Probe['level']>('probe.level', control.level, ['general', 'specific'])
+  const [template, setTemplate] = usePreference<Probe['template']>('probe.template', control.template, templates)
+  const probe = useMemo(() => initial === 'A' ? control : { mode, level, template }, [initial, mode, level, template])
   const view = useMemo(() => base && pack && morphologyData(pack, base, variant, probe), [base, pack, variant, probe])
-  return { view, pack, probe, setProbe, variant, setVariant, setLoaded }
+  return { view, pack, probe, setMode, setLevel, setTemplate, variant, setVariant, setLoaded }
 }
 
 export function BundleLoader({ base, language, locked, loading, busy, activate }: {
   base: ResearchData, language: 'en' | 'km', locked: boolean, loading: boolean,
-  busy: (value: boolean) => void, activate: (pack: Morphology) => void
+  busy: (value: boolean) => void, activate: (pack: Morphology, file: File) => Promise<void>
 }) {
   const t = copy[language]
   const [error, setError] = useState<BundleIssue>()
   async function load(file: File) {
     busy(true)
     setError(undefined)
-    try { activate(await loadMorphology(file, base)) }
+    try { await activate(await loadMorphology(file, base), file) }
     catch (e) { setError(e instanceof BundleError ? e.issue : 'read') }
     finally { busy(false) }
   }
@@ -95,7 +99,7 @@ type Props = {
 
 export function MorphologyPanel({ state, expanded, language, id, image }: Props) {
   const t = copy[language]
-  const { pack, view, variant, probe, setProbe } = state
+  const { pack, view, variant, probe } = state
   if (!pack || !view) return null
   const base = compatibleControl(pack, expanded)
   const row = pack.rows[id]
@@ -111,17 +115,17 @@ export function MorphologyPanel({ state, expanded, language, id, image }: Props)
   return <div className="investigation v05">
     {pack.experiments && <>
       <label>{t.mode}<select className="input" value={probe.mode} onChange={e =>
-        setProbe({ ...probe, mode: e.target.value as Probe['mode'] })}>
+        state.setMode(e.target.value as Probe['mode'])}>
         {(['anatomy', 'type', 'text', 'mean'] as const).map(k => <option key={k} value={k}>{t[k]}</option>)}
       </select></label>
       {probe.mode !== 'anatomy' && <>
         <p>{t.draft}</p>
         <label>{t.level}<select className="input" value={probe.level} onChange={e =>
-          setProbe({ ...probe, level: e.target.value as Probe['level'] })}>
+          state.setLevel(e.target.value as Probe['level'])}>
           <option value="general">{t.general}</option><option value="specific">{t.specific}</option>
         </select></label>
         <label>{t.template}<select className="input" value={probe.template} onChange={e =>
-          setProbe({ ...probe, template: e.target.value as Probe['template'] })}>
+          state.setTemplate(e.target.value as Probe['template'])}>
           {templates.map(k => <option key={k} value={k}>{k} · {(probe.level === 'specific' && vocab?.specific[k]) || vocab?.general[k]}</option>)}
         </select></label>
         {probe.level === 'specific' && vocab && !vocab.specific[probe.template] && <p>{t.fallback}</p>}

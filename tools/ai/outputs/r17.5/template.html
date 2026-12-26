@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BirdNet · R17.5</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1370px;padding:0 3vw 6rem;background:#f5f6f2;color:#192924;font:15px/1.55 system-ui}header{padding:32px 0 10px}h1,h2,h3{line-height:1.15;letter-spacing:-.025em}h1{font-size:clamp(26px,4vw,48px);margin:.5em 0}h2{margin-top:1.6em}header small{letter-spacing:.17em;font-weight:bold}nav{display:flex;gap:20px;flex-wrap:wrap;padding:12px 0;border-block:1px solid #bcc9c2}a{color:#19614e}button,input,select{font:inherit;border:1px solid #b0bdb6;border-radius:5px;padding:7px;background:white;max-width:100%}button{cursor:pointer}section{padding:18px;margin:15px 0;background:white;border-radius:10px;min-width:0}.scroll{overflow:auto;max-height:78vh}table{width:100%;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #e5eae7;white-space:nowrap}th{background:#eef2ef}thead th{position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f0f3ee}thead th:first-child{z-index:3}.yes,.no{font-weight:600}.yes{color:#14624a}.no{color:#a13c25}.win{background:#d0ebdd;font-weight:bold}.hit{box-shadow:inset 0 -3px #197659}td small{display:block}summary{cursor:pointer;padding:10px 0}code{white-space:pre-wrap;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.grid button{text-align:left;min-width:0;overflow-wrap:anywhere}.grid img{display:block;width:100%;height:140px;object-fit:contain;background:#edf0ed}.hero{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.hero img{width:370px;max-width:100%;height:270px;object-fit:contain}.hero div{flex:1;min-width:min(280px,100%);overflow-wrap:anywhere}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.bar{width:105px;height:9px;background:#ebeeeb;display:inline-block;text-align:left;margin-right:7px}.bar i{display:block;height:100%;background:#28735d}.loss i{background:#bd603a}.dim{color:#566761}.tiles b{display:block;font-size:30px}section p{max-width:94ch}details{overflow-wrap:anywhere}button:hover{border-color:#176550}#detail:empty{display:none}
+</style>
+<header><small>BIRDNET &nbsp; / &nbsp; RESEARCH &nbsp; / &nbsp; R17.5</small><h1>How often do the nine prompts agree?</h1>
+<div class="grid tiles" id=tiles></div><p>Recorded Cambodia · 625 candidates · original Top-5 only. One vote per prompt position. No score blending. Exploratory results include related images and research drafts.</p></header>
+<nav><a href="#performance">Performance</a><a href="#relations">Agreement</a><a href="#combinations">Combinations</a><a href="#taxa">Species & families</a><a href="#photos">Photo evidence</a></nav>
+<h2 id=performance>Performance against BioCLIP</h2><section><label>Population <select id=group></select></label><p id=den></p><div id=perf></div>
+<p class=dim>Bars show Top-1 accuracy, original correct predictions preserved, errors recovered and correct predictions lost. Unavailable and outside-shortlist targets count as misses. Abstentions include failed unanimity. BN final uses the two-vote policy with original fallback. Macro gives each labelled species equal weight.</p></section>
+<h2 id=relations>Prompt relationships</h2><section><div class=tools><select id=sub></select><select id=metric></select></div><p id=definition></p><div id=heat></div><p>Cells show percentage and count / denominator. Darker cells indicate larger percentages. Conditional rows use only the photographs where the row prompt was correct. A dash means no observations.</p></section>
+<h2 id=combinations>All 511 combinations</h2><section><p>Uses the agreement population above. Joint correctness and agreement describe observed behavior without creating a classifier.</p><label>Show <select id=comb><option>Five examples</option><option>All 511</option></select></label><div id=combTable></div></section>
+<h2 id=taxa>Species and families</h2><section><div class=tools><select id=taxon><option>Species</option><option>Family</option></select><select id=taxMethod></select><span>Uses the performance population above.</span></div><div id=taxTable></div></section>
+<h2 id=photos>Photographic evidence</h2><section>
+<div class=tools><select id=pop><option>Current</option><option>R15.5 primary</option><option>R15.5 all</option></select><select id=method></select><select id=filter><option>All</option><option>New</option><option>Recovered</option><option>Incorrect override</option><option>Abstained</option><option>Correct</option><option>Incorrect</option><option>Unavailable</option><option>Outside Top-5</option><option>Needs review</option><option>Repeated files</option><option>Probable duplicate</option><option>Removed</option></select><input id=find placeholder="Species / filename / hash" aria-label="Filter photographs"></div>
+<div class=tools><button id=prev>Previous</button><span id=count></span><button id=next>Next</button></div><div id=gallery class=grid></div></section><section id=detail></section>
+<script>
+const D=DATA_HERE
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const P=D.methods.slice(1,10), M=D.methods, pct=x=>x==null?'—':x.toFixed(1)+'%', f=x=>x==null?'—':x.toFixed(7)
+function opts(id,items){$(id).innerHTML=items.map(x=>'<option>'+esc(x)+'</option>').join('')}
+function table(headers,rows){return '<div class=scroll><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const bar=(v,d,loss=false)=>'<span class="bar '+(loss?'loss':'')+'"><i style="width:'+100*v/(d||1)+'%"></i></span>'
+const inv=D.inventory
+$('tiles').innerHTML=[[inv.files,'files'],[inv.unique,'unique images'],[inv.added,'new hashes'],[D.summary['All labelled'].BioCLIP.n,'labelled images']].map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('')
+opts('group',Object.keys(D.summary));opts('sub',Object.keys(D.summary).slice(0,4))
+const metrics={'Winner agreement':'agreement','Conditional correctness':'conditional','Both correct':'bothCorrect','Both incorrect':'bothIncorrect','Same wrong winner':'sameWrong','Only row correct':'onlyFirst','Only column correct':'onlySecond'}
+opts('metric',Object.keys(metrics))
+for(const id of ['taxMethod','method']){opts(id,M);$(id).value='BN final'}
+function performanceView(){
+ const s=D.summary[$('group').value],o=s.BioCLIP
+ $('den').textContent=o.n+' labelled · '+o.species+' species · '+o.unavailable+' unavailable · '+o.outside+' eligible outside Top-5'
+ $('perf').innerHTML=table(['Method','Hits','Accuracy','Preserved','Recovered','Lost','Net','Abstain','Macro'],M.map(m=>{
+ const r=s[m];return [m,r.correct,bar(r.correct,r.n)+pct(r.accuracy),bar(r.preserved,o.correct)+r.preserved,bar(r.recovered,r.n-o.correct)+r.recovered,bar(r.lost,o.correct,true)+r.lost,r.net,r.abstentions,pct(r.macroAccuracy)]}))
+ taxa()
+}
+function relations(){
+ const field=metrics[$('metric').value],g=$('sub').value,cond=field==='conditional',arr=(cond?D.conditional:D.pairs).filter(r=>r.group===g)
+ $('definition').textContent=cond?'How often is the column correct when the row is correct?':'Compare the row with the column over the whole selected population.'
+ $('heat').innerHTML=table(['Row / column',...P],P.map(a=>[a,...arr.filter(r=>r.first===a).map(r=>{
+ const n=cond?r.firstCorrect:r.n,v=cond?r.bothCorrect:r[field],p=n?v/n:0
+ return '<div style="padding:6px;background:rgba(30,150,119,'+(p*.48)+')">'+pct(n?p*100:null)+'<small>'+v+' / '+n+'</small></div>'})]))
+ const ex=['P1+P2','P1+P2+P3','P1+P2+P3+P4','P4+P6+P8','P7+P9']
+ $('combTable').innerHTML=table(['Combination','N','All correct','All incorrect','Mixed','Agree','Same wrong'],D.combos.filter(r=>r.group===g&&($('comb').selectedIndex||ex.includes(r.prompts))).map(r=>[r.prompts,r.n,...['allCorrect','allIncorrect','mixed','allAgree','sameWrong'].map(k=>r[k]+' · '+pct(r[k+'Pct']))]))
+}
+function taxa(){
+ const g=$('group').value,m=$('taxMethod').value,k=$('taxon').selectedIndex?'family':'expected',a={}
+ for(const c of D.cases){
+ if(!c.expected)continue
+ const hit=c.BioCLIP===c.expected
+ if(g.startsWith('R15.5')?(c.population==='current'||g.endsWith('primary')&&!c.primary||g.endsWith('flagged')&&!c.priorFlag):c.population!=='current')continue
+ if(g==='Without review flags'&&c.review||g==='BioCLIP correct'&&!hit||g==='BioCLIP incorrect'&&hit||g==='Within Top-5'&&c.availability!=='inside'||g==='Available'&&!c.rank||g==='New labelled'&&c.status!=='added'||g==='Previous labelled'&&c.status!=='previous')continue
+ ;(a[c[k]]??=[]).push(c)}
+ $('taxTable').innerHTML=table([$('taxon').value,'N','BioCLIP hits',m+' hits','Accuracy','Recovered','Lost','Abstain'],Object.keys(a).sort().map(t=>{
+ const rows=a[t],n=rows.length,b=rows.filter(c=>c.BioCLIP===c.expected).length,h=rows.filter(c=>c[m]===c.expected).length,r=rows.filter(c=>c[m]===c.expected&&c.BioCLIP!==c.expected).length
+ return [esc(t),n,b,h,pct(100*h/n),r,b-h+r,rows.filter(c=>!c[m]).length]}))
+}
+let matches=[],start=0
+const pic=c=>c.preview?'<img loading=lazy alt="Local photograph" src="thumbs/'+c.sha256+'.webp">':'<em>Original absent · cached scores only</em>'
+const result=(c,m)=>!c[m]?'Abstained':!c.expected?esc(c[m]):'<span class="'+(c[m]===c.expected?'yes">✓ ':'no">✗ ')+esc(c[m])+'</span>'
+function gallery(reset=true){
+ if(reset)start=0
+ const m=$('method').value,q=$('find').value.toLowerCase(),which=$('pop').selectedIndex
+ matches=D.cases.filter(c=>{
+ if((which?c.population==='current':c.population!=='current')||which===1&&!c.primary||![...c.aliases,c.expected,c.sha256,c.review,c[m],c.family].join(' ').toLowerCase().includes(q))return false
+ const b=c.expected&&c.BioCLIP===c.expected,h=c.expected&&c[m]===c.expected
+ return [true,c.status==='added',h&&!b,b&&!h&&c[m],!c[m],h,c.expected&&!h&&c[m],c.availability==='unavailable',c.availability==='outside',!c.expected||c.review,c.aliases.length>1,c.probable.length,c.status==='removed'][$('filter').selectedIndex]})
+ $('count').textContent=(matches.length?start+1:0)+'–'+Math.min(matches.length,start+12)+' of '+matches.length
+ $('prev').disabled=!start;$('next').disabled=start+12>=matches.length
+ $('gallery').innerHTML=matches.slice(start,start+12).map((c,i)=>'<button onclick="detail('+(start+i)+',true)">'+pic(c)+'<strong>'+esc(c.expected||'Review label')+'</strong><br>'+result(c,m)+'<br><small>'+esc(c.photo.split('/').pop())+'</small></button>').join('')
+ detail(start,false)
+}
+function detail(idx,scroll){
+ const c=matches[idx],e=$('detail')
+ if(!c){e.innerHTML='';return}
+ const ns=[1,2,3,4,5],keys=['BioCLIP',...P,'Maximum','Average','Total','Prompt votes','Method votes']
+ const body=keys.map((k,i)=>{
+ const a=ns.map(j=>!i?c['cosine'+j]:c.columns[j-1][i<=9?i+4:i-10])
+ const best=Math.max(...a),won=a.filter(x=>x===best).length===1
+ return [k,...a.map((v,j)=>'<span title="'+v+'" class="'+(won&&v===best?'win ':'')+(c['name'+(j+1)]===c.expected?'hit':'')+'">'+(won&&v===best?'★ ':'')+(i>12?v:f(v))+'</span>'),i<13?result(c,k):i===13?result(c,'Prompt voting'):result(c,'Double voting 2/3'),i<10?f(i?c[k+'Margin']:c.margin):'—',i<10?(i?c[k+'Rank']:c.rank)??'—':'—']})
+ e.innerHTML='<div class=hero>'+pic(c)+'<div><small>'+esc(c.population)+' · '+c.status+' · '+c.imageSource+'</small><h2>'+esc(c.expected||'Unresolved label')+'</h2>'+esc(c.photo)+'<p>'+esc(c.review)+' · '+c.availability+' · '+esc(c.expectedRepresentation)+'</p>BioCLIP '+result(c,'BioCLIP')+' · margin '+f(c.margin)+'<br>BN final '+result(c,'BN final')+' · '+esc(c.reason)+'<br>Unanimity '+result(c,'Double voting 3/3')+'</div></div><p>★ Unique high score · underline indicates expected species · hover for full precision. BioCLIP rank is global within the recorded scope. Prompt ranks use the five candidates.</p>'+table(['Measure',...ns.map(j=>'#'+j+' '+c['name'+j]),'Winner','Margin','Target rank'],body)+
+ '<details><summary>Source paths, hash and probable duplicate hashes</summary>'+c.aliases.map(p=>c.population==='current'?'<a href="file:///D:/birdnet-photos/'+p.split('/').map(encodeURIComponent).join('/')+'">'+esc(p)+'</a>':esc(p)).join('<br>')+'<br>'+c.sha256+'<br>'+c.probable.join('<br>')+'</details><h3>Exact prompts and token counts</h3>'+
+ ns.map(j=>{const p=D.provenance[c['uuid'+j]];return '<details><summary>'+esc(c['name'+j])+' · '+c['source'+j]+' · '+esc(p.profile)+'</summary>'+p.texts.map((t,i)=>'<p><b>P'+(i+1)+' · '+p.tokens[i]+' tokens</b><br><code>'+esc(t)+'</code></p>').join('')+'</details>'}).join('')
+ if(scroll)e.scrollIntoView()
+}
+$('group').onchange=performanceView
+for(const id of ['taxon','taxMethod'])$(id).onchange=taxa
+for(const id of ['sub','metric','comb'])$(id).onchange=relations
+for(const id of ['pop','method','filter','find'])$(id).oninput=()=>gallery()
+$('prev').onclick=()=>{start-=12;gallery(false)}
+$('next').onclick=()=>{start+=12;gallery(false)}
+performanceView();relations();gallery()
+</script></html>

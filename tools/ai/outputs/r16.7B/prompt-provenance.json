@@ -1,0 +1,834 @@
+{
+  "selection": "Exclude the two fixed candidates. Descending Top-10 appearances, ascending mean rank on appearances, ascending UUID.",
+  "shortlists": [
+    {
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "name": "Spotted Owlet",
+      "ranks": [
+        2,
+        2,
+        3,
+        2,
+        4,
+        3
+      ],
+      "mean": 2.6666666666666665
+    },
+    {
+      "uuid": "3f4ed27b-cdaa-43d7-9cc2-4e0497a235a8",
+      "name": "Brown Boobook",
+      "ranks": [
+        4,
+        3,
+        5,
+        3,
+        7,
+        4
+      ],
+      "mean": 4.333333333333333
+    },
+    {
+      "uuid": "4220fb34-4a41-4b6f-a26d-c945efd5b324",
+      "name": "Northern Boobook",
+      "ranks": [
+        5,
+        6,
+        4,
+        4,
+        10,
+        5
+      ],
+      "mean": 5.666666666666667
+    },
+    {
+      "uuid": "14c37418-38a6-4a9b-9fd1-18fc3c01955c",
+      "name": "Mountain Scops-Owl",
+      "ranks": [
+        6,
+        8,
+        7,
+        8,
+        3,
+        7
+      ],
+      "mean": 6.5
+    },
+    {
+      "uuid": "f46f1806-46ab-46ab-8e86-207f6537b16d",
+      "name": "Oriental Scops-Owl",
+      "ranks": [
+        7,
+        7,
+        9,
+        5,
+        6,
+        6
+      ],
+      "mean": 6.666666666666667
+    },
+    {
+      "uuid": "022930af-02fb-475a-b604-5d10f58cb844",
+      "name": "Violet Cuckoo",
+      "ranks": [
+        9,
+        9,
+        5,
+        10
+      ],
+      "mean": 8.25
+    },
+    {
+      "uuid": "cb8e99a5-fae7-4dab-80ca-6b024730d5b5",
+      "name": "Lineated Barbet",
+      "ranks": [
+        10,
+        10,
+        9,
+        8
+      ],
+      "mean": 9.25
+    },
+    {
+      "uuid": "ade9c163-5652-4384-b204-833fa0dc7dbb",
+      "name": "Spotted Wood-Owl",
+      "ranks": [
+        8,
+        5,
+        10
+      ],
+      "mean": 7.666666666666667
+    },
+    {
+      "uuid": "c3611bb1-bc45-4cf8-8cca-e465163ff50e",
+      "name": "Speckled Piculet",
+      "ranks": [
+        8,
+        9,
+        9
+      ],
+      "mean": 8.666666666666666
+    },
+    {
+      "uuid": "44ad5274-326c-45d8-bc01-cc445798c4e7",
+      "name": "Banded Broadbill",
+      "ranks": [
+        10,
+        7
+      ],
+      "mean": 8.5
+    },
+    {
+      "uuid": "ca2f8bd0-7a95-4c9f-a054-48d5a8418f7e",
+      "name": "Dark-sided Flycatcher",
+      "ranks": [
+        6
+      ],
+      "mean": 6
+    },
+    {
+      "uuid": "b9f310f1-dfb5-40db-9e28-8c0249d4aace",
+      "name": "Asian Emerald Cuckoo",
+      "ranks": [
+        8
+      ],
+      "mean": 8
+    }
+  ],
+  "prompts": [
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 33,
+      "vectorSha256": "8f71c5d7d6b0c4ce286c441854a0d5d13c153517f5e12a728206017c7a8043e1",
+      "encoding": "R15.5 generated canonical cached"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P2",
+      "text": "an image of Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 28,
+      "vectorSha256": "7af48a42544483d61db524781819567b53d30d5f7a8d0b69d79b3341acc22248",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P3",
+      "text": "an image of Strigiformes Strigidae Taenioptynx brodiei.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 21,
+      "vectorSha256": "95747cf24585ae126fc20fceafb5b8aee4ddce681170a0a4a4e0a8a26235b387",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P4",
+      "text": "an image of Strigiformes Strigidae Taenioptynx brodiei, with pale crown spots.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 26,
+      "vectorSha256": "6011ed4dfc69220dd69ffc6826396fd0d7daed4c97e8f187218f0c1fed8106ff",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P5",
+      "text": "an image of Strigiformes Strigidae Taenioptynx brodiei showing pale crown spots.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 25,
+      "vectorSha256": "4e76307ded6899d205d5907ddcc9388063a0119448e7052140683b9f393b019d",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P6",
+      "text": "an image of Strigiformes Strigidae Taenioptynx brodiei. The bird has pale crown spots.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 28,
+      "vectorSha256": "a553619248c3d5ddec083bf2f9bc1549d8192c994f7d58bffe08fb485a490ec4",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P7",
+      "text": "an image of an owlet with pale crown spots, Strigiformes Strigidae Taenioptynx brodiei.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 29,
+      "vectorSha256": "4e0224d05c4b06a5811b3ac86f0dba45c2b77f9155e808e3f88b4f3218b6ae91",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P8",
+      "text": "an image of Taenioptynx brodiei with pale crown spots.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 18,
+      "vectorSha256": "f4acfad83fd4a88a85a5ca4ae08f8ee1e7e7331f932fad889283195e2f553d75",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Collared Owlet",
+      "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "scientific": "Taenioptynx brodiei",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Taenioptynx",
+        "brodiei"
+      ],
+      "common": "Collared Owlet",
+      "treeColumn": null,
+      "representation": "generated_canonical",
+      "position": "P9",
+      "text": "an image of an owlet with pale crown spots.",
+      "trait": "pale crown spots",
+      "source": "https://www.owlpages.com/owls/species.php?s=1880",
+      "tokens": 13,
+      "vectorSha256": "4771be257623779de1f184cdbae73e31acdd211399f661ba351454217744893b",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Glaucidium cuculoides with common name Asian Barred Owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 31,
+      "vectorSha256": "265c2efac1e3a488f6a3fe120cd63440a251b3b91723694690906e486b9b19dc",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Strigiformes Strigidae Glaucidium cuculoides with common name Asian Barred Owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 26,
+      "vectorSha256": "a2fa9f03cfee279cd89531d9c2af86957e88a51696b2624ce19d2c9e6aa7d503",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Strigiformes Strigidae Glaucidium cuculoides.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 19,
+      "vectorSha256": "b6fd072c539e19db9ffd5e34fb8e8744037649d9244f6d022bb1ff818beca7e8",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Strigiformes Strigidae Glaucidium cuculoides, with a barred brown breast.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 25,
+      "vectorSha256": "b5eb0fed02f436ba0d1bcaf9b209eafda1926cbffdcfbd97e547ecfeb7e01863",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Strigiformes Strigidae Glaucidium cuculoides showing a barred brown breast.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 24,
+      "vectorSha256": "d39d4a7caac6a8e24822796d71f0b5840e1bd190a806ee0dccf48d624f84124e",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Strigiformes Strigidae Glaucidium cuculoides. The bird has a barred brown breast.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 27,
+      "vectorSha256": "bbad690124608986b422675bc8a222ba34f6fd2afbb7c108526d213704a6d22a",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of an owlet with a barred brown breast, Strigiformes Strigidae Glaucidium cuculoides.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 28,
+      "vectorSha256": "807ce1dd328004207920783d602e0f800b188de7227530a3eb98b3a11a1700f7",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Glaucidium cuculoides with a barred brown breast.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 17,
+      "vectorSha256": "0493fd4a1f47fc46b5da4f35f8ae4e090f723e41c4ab624f27751072e13ac329",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Asian Barred Owlet",
+      "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+      "scientific": "Glaucidium cuculoides",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Glaucidium",
+        "cuculoides"
+      ],
+      "common": "Asian Barred Owlet",
+      "treeColumn": "351649",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of an owlet with a barred brown breast.",
+      "trait": "a barred brown breast",
+      "source": "https://www.owlpages.com/owls/species.php?s=2130",
+      "tokens": 14,
+      "vectorSha256": "61602ea87e68129e81bc0410f9234e2acefee1c4ed33f08c5f9921a93eb3ef26",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P1",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Athene brama with common name Spotted owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 28,
+      "vectorSha256": "fb0ccffc80d20b077ea4ca62c746ab4f1f2f8aa94278b4cce5a03bd0cb726d5e",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P2",
+      "text": "an image of Strigiformes Strigidae Athene brama with common name Spotted owlet.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 23,
+      "vectorSha256": "66a96ed9b82293ce4b970e7ed916d5401645559ca512ef1ae0cec2803c7b4122",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P3",
+      "text": "an image of Strigiformes Strigidae Athene brama.",
+      "trait": null,
+      "source": "R15.5 / TreeOfLife",
+      "tokens": 17,
+      "vectorSha256": "7f46ce95bf042dd100fd9dfb2d805b03bdc57f12cf5aead998fd6f610fea9531",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P4",
+      "text": "an image of Strigiformes Strigidae Athene brama, with white-spotted brown wings.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 24,
+      "vectorSha256": "56a41222bbd2b50eaff1ca5fe42f6cefba634b9926b008f1582da39a2f22b77b",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P5",
+      "text": "an image of Strigiformes Strigidae Athene brama showing white-spotted brown wings.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 23,
+      "vectorSha256": "cf1a3451bee873395c80fb4e716028bc0ec9a118fc160ffd749b3f9cb4a493aa",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P6",
+      "text": "an image of Strigiformes Strigidae Athene brama. The bird has white-spotted brown wings.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 26,
+      "vectorSha256": "f1d4151cd21f96f290a8e586a017ae81e42da770e04e70d710fa80fdf4f55d32",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P7",
+      "text": "an image of an owlet with white-spotted brown wings, Strigiformes Strigidae Athene brama.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 27,
+      "vectorSha256": "a0dc2cc50999afeeeb4db7beec58dd2ee57ebd1c092aaaac88bc8ab96163c4ec",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P8",
+      "text": "an image of Athene brama with white-spotted brown wings.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 16,
+      "vectorSha256": "f3eed7b9b365cd150811e5ebc3df6a7aca2093cf1ca86cd3c81537524d158033",
+      "encoding": "R16.7B independent CUDA FP32"
+    },
+    {
+      "species": "Spotted Owlet",
+      "uuid": "bb892c55-fb94-4872-bfbb-94beb25d6231",
+      "scientific": "Athene brama",
+      "lineage": [
+        "Animalia",
+        "Chordata",
+        "Aves",
+        "Strigiformes",
+        "Strigidae",
+        "Athene",
+        "brama"
+      ],
+      "common": "Spotted owlet",
+      "treeColumn": "351615",
+      "representation": "published",
+      "position": "P9",
+      "text": "an image of an owlet with white-spotted brown wings.",
+      "trait": "white-spotted brown wings",
+      "source": "https://www.owlpages.com/owls/species.php?s=3000",
+      "tokens": 15,
+      "vectorSha256": "9ca2b4e1efa8d01c1f1a533564ae541d21a5c4e745e16eb80cf38f79440790d3",
+      "encoding": "R16.7B independent CUDA FP32"
+    }
+  ],
+  "frozenSha256": "59a30e47be70ce74fbd18da17160879cf2201c1a49384b401f962de9892dd032",
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "baseline": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+  "encoder": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "context": 77,
+  "officialCache": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+  "textCache": "683f98ea4270ffe0217e8c050f1df8dc18443d990cce67ec2fb13179fe75d335"
+}

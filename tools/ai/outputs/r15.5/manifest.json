@@ -1,0 +1,110 @@
+{
+  "version": "R15.5",
+  "status": "staged research only",
+  "profile": "R15.4 verified + Besra correction",
+  "model": "imageomics/bioclip-2",
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "treeFiles": {
+    "txt_emb_species.json": "4648928b006f85d83d28e5a27074ca9363465d82e778d708b369c5eaf54b8ef5",
+    "txt_emb_species.npy": "c72442de7b0cb7fcb55ab7ca08099d0f42fbd6769efe16ca64c1daa7a8b87db2"
+  },
+  "encoderSha256": "e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b",
+  "precision": "INT8 ONNX",
+  "preprocessing": {
+    "input": "RGB float32 /255",
+    "resize": "bilinear antialias",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "catalogue": {
+    "file": "birds.json",
+    "datasetVersion": "0.2.3",
+    "schemaVersion": "2.0.0",
+    "taxonomyVersion": "eBird/Clements v2026",
+    "masterSha256": "03dd1ae36a42a1172ddfd8e9d88f66991e5786304e2597b21dbfa8278b82cda2",
+    "speciesCount": 711,
+    "recorded": 660,
+    "potential": 51,
+    "pendingReview": 13,
+    "unresolved": 3
+  },
+  "mappingVersion": "R15.4 verified",
+  "mappingManifestSha256": "1da56ada5efe824897f7779ee1ccf7502bfc34aa3f946c4af7c2239742c2b38b",
+  "mappingSourceSha256": "9792bdedee7fee34943ef4f6fa19426517bcfc3fd0717a052f946372f272fb2d",
+  "baseSha256": "fb385f3ab23853e05b582b631ce81acf86de918044e96023a91c8f19fd17a885",
+  "suffixSha256": "4d315100839958e85f7de71bf597e96905e6c2a9cd36272b74486ee1257111d5",
+  "generated": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "format": "711 x 768 little-endian float32",
+  "published": 675,
+  "experimental": 36,
+  "eligibility": {
+    "recorded": 625,
+    "includingPotential": 675,
+    "defaultPolicy": "verifiedRecorded",
+    "optional": [
+      "potentialOnly",
+      "potentialListed"
+    ],
+    "excluded": [
+      "unsupported",
+      "unresolved"
+    ]
+  },
+  "scoring": {
+    "scale": 100.00000762939453,
+    "method": "eligible unit dot product, stable descending, filtered softmax",
+    "ancestors": "sum species probabilities above 1e-9 using source lineage"
+  },
+  "evaluation": {
+    "r14": {
+      "unmapped-species.csv": "228da8ff7cf24f7c4be0b447e6dba021f5f9451d7c259c3915a794c5733c2af3",
+      "coverage.csv": "4eb6f023572a3df3e28e6909ebf109016f02c2bf7c7156bed7ce591d4426d2a5",
+      "summary.json": "09583638e85e2f6c17624d0351cc8bafb89953c76e2046d7cbf8d74182c95655"
+    },
+    "images": "108642e156e503b946b92bb931144d2fa5bcd4c42daa58a4238b5930c409e1a9",
+    "cases": "e9839e636e41902207ba45c6c6d1c384a92079d439392d84bbfb5649f64bda2f",
+    "replay": "285c7325dbb1ca0b34a08d12515ff548b0c89cf7c70ad887f57c9c3ba9369f47",
+    "v08": "a2b0118902811fbdf8b0c5c4bdc6b5d1a367127e53b5eeecd034d6fa7cf8c9bd"
+  },
+  "sha256": {
+    "baseline.json": "b112d57ed8799a553b92bc2760e4ab158bdc7df9cef77a3e372475c6920cf303",
+    "baseline.f32": "df4e169ce6b2a8cd5dbda7768e53ea7a3014a3b64baa91c5cdd6120412443d89",
+    "cache.json": "6fc1c855324d2e8fae964897ec8cb89d87747449f2c13caa6249adf5c93aa86a",
+    "representation-provenance.csv": "24cea916b91c942d94a59ad8e653262f324961c8ddf793eaf7e6adf2bda2bad0",
+    "master/birds.json": "b2a1289fe56e17ce5b5c6d19bd05a770e3fcb941feff0cc972a4becedd64a4b3",
+    "master/manifest.json": "ceafcd8f75ad33262725c3b85812bf4c7b8c3d22c0ec937ad5cf7f8d52c7e280",
+    "occurrence/cambodia.json": "24d0dbf68d0ae8f2bc5afbd8a0d7e7299f4a0c3e1cff9281281c25c657864d4c"
+  }
+}

@@ -21,3 +21,31 @@ The workbook was obtained on 15 December 2026 from a [pinned Birdview mirror](ht
 The owner supplied `Illustration eBirds of Cambodia 667 with List v6.pdf` (pages 104–147) for occurrence categories and `birds.json` for prototype references. The [Avibase Cambodia checklist](https://avibase.bsc-eoc.org/checklist.jsp?region=KH) informed regional split decisions. The [dataset documentation](docs/research/BETA-01C-Cambodian-Dataset.md) explains the reconciliation. The [master](data/master/birds.json) records source versions, hashes and row locators.
 
 Retain the AviList attribution, license link and description of changes when sharing the adapted taxonomy. The AviList license does not grant rights to the owner's documents, photographs or model assets.
+
+## Official BioCLIP classification (R12)
+
+BirdNet uses the [Imageomics BioCLIP 2 model](https://huggingface.co/imageomics/bioclip-2) (MIT model card) through a local ONNX conversion and a subset of published [TreeOfLife-200M](https://huggingface.co/datasets/imageomics/TreeOfLife-200M) taxonomy and species vectors (dataset card CC0-1.0). See [R12 provenance](docs/research/R12-Official-BioCLIP-Integration.md). No source photographs accompany these vectors. Separate rights for photographs and the Cambodian catalogue still apply.
+
+Reference implementation and classification logic from [Imageomics pybioclip](https://github.com/Imageomics/pybioclip), version 2.1.6. Its distribution includes the following notice.
+
+MIT License
+
+Copyright (c) 2024-2025 John Bradley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

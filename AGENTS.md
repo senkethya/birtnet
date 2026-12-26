@@ -17,3 +17,6 @@ For UI changes, follow [BN-DOC-008 UI/UX Design Guidelines](docs/BN-DOC-008-UI-U
 
 ## Completion report
 List changed files, decisions, tests actually run and results, failures/limitations, and acceptance criteria met. Never claim a test or model evaluation passed without evidence. Stop at task boundary. Do not commit secrets, private photos, unlicensed datasets or large model binaries. Do not provision cloud services or spend money without approval.
+
+## Repository files
+Track source, tests, lockfiles, approved catalogue data, explicitly labelled research inputs, frozen manifests, checksums and prompt provenance. Follow [the checkpoint guide](docs/Pre-V1-Checkpoint.md). Preserve pinned file bytes. Review new paths and staged sizes explicitly, including files already tracked. Never stage private media, credentials, local settings, model binaries, vector caches, bulk experiment exports, dependency trees or builds. Keep original inputs and frozen outputs backed up outside Git. Never overwrite a historical run during verification.

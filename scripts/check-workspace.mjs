@@ -1,0 +1,242 @@
+/* global window, document, File */
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import console from 'node:console'
+import { Buffer } from 'node:buffer'
+
+const server = await createServer({ server: { host: '127.0.0.1', port: 5199, watch: null } })
+await server.listen()
+const origin = server.resolvedUrls.local[0]
+const browser = await chromium.launch({ channel: 'chrome' })
+const page = await browser.newPage()
+const errors = []
+page.on('pageerror', error => errors.push(error.message))
+page.setDefaultTimeout(15000)
+page.on('console', msg => { if (msg.type() === 'error') console.error(msg.text().slice(0,200)) })
+page.on('response', r=>{if(r.status()>=400)console.log('HTTP', r.status(), r.url())})
+let calls = 0
+try {
+  await page.route('**/favicon.ico', r => r.fulfill({status:204}))
+  await page.goto(origin + 'research/identify', { timeout: 90000 })
+  await page.locator('.research-context').getByText('C-V08', { exact: true }).waitFor()
+  assert.match(await page.locator('.research-context').innerText(), /405\/623/)
+  // Replace the entry point in this disposable page only. Never read a photograph or load a model.
+  await page.route('**/src/main.tsx*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    import React from '/node_modules/.vite/deps/react.js'
+    import DOM from '/node_modules/.vite/deps/react-dom_client.js'
+    import Workspace from '/src/app/ResearchWorkspace.tsx'
+    import '/src/app/foundation.css'
+    import '/src/app/shell.css'
+    window.encodes = 0
+    window.Worker = class extends window.Worker {
+      postMessage(request, ...args) {
+        if (request.type === 'identify') window.encodes++
+        super.postMessage(request,...args)
+      }
+    }
+    const ids = (await (await fetch('/data/occurrence/cambodia.json')).json()).verifiedRecorded
+    const result = { image: new Float32Array(768), matches: ids.map((id,i)=>({ id, score:i/700 })) }
+    result.image[0] = 1
+    const root = DOM.createRoot(document.getElementById('root'))
+    const state = { file:new File([], 'fixture'), result, language:'en' }
+    window.renderFixture = changes => root.render(React.createElement(Workspace, Object.assign(state,changes)))
+    document.body.className = 'container lab'
+    document.getElementById('root').className = 'workspace'
+    window.renderFixture({})
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{ window.copied=text }}})
+  ` }))
+  const vector = Buffer.alloc(3072)
+  vector.writeFloatLE(1)
+  await page.route('**/_research/prompts', route => {
+    calls++
+    return route.fulfill({ json: { revision: '2957b322090f9cb17ae72c71981c7218a28d81e0', context: 77,
+      rows: route.request().postDataJSON().map(() => ({ tokens: 5, vector: vector.toString('base64') })) } })
+  })
+  await page.reload({timeout:90000})
+  const blocks = page.locator('.research-block')
+  const [family,genus,species,edit,lab,board] = Array.from({ length: 6 }, (_,i) => blocks.nth(i))
+  const rows = section => section.locator('tbody tr')
+  const toggle = section => section.locator(':scope > summary').click()
+  await rows(species).nth(404).waitFor({timeout:60000})
+  assert.equal(await rows(family).count(), 93)
+  await toggle(genus)
+  assert.equal(await rows(genus).count(), 352)
+  await family.getByLabel('F01').check()
+  await family.getByLabel('Adaptive').check()
+  await genus.getByLabel('G08').check()
+  await rows(genus).first().locator('button').first().click()
+  assert.match(await genus.locator('.probe-detail').innerText(), /G02 .*G06/)
+  await species.getByLabel('C-V06.3').check()
+  assert.equal(await species.locator('th[aria-sort=descending]').innerText().then(v=>v.includes('C-V08')), true)
+  const ids = () => rows(species).evaluateAll(list => list.map(r=>r.dataset.id).sort())
+  const before = await ids()
+  await species.locator('th button').filter({hasText:'BioCLIP'}).click()
+  assert.deepEqual(await ids(),before)
+  const header = page.locator('.research-context')
+  const scope = species.getByLabel('Species retrieval')
+  const active = species.getByLabel('Species ranking method')
+  const familyMethod = family.getByLabel('Family retrieval method')
+  const genusMethod = genus.getByLabel('Genus retrieval method')
+  const familyPick = species.getByLabel('Family',{exact:true})
+  const genusPick = species.getByLabel('Genus',{exact:true})
+  assert.equal(await header.locator('.summary-row').count(),3)
+  assert.doesNotMatch(await header.locator('.recognition-summary').innerText(),/Correct answer/)
+  assert.equal(await active.inputValue(),'C-V08')
+  assert.equal(await family.locator('.summary-row').count(),3)
+  assert.equal(await genus.locator('.summary-row').count(),2)
+  const raw = section => rows(section).evaluateAll(list=>list.map(r=>[r.dataset.id,...[...r.cells].slice(2,-1).map(c=>c.textContent)]))
+  const scores = await Promise.all([raw(family),raw(genus),raw(species)])
+  const search = page.getByLabel('Correct Photo Species')
+  for (const name of ['Banded Kingfisher','កដបព្រៃ']) {
+    await search.fill(name)
+    await page.locator('.pair-options button').filter({hasText:'Lacedo pulchella'}).waitFor()
+  }
+  await search.fill('Lacedo pulchella')
+  await page.locator('.pair-options button').first().click()
+  for (const section of [family,genus,species]) assert.equal(await section.locator('tr[data-selected=true]').count(),1)
+  assert.deepEqual(await Promise.all([raw(family),raw(genus),raw(species)]),scores)
+  await search.fill('Blue Pitta')
+  await page.locator('.research-context .pair-options button').filter({hasText:'Blue Pitta'}).first().click()
+  assert.deepEqual(await Promise.all([raw(family),raw(genus),raw(species)]),scores)
+  await header.getByText('Clear',{exact:true}).click()
+  assert.deepEqual(await Promise.all([raw(family),raw(genus),raw(species)]),scores)
+  await search.fill('Lacedo pulchella')
+  await page.locator('.research-context .pair-options button').first().click()
+  await familyMethod.selectOption('Adaptive')
+  const initialGenus = await raw(genus)
+  assert.deepEqual(initialGenus,scores[1])
+  const activeFamily = await raw(family)
+  await genusMethod.selectOption('G08')
+  const activeGenus = await raw(genus)
+  // Switching active methods changes default display order only.
+  const byId = list => [...list].sort(([a],[b])=>a.localeCompare(b))
+  assert.deepEqual(byId(activeFamily),byId(scores[0]))
+  assert.deepEqual(byId(activeGenus),byId(scores[1]))
+  await active.selectOption('B')
+  await species.getByLabel('Global K').fill('7')
+  assert.equal(await rows(species).count(),7)
+  assert.equal(await active.inputValue(),'B')
+  const chosen = await ids()
+  await species.locator('th button').filter({hasText:'C-V08'}).click()
+  assert.deepEqual(await ids(),chosen)
+  assert.equal(await active.inputValue(),'B')
+  await scope.selectOption('genus')
+  await genusPick.selectOption('Lacedo')
+  const genusIds = await ids()
+  assert.equal(genusIds.length,1)
+  await scope.selectOption('union')
+  await familyPick.selectOption('Alcedinidae')
+  const overlap = await ids()
+  await scope.selectOption('family')
+  assert.deepEqual(await ids(),overlap)
+  await scope.selectOption('union')
+  await familyPick.selectOption('Phasianidae')
+  const conflict = await ids()
+  assert.equal(conflict.length,14)
+  assert.ok(conflict.includes(genusIds[0]))
+  await scope.selectOption('family')
+  assert.deepEqual(await raw(family),activeFamily)
+  assert.deepEqual(await raw(genus),activeGenus)
+  assert.match(await header.locator('[data-level=species]').innerText(),/Excluded by retrieval/)
+  assert.match(await header.locator('.selection-info').innerText(),/13\/623/)
+  await active.selectOption('C-V08')
+  assert.ok(await rows(species).count() > 0)
+  await species.getByLabel('Family',{exact:true}).selectOption('Phasianidae')
+  assert.equal(await rows(species).count(),13)
+  await species.getByText('Copy Markdown').click()
+  assert.match(await page.evaluate(()=>window.copied), /Lacedo pulchella/)
+  const jsonFile = page.waitForEvent('download')
+  await species.getByText('Export JSON').click()
+  const table = JSON.parse(readFileSync(await (await jsonFile).path(),'utf8'))
+  assert.equal(table.expectedSpecies.genus,'Lacedo')
+  assert.equal(table.rows.length,13)
+  assert.equal(table.selection.retained,13)
+  for (const level of ['family','genus','species']) {
+    const region = header.locator('[data-level=' + level + ']')
+    const section = {family,genus,species}[level]
+    const local = section.locator('.summary-row[data-active=true]')
+    assert.equal(await region.getAttribute('data-method'),await local.getAttribute('data-method'))
+    assert.deepEqual(await region.locator('div').allTextContents(), await local.locator('div').allTextContents())
+    assert.ok((await page.evaluate(()=>window.copied)).includes('| ' + level + ' |'))
+  }
+  assert.deepEqual(table.summaries.filter(s=>s.active).map(s=>s.method),['Adaptive','G08','C-V08'])
+  assert.equal(table.summaries.find(s=>s.level==='species' && s.active).status,'excluded')
+  const csvFile = page.waitForEvent('download')
+  await genus.getByText('Export CSV').click()
+  const csv = readFileSync(await (await csvFile).path(),'utf8')
+  for (const level of ['family','genus','species']) assert.ok(csv.includes('"' + level + '"'))
+  assert.match(csv,/Lacedo pulchella/)
+  assert.equal(await page.evaluate(()=>window.encodes),0)
+  assert.equal(calls,0)
+  assert.ok(table.rows.some(r=>r.scores['C-V06.3'] === null))
+  await toggle(edit)
+  await edit.getByText('Edit traits').click()
+  page.once('dialog', d => d.accept())
+  await edit.getByText('Cancel',{exact:true}).click()
+  console.log('Ranking checks complete')
+  await toggle(lab)
+  const text = lab.locator('.prompt-row textarea').first()
+  const batch = lab.locator('.prompt-batch textarea')
+  const experiment = { name: 'Batch check', prompts: ['  Test  prompt. ', 'Second prompt.'] }
+  await batch.fill(JSON.stringify(experiment))
+  await lab.getByText('Load and Encode All',{exact:true}).click()
+  await lab.locator('output').first().getByText('1.000000').waitFor()
+  await lab.getByRole('tab',{name:'JSON Results'}).click()
+  const report = async () => JSON.parse(await lab.locator('pre').innerText())
+  const result = await report()
+  assert.equal(result.name,experiment.name)
+  assert.deepEqual(result.results.map(row => row.prompt),experiment.prompts)
+  await batch.fill('{')
+  await lab.getByText('Load Prompts',{exact:true}).click()
+  await lab.getByRole('alert').waitFor()
+  assert.deepEqual(await report(),result)
+  assert.equal(result.expectedSpecies.genus,'Lacedo')
+  await family.getByLabel('G06').check()
+  await page.evaluate(()=>window.renderFixture({crop:{x:1,y:2,width:4,height:6}}))
+  assert.deepEqual((await report()).results,result.results)
+  assert.equal((await report()).expectedSpecies.family,'Alcedinidae')
+  await lab.getByText('Copy JSON',{exact:true}).click()
+  assert.deepEqual(JSON.parse(await page.evaluate(()=>window.copied)),await report())
+  console.log('Lab checks complete')
+  await toggle(board)
+  await board.getByText('Record result',{exact:true}).click()
+  await board.locator('article').waitFor()
+  for (const label of ['Filtered JSON','Filtered CSV']) {
+    const download = page.waitForEvent('download')
+    await board.getByText(label).click()
+    const body = readFileSync(await (await download).path(),'utf8')
+    assert.match(body,/Lacedo pulchella/)
+    assert.match(body,/Alcedinidae/)
+  }
+  await lab.getByRole('tab',{name:'Component View'}).click()
+  await text.fill('Edited')
+  await lab.getByRole('tab',{name:'JSON Results'}).click()
+  await lab.getByText('Copy JSON',{exact:true}).click()
+  const edited = JSON.parse(await page.evaluate(()=>window.copied))
+  assert.deepEqual(edited,await report())
+  assert.equal(edited.results[0].cosine,null)
+  assert.equal(edited.results[0].tokens,null)
+  assert.deepEqual(edited.results[1],result.results[1])
+  assert.equal(edited.expectedSpecies.genus,'Lacedo')
+  await page.setViewportSize({width:375,height:800})
+  await page.evaluate(()=>window.renderFixture({language:'km'}))
+  await page.getByText('ចំណាត់ថ្នាក់អំបូរ',{exact:true}).waitFor()
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth <= window.innerWidth))
+  await page.evaluate(()=>window.renderFixture({file:new File([],'second'),result:undefined}))
+  await page.locator('.research-context').getByText('second',{exact:false}).waitFor()
+  assert.equal((await report()).expectedSpecies,null)
+  assert.equal(calls,1)
+  await page.reload({timeout:90000})
+  await board.locator('article').waitFor({state:'attached'})
+  assert.equal(await board.locator('article').count(),1)
+  assert.deepEqual(errors,[])
+  console.log('Workspace, synthetic scores, expected labels, prompt tabs, exports, editor, Khmer and mobile passed')
+} catch (error) {
+  console.error(errors, (await page.locator('body').innerText()).slice(0,300))
+  throw error
+} finally {
+  await browser.close()
+  await server.close()
+}

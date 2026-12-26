@@ -1,17 +1,18 @@
+import { officialData, type OfficialData } from '../modules/identification/official'
 import { validateRegion } from '../modules/identification/eligibility'
-import { checkUnit, dimensions, type Species, type SpeciesRepository } from '../modules/identification/service'
+import { checkUnit, dimensions, type Species, type Embeddings } from '../modules/identification/service'
 import { khmerNames } from '../modules/bird/names'
 
-import { active, cacheName, hashes, revision, sha256, source, type Name } from './release'
+import { active, cacheName, hashes, revision, legacyHashes, sha256, source, type Name } from './release'
 
 type Read = ReturnType<typeof source>
 
-async function checked(name: Name, read: Read): Promise<ArrayBuffer> {
+async function checked(name: Name, read: Read, pins = hashes): Promise<ArrayBuffer> {
   const response = await read(name)
   const data = name.endsWith('.json')
     ? new TextEncoder().encode(JSON.stringify(await response.json())).buffer
     : await response.arrayBuffer()
-  if (await sha256(data) !== hashes[name]) throw new Error('Checksum mismatch for ' + name)
+  if (await sha256(data) !== pins[name]) throw new Error('Checksum mismatch for ' + name)
   return data
 }
 
@@ -20,7 +21,7 @@ export async function installedAssets() {
   const release = await active(cache)
   if (!release) throw new Error('Missing installation')
   const read = source(cache, release)
-  const data = await repository(read).load()
+  const data = await repository(read, release.protocol).load()
   return { data, bytes: new Uint8Array(await checked('encoder.onnx', read)) }
 }
 
@@ -46,7 +47,7 @@ export function joinRows(catalogue: Species[], rows: Row[]) {
   })
 }
 
-export function repository(read: Read): SpeciesRepository {
+export function repository(read: Read, protocol: number): { load(): Promise<Embeddings & { official?: OfficialData }> } {
   return { async load() {
     const [birds, dataset, embeddings, binary] = await Promise.all([
       checked('birds.json', read), checked('dataset.json', read), checked('embeddings.json', read), checked('text.f32', read),
@@ -70,6 +71,12 @@ export function repository(read: Read): SpeciesRepository {
     for (let i = 0; i < vectors.length; i++) vectors[i] = view.getFloat32(i * 4, true)
     for (let i = 0; i < vectors.length; i += dimensions) checkUnit(vectors.subarray(i, i + dimensions))
     const localized = khmerNames(master.names)
-    return { species: species.map(bird => ({ ...bird, khmerName: localized.get(bird.id)?.primary })), vectors }
+    const catalogue = species.map(bird => ({ ...bird, khmerName: localized.get(bird.id)?.primary }))
+    const pins = protocol === 2 ? legacyHashes : hashes
+    const official = protocol >= 2 ? officialData(
+      JSON.parse(decoder.decode(await checked('official.json', read, pins))),
+      await checked('official.f32', read, pins), catalogue, revision,
+    ) : undefined
+    return { species: catalogue, vectors, official }
   } }
 }

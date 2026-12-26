@@ -30,7 +30,7 @@ interface Master extends Omit<Release, 'masterSha256'> {
     externalReferences: { sequence: number, avibaseId: string }
     legacyReferences: Array<{ englishName?: string, sourceId: string, decision?: string, relationship?: string }>
   }>
-  genera: Array<{ id: string, familyId: string }>
+  genera: Array<{ id: string, familyId: string, scientificName: string }>
   families: Array<{ id: string, scientificName: string, orderId: string }>
   orders: Array<{ id: string, scientificName: string }>
   descriptions: Array<{ speciesId: string, languageCode: string, overview?: string | null, reviewStatus: string }>
@@ -78,7 +78,7 @@ export function withKnowledge(master: Master, release: Release, knowledge: Knowl
 export function projectBirds(master: Master): Bird[] {
   const orders = new Map(master.orders.map(o => [o.id, o.scientificName]))
   const families = new Map(master.families.map(f => [f.id, f]))
-  const genera = new Map(master.genera.map(g => [g.id, families.get(g.familyId)]))
+  const genera = new Map(master.genera.map(g => [g.id, g]))
   const aliases = new Map<string, string | null>()
   const spelling = new Map<string, string>()
   const scientific = new Set<string>()
@@ -114,7 +114,8 @@ export function projectBirds(master: Master): Bird[] {
   }
   const localized = khmerNames(master.names)
   const rows = master.species.map(function project(bird): Bird {
-    const family = genera.get(bird.genusId)
+    const genus = genera.get(bird.genusId)
+    const family = genus && families.get(genus.familyId)
     const order = family && orders.get(family.orderId)
     if (!family || !order) throw new Error('Missing family or order')
     if (bird.occurrenceStatus !== 'RECORDED' && bird.occurrenceStatus !== 'POTENTIAL') {
@@ -132,6 +133,7 @@ export function projectBirds(master: Master): Bird[] {
     const assessment = assessments.get(bird.id)
     return {
       id: bird.id, englishName: bird.englishName, scientificName: bird.scientificName,
+      familyId: family.id, genusId: bird.genusId, genus: genus.scientificName,
       family: family.scientificName, order, overview, gallery: [], historicalScientific: [],
       occurrence: bird.occurrenceStatus, sequence: bird.externalReferences.sequence,
       khmerName: khmer?.primary,

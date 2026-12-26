@@ -1,0 +1,12 @@
+{
+  "file": "birds.json",
+  "datasetVersion": "0.2.3",
+  "schemaVersion": "2.0.0",
+  "taxonomyVersion": "eBird/Clements v2026",
+  "masterSha256": "03dd1ae36a42a1172ddfd8e9d88f66991e5786304e2597b21dbfa8278b82cda2",
+  "speciesCount": 711,
+  "recorded": 660,
+  "potential": 51,
+  "pendingReview": 13,
+  "unresolved": 3
+}

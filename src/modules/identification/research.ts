@@ -7,6 +7,7 @@ export interface Reference<T = Float32Array> { index: number, referenceId: strin
 export interface Profile {
   id: string
   scientificName: string
+  encodedPrompt?: { text: string, tokens: number }
   descriptions: Record<string, string[]>
   characteristic: Float32Array | null
   references: Reference[]

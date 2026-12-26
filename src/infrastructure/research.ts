@@ -95,7 +95,7 @@ const weightKey = 'birdnet.research.weights'
 
 export function readWeights() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(weightKey) ?? '{}')
+    const saved = JSON.parse(localStorage.getItem(weightKey) ?? sessionStorage.getItem(weightKey) ?? '{}')
     const { characteristic, reference, three = 75, five = 75 } = saved
     if ([characteristic, reference, three, five].every(n => Number.isInteger(n) && n >= 0 && n <= 100)) {
       return { characteristic: Number(characteristic), reference: Number(reference), three: Number(three), five: Number(five) }
@@ -105,6 +105,6 @@ export function readWeights() {
 }
 
 export function rememberWeights(weights: ReturnType<typeof readWeights>) {
-  try { sessionStorage.setItem(weightKey, JSON.stringify(weights)) }
+  try { localStorage.setItem(weightKey, JSON.stringify(weights)) }
   catch { /* React still retains both settings for this page. */ }
 }

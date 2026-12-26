@@ -1,0 +1,6 @@
+# Install after the existing requirements-win-cu130.lock
+pybioclip==2.1.6
+pandas==3.1.2
+prettytable==3.19.0
+python-dateutil==4.0.0
+tzdata==2026.6

@@ -1,0 +1,2582 @@
+{
+  "schemaVersion": "1.0.0",
+  "researchVersion": "R15.3",
+  "status": "experimental_input_only",
+  "date": "2026-12-19",
+  "model": {
+    "name": "imageomics/bioclip-2",
+    "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+    "dimensions": 768,
+    "publishedDatasetRevision": "5f2dc493b3dc0e544438a04038ab15faa646b749"
+  },
+  "baseline": {
+    "catalogueVersion": "0.2.3",
+    "mappedSpecies": 674,
+    "eligibleRecordedVectors": 601,
+    "catalogueSpecies": 711,
+    "eligibleRecordedSpecies": 626,
+    "stagedAssetDirectory": "tools/ai/outputs/r15.2"
+  },
+  "expected": {
+    "newExperimentalCanonicalVectors": 37,
+    "catalogueVectors": 711,
+    "defaultEligibleVectors": 626,
+    "optionalPotentialVectors": 49,
+    "regionalPolicyCounts": {
+      "verifiedRecorded": 25,
+      "unresolved": 6,
+      "unsupported": 2,
+      "potentialOnly": 4
+    },
+    "newlyEligibleDefaultVectors": 25
+  },
+  "policy": {
+    "preservePublishedVectors": true,
+    "allowUnverifiedAliasMapping": false,
+    "allowAutomaticOccurrenceChanges": false,
+    "oneVectorPerSpeciesPerExperiment": true,
+    "historicalEvidenceNotCanonical": true,
+    "publishedProbeIndicesDiagnosticOnly": true
+  },
+  "sources": {
+    "uploadedInputs": {
+      "birds(1).json": "523e859a8d0da6f50367590dc40934419c98dccaf58e6de5777bb4aa84d30cb6",
+      "diff.csv": "5e4c758f709d25b98ad7392e0cd6511fe0b2f49934a1d8af2618564e8b2cc94e",
+      "observation.csv.txt": "1b04232bd36fe33a792ab981412cb41d967d6ca3a255fd3d5fdb5865792a1501"
+    },
+    "upstreamMethod": "https://github.com/Imageomics/TreeOfLife-toolbox/blob/main/processing/scripts/make_txt_embedding.py",
+    "upstreamMethodDocumentation": "https://huggingface.co/datasets/imageomics/TreeOfLife-200M/blob/main/embeddings/README.md",
+    "verifiedContext": [
+      "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+      "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026/",
+      "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+      "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/feb11overview/feb11/"
+    ]
+  },
+  "records": [
+    {
+      "speciesId": "f69a5379-9d9d-4787-9175-2e8df9111056",
+      "englishName": "Little Bronze-Cuckoo",
+      "scientificName": "Chalcites minutillus",
+      "ebirdCode": "libcuc1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Cuculiformes",
+        "family": "Cuculidae",
+        "genus": "Chalcites",
+        "speciesEpithet": "minutillus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Cuculiformes",
+          "Cuculidae",
+          "Chalcites",
+          "minutillus"
+        ],
+        "Little Bronze-Cuckoo"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 343091,
+          "name": "Chrysococcyx minutillus",
+          "common": "Little bronze cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Chrysococcyx > minutillus"
+        }
+      ],
+      "holdReason": "Clements 2024 split Pied Bronze-Cuckoo from Little Bronze-Cuckoo. The older row may cover both.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=99AA2886F48B1EBE&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 119,
+          "section": "main",
+          "number": 247,
+          "englishName": "Little Bronze Cuckoo",
+          "scientificName": "Chrysococcyx minutillus",
+          "robson": {
+            "number": "252",
+            "englishName": "Little Bronze Cuckoo",
+            "scientificName": "Chrysococcyx minutillus"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Chrysococcyx minutillus (C. m. peninsulare)",
+        "findingsRaw": "Resident/visitor in southern and coastal Cambodia (subspecies peninsulare); older row 343091 covers pre-2024 broad concept including Pied Bronze-Cuckoo (C. crassirostris).",
+        "referencesRaw": "https://cornell.edu | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "e2daa305-76be-49a5-a37a-9e21a2229336",
+      "englishName": "Large Hawk-Cuckoo",
+      "scientificName": "Hierococcyx sparverioides",
+      "ebirdCode": "larhac2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Cuculiformes",
+        "family": "Cuculidae",
+        "genus": "Hierococcyx",
+        "speciesEpithet": "sparverioides"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Cuculiformes",
+          "Cuculidae",
+          "Hierococcyx",
+          "sparverioides"
+        ],
+        "Large Hawk-Cuckoo"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 343137,
+          "name": "Cuculus sparverioides",
+          "common": "Large Hawk-Cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > sparverioides"
+        }
+      ],
+      "holdReason": "Older Large/Dark Hawk-Cuckoo concept includes H. bocki; confirm the row is narrowly Large Hawk-Cuckoo.",
+      "sourceUrlsFromR152": [
+        "https://www.gbif.org/taxon/CNWZL",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=60BF94A40AC278DC&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 119,
+          "section": "main",
+          "number": 240,
+          "englishName": "Large Hawk-Cuckoo",
+          "scientificName": "Hierococcyx sparverioides",
+          "robson": {
+            "number": "246",
+            "englishName": "Large Hawk-cuckoo",
+            "scientificName": "Hierococcyx sparverioides"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Cuculus sparverioides (monotypic)",
+        "findingsRaw": "Winter visitor and passage migrant across Cambodia (Cardamoms, northern/eastern plains); older row 343137 reflects broad concept prior to split of Dark Hawk-Cuckoo (H. bocki).",
+        "referencesRaw": "https://gbif.org | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "84367a13-b187-40b1-8e75-e38f9deaba8b",
+      "englishName": "Gray-headed Swamphen",
+      "scientificName": "Porphyrio poliocephalus",
+      "ebirdCode": "purswa3",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Gruiformes",
+        "family": "Rallidae",
+        "genus": "Porphyrio",
+        "speciesEpithet": "poliocephalus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Gruiformes",
+          "Rallidae",
+          "Porphyrio",
+          "poliocephalus"
+        ],
+        "Gray-headed Swamphen"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 343706,
+          "name": "Porphyrio indicus",
+          "common": "Black-backed swamphen",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porphyrio > indicus"
+        },
+        {
+          "index": 343710,
+          "name": "Porphyrio porphyrio",
+          "common": "Purple Swamphen",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porphyrio > porphyrio"
+        }
+      ],
+      "holdReason": "P. indicus is a distinct/narrower Black-backed Swamphen concept under some authorities; P. porphyrio is a broader historical complex. Neither row can be assumed equivalent.",
+      "sourceUrlsFromR152": [
+        "https://www.worldbirdnames.org/new/updates/species-updates/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=B85A0398DA91EBD0&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 112,
+          "section": "main",
+          "number": 133,
+          "englishName": "Grey-headed Swamphen",
+          "scientificName": "Porphyrio poliocephalus",
+          "robson": {
+            "number": "131",
+            "englishName": "Black-backed Swamphen",
+            "scientificName": "Porphyrio indicus"
+          },
+          "decision": "Main column names Gray-headed Swamphen. Robson gives Black-backed Swamphen. Review required."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "2d59d92d-15c1-40d9-a4ca-7c306b24079d",
+      "englishName": "Siberian Sand-Plover",
+      "scientificName": "Anarhynchus mongolus",
+      "ebirdCode": "lessap2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Charadriiformes",
+        "family": "Charadriidae",
+        "genus": "Anarhynchus",
+        "speciesEpithet": "mongolus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Charadriiformes",
+          "Charadriidae",
+          "Anarhynchus",
+          "mongolus"
+        ],
+        "Siberian Sand-Plover"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 342142,
+          "name": "Charadrius mongolus",
+          "common": "Mongolian Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > mongolus"
+        }
+      ],
+      "holdReason": "Former Mongolian Plover comprised Tibetan and Siberian Sand-Plovers. Shared row 342142; do not duplicate.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=45C8AEA960762028"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 114,
+          "section": "main",
+          "number": 665,
+          "englishName": "Siberian Sand-Plover",
+          "scientificName": "Charadrius mongolus"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "englishName": "Kentish Plover",
+      "scientificName": "Anarhynchus alexandrinus",
+      "ebirdCode": "kenplo1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Charadriiformes",
+        "family": "Charadriidae",
+        "genus": "Anarhynchus",
+        "speciesEpithet": "alexandrinus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Charadriiformes",
+          "Charadriidae",
+          "Anarhynchus",
+          "alexandrinus"
+        ],
+        "Kentish Plover"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 342125,
+          "name": "Charadrius alexandrinus",
+          "common": "Kentish Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > alexandrinus"
+        }
+      ],
+      "holdReason": "Separate White-faced, Snowy and Javan rows exist but historical Kentish class limits are not documented.",
+      "sourceUrlsFromR152": [
+        "https://www.gbif.org/taxon/VCDL4",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=AAF8300D0C6E7C9D&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 114,
+          "section": "main",
+          "number": 155,
+          "englishName": "Kentish Plover",
+          "scientificName": "Charadrius alexandrinus",
+          "robson": {
+            "number": "149",
+            "englishName": "Kentish Plover",
+            "scientificName": "Charadrius alexandrinus"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Charadrius alexandrinus (C. a. alexandrinus / nihonensis)",
+        "findingsRaw": "Non-breeding coastal visitor to Cambodia (Kampot, Kep, Koh Kong, Preah Sihanouk); historical row 342125 lacks documented exclusion of White-faced (A. dealbatus) and Snowy plovers.",
+        "referencesRaw": "https://gbif.org | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "00d6d6ac-9904-42d9-b6a2-5973b437735a",
+      "englishName": "Little Heron",
+      "scientificName": "Butorides atricapilla",
+      "ebirdCode": "strher1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Pelecaniformes",
+        "family": "Ardeidae",
+        "genus": "Butorides",
+        "speciesEpithet": "atricapilla"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Pelecaniformes",
+          "Ardeidae",
+          "Butorides",
+          "atricapilla"
+        ],
+        "Little Heron"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 350423,
+          "name": "Butorides striata",
+          "common": "Striated heron",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Butorides > striata"
+        }
+      ],
+      "holdReason": "Little Heron is a daughter taxon of historical Striated Heron; row may include other populations/species.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=A18535A8AFC8A9AD"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 107,
+          "section": "main",
+          "number": 58,
+          "englishName": "Striated Heron",
+          "scientificName": "Butorides striata",
+          "robson": {
+            "number": "52",
+            "englishName": "Little Heron",
+            "scientificName": "Butorides striata"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Butorides striata (B. s. javanica / actophila)",
+        "findingsRaw": "Widespread resident and winter visitor throughout Cambodian wetlands, Tonle Sap, Mekong, and coast; row 350423 represents pan-tropical Striated Heron complex prior to Old World split.",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "9a9ffbb4-f7bd-4061-b316-05d6d8b3fbd3",
+      "englishName": "Medium Egret",
+      "scientificName": "Ardea intermedia",
+      "ebirdCode": "integr1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Pelecaniformes",
+        "family": "Ardeidae",
+        "genus": "Ardea",
+        "speciesEpithet": "intermedia"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Pelecaniformes",
+          "Ardeidae",
+          "Ardea",
+          "intermedia"
+        ],
+        "Medium Egret"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 350434,
+          "name": "Egretta intermedia",
+          "common": "Plumed Egret",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Egretta > intermedia"
+        }
+      ],
+      "holdReason": "Historical Egretta intermedia has Plumed Egret label; Medium, Plumed and Yellow-billed egret concepts need to be distinguished.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+        "https://heronconservation.org/herons-of-the-world/list/intermediate-egret/",
+        "https://www.mybis.gov.my/sp/48112"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 108,
+          "section": "main",
+          "number": 65,
+          "englishName": "Medium Egret",
+          "scientificName": "Ardea intermedia",
+          "robson": {
+            "number": "60",
+            "englishName": "Intermediate Egret",
+            "scientificName": "Mesophoyx intermedia"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Egretta intermedia / Mesophoyx intermedia (monotypic A. intermedia)",
+        "findingsRaw": "Common resident and winter visitor across Cambodian wetlands and Tonle Sap; row 350434 carries conflicting Plumed Egret label from pre-2023 three-way split.",
+        "referencesRaw": "https://cornell.edu | https://heronconservation.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "ad013d52-dafa-47da-8fb0-2737528650b2",
+      "englishName": "Pacific Swift",
+      "scientificName": "Apus pacificus",
+      "ebirdCode": "fotswi",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Apodiformes",
+        "family": "Apodidae",
+        "genus": "Apus",
+        "speciesEpithet": "pacificus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Apodiformes",
+          "Apodidae",
+          "Apus",
+          "pacificus"
+        ],
+        "Pacific Swift"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 341462,
+          "name": "Apus pacificus",
+          "common": "Fork-tailed Swift",
+          "lineage": "Animalia > Chordata > Aves > Apodiformes > Apodidae > Apus > pacificus"
+        }
+      ],
+      "holdReason": "R14 explicitly held exact name because historical Fork-tailed Swift may include other split swifts.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=68E950E5"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 121,
+          "section": "main",
+          "number": 288,
+          "englishName": "Pacific Swift",
+          "scientificName": "Apus pacificus",
+          "robson": {
+            "number": "291",
+            "englishName": "Fork-tailed Swift",
+            "scientificName": "Apus pacificus"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Apus pacificus (A. p. pacificus / kanoi)",
+        "findingsRaw": "Widespread passage migrant and winter visitor across Cambodia; row 341462 reflects broad pre-split Fork-tailed Swift complex (which formerly included Cook's, Blyth's, and Salim Ali's swifts).",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "3d6cec22-6d8b-4869-a4c9-98e635eeb4d1",
+      "englishName": "Eastern Barn Owl",
+      "scientificName": "Tyto javanica",
+      "ebirdCode": "eabowl1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Strigiformes",
+        "family": "Tytonidae",
+        "genus": "Tyto",
+        "speciesEpithet": "javanica"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Strigiformes",
+          "Tytonidae",
+          "Tyto",
+          "javanica"
+        ],
+        "Eastern Barn Owl"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 351838,
+          "name": "Tyto alba",
+          "common": "Barn owl",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Tytonidae > Tyto > alba"
+        },
+        {
+          "index": 351846,
+          "name": "Tyto javanica",
+          "common": "Eastern Barn Owl",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Tytonidae > Tyto > javanica"
+        }
+      ],
+      "holdReason": "Exact Eastern Barn Owl row is promising, but R14 explicitly held it for historical concept. Reject broad Tyto alba row.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=9E668317A0504D2B&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 120,
+          "section": "main",
+          "number": 258,
+          "englishName": "Barn Owl",
+          "scientificName": "Tyto alba",
+          "robson": {
+            "number": "261",
+            "englishName": "Common Barn Owl",
+            "scientificName": "Tyto alba"
+          },
+          "decision": "Different concept despite retained eBird code. Regional Eastern Barn Owl assignment remains provisional."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [
+        351846
+      ],
+      "notes": ""
+    },
+    {
+      "speciesId": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "englishName": "Collared Owlet",
+      "scientificName": "Taenioptynx brodiei",
+      "ebirdCode": "colowl1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Strigiformes",
+        "family": "Strigidae",
+        "genus": "Taenioptynx",
+        "speciesEpithet": "brodiei"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Strigiformes",
+          "Strigidae",
+          "Taenioptynx",
+          "brodiei"
+        ],
+        "Collared Owlet"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 351642,
+          "name": "Glaucidium brodiei",
+          "common": "Sunda Owlet",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Strigidae > Glaucidium > brodiei"
+        }
+      ],
+      "holdReason": "Historical Glaucidium brodiei encompasses Collared and Sunda Owlet; candidate common name actually says Sunda Owlet.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/",
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1244679&source=to_print"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 120,
+          "section": "main",
+          "number": 270,
+          "englishName": "Collared Owlet",
+          "scientificName": "Taenioptynx brodiei",
+          "robson": {
+            "number": "273",
+            "englishName": "Collared Owlet",
+            "scientificName": "Glaucidium brodiei"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Glaucidium brodiei (G. b. brodiei)",
+        "findingsRaw": "Resident in evergreen and semi-evergreen forests of SW, N, and NE Cambodia; row 351642 carries Sunda Owlet label from pre-split G. brodiei complex.",
+        "referencesRaw": "https://cornell.edu",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [
+        {
+          "name": "Glaucidium brodiei brodiei",
+          "evidenceStatus": "historical subspecies lead; verify before use",
+          "source": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1244679&source=to_print",
+          "use": "diagnostic_only_pending_concept_verification"
+        }
+      ],
+      "priority": "existing_unavailable_photos",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "englishName": "Shikra",
+      "scientificName": "Tachyspiza badia",
+      "ebirdCode": "shikra1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Accipitriformes",
+        "family": "Accipitridae",
+        "genus": "Tachyspiza",
+        "speciesEpithet": "badia"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Accipitriformes",
+          "Accipitridae",
+          "Tachyspiza",
+          "badia"
+        ],
+        "Shikra"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 340938,
+          "name": "Accipiter badius",
+          "common": "Shikra",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > badius"
+        }
+      ],
+      "holdReason": "Historical Shikra included African and Asian populations; verify the row matches current Asian Shikra.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/about/methods/",
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Accipiter+badius"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 110,
+          "section": "main",
+          "number": 103,
+          "englishName": "Shikra",
+          "scientificName": "Accipiter badius",
+          "robson": {
+            "number": "104",
+            "englishName": "Shikra",
+            "scientificName": "Accipiter badius"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Accipiter badius (A. b. poliopsis)",
+        "findingsRaw": "Common resident across open woodlands and deciduous dipterocarp forests of Cambodia; row 340938 predates genus split to Tachyspiza and requires verification against African/Asian taxonomy.",
+        "referencesRaw": "https://cornell.edu | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "existing_unavailable_photos",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "8405f184-3dc4-4742-b919-a278c819ed53",
+      "englishName": "Blue-eared Barbet",
+      "scientificName": "Psilopogon cyanotis",
+      "ebirdCode": "buebar1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Piciformes",
+        "family": "Megalaimidae",
+        "genus": "Psilopogon",
+        "speciesEpithet": "cyanotis"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Piciformes",
+          "Megalaimidae",
+          "Psilopogon",
+          "cyanotis"
+        ],
+        "Blue-eared Barbet"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 350674,
+          "name": "Psilopogon duvaucelii",
+          "common": "Blue-eared barbet",
+          "lineage": "Animalia > Chordata > Aves > Piciformes > Megalaimidae > Psilopogon > duvaucelii"
+        }
+      ],
+      "holdReason": "Blue-eared and Black-eared barbet were split; candidate P. duvaucelii is not an unambiguous current P. cyanotis.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=05525BAAE81D49EF"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 125,
+          "section": "main",
+          "number": 338,
+          "englishName": "Blue-eared Barbet",
+          "scientificName": "Psilopogon duvaucelii",
+          "robson": {
+            "number": "324",
+            "englishName": "Blue-eared Barbet",
+            "scientificName": "Megalaima australis"
+          },
+          "decision": "English label and Cambodia range, AviList 9781. The supplied binomial now denotes Black-eared Barbet."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "2d36551e-4843-418d-8c74-7ccc2f0eda48",
+      "englishName": "Black-and-red Broadbill",
+      "scientificName": "Cymbirhynchus macrorhynchos",
+      "ebirdCode": "barbro3",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Eurylaimidae",
+        "genus": "Cymbirhynchus",
+        "speciesEpithet": "macrorhynchos"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Eurylaimidae",
+          "Cymbirhynchus",
+          "macrorhynchos"
+        ],
+        "Black-and-red Broadbill"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 345066,
+          "name": "Cymbirhynchus macrorhynchos",
+          "common": "Black-and-red broadbill",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Eurylaimidae > Cymbirhynchus > macrorhynchos"
+        }
+      ],
+      "holdReason": "R14 held exact spelling because historical Black-and-red Broadbill may include Ayeyarwady Broadbill.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=2F81A394BE6ECFFD"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 126,
+          "section": "main",
+          "number": 367,
+          "englishName": "Black-and-red Broadbill",
+          "scientificName": "Cymbirhynchus macrorhynchos",
+          "robson": {
+            "number": "353",
+            "englishName": "Black-and-red Broadbill",
+            "scientificName": "Cymbirhynchus macrorhynchos"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Cymbirhynchus macrorhynchos (C. m. siamensis)",
+        "findingsRaw": "Resident in lowland evergreen and riparian forests of SW, S, and E Cambodia; row 345066 reflects broad pre-split concept that included Ayeyarwady Broadbill (C. affinis).",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "664ff82e-2c89-4ed4-8bc0-4a5925469cb2",
+      "englishName": "Blyth's Paradise-Flycatcher",
+      "scientificName": "Terpsiphone affinis",
+      "ebirdCode": "blypaf1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Monarchidae",
+        "genus": "Terpsiphone",
+        "speciesEpithet": "affinis"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Monarchidae",
+          "Terpsiphone",
+          "affinis"
+        ],
+        "Blyth's Paradise-Flycatcher"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346571,
+          "name": "Terpsiphone paradisi",
+          "common": "Indian paradise flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Monarchidae > Terpsiphone > paradisi"
+        }
+      ],
+      "holdReason": "Older Asian/Indian Paradise-Flycatcher complex may include T. affinis, T. incei and T. paradisi.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=12E1874374C9EEF5&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 129,
+          "section": "main",
+          "number": 412,
+          "englishName": "Blyth's Paradise-Flycatcher",
+          "scientificName": "Terpsiphone affinis",
+          "robson": {
+            "number": "399",
+            "englishName": "Asian Paradise-flycatchter",
+            "scientificName": "Terpsiphone paradisi"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Terpsiphone paradisi (T. p. indochinensis)",
+        "findingsRaw": "Resident and partial migrant across Cambodian forests (subspecies indochinensis); row 346571 represents lumped Asian/Indian Paradise-Flycatcher complex.",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [
+        {
+          "name": "Terpsiphone paradisi indochinensis",
+          "evidenceStatus": "historical subspecies lead; verify before use",
+          "source": "https://avibase.bsc-eoc.org/species.jsp?avibaseid=418F1E4883C984E0&lang=EN",
+          "use": "diagnostic_only_pending_concept_verification"
+        }
+      ],
+      "priority": "existing_unavailable_photos",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "421704a9-a123-4370-bc6f-16aa12556b1a",
+      "englishName": "Amur Paradise-Flycatcher",
+      "scientificName": "Terpsiphone incei",
+      "ebirdCode": "amupaf1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Monarchidae",
+        "genus": "Terpsiphone",
+        "speciesEpithet": "incei"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Monarchidae",
+          "Terpsiphone",
+          "incei"
+        ],
+        "Amur Paradise-Flycatcher"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "no_distinct_published_row_identified",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [],
+      "holdReason": "No distinct row found in R14. Historical Asian Paradise-Flycatcher complex includes T. incei; search T. paradisi incei and other exact historical aliases; do not reuse broad row.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D293082B0B0B889F&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 129,
+          "section": "main",
+          "number": 413,
+          "englishName": "Amur Paradise-Flycatcher",
+          "scientificName": "Terpsiphone incei",
+          "robson": {
+            "number": "0",
+            "englishName": null,
+            "scientificName": null
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Terpsiphone paradisi incei (monotypic T. incei)",
+        "findingsRaw": "Passage migrant and winter visitor across Cambodia; no standalone BioCLIP vector exists (formerly lumped in row 346571 under T. paradisi).",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [
+        {
+          "name": "Terpsiphone paradisi incei",
+          "evidenceStatus": "historical subspecies lead; verify before use",
+          "source": "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D293082B0B0B889F&lang=EN",
+          "use": "diagnostic_only_pending_concept_verification"
+        }
+      ],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "d1d75b06-f0c9-441b-a185-0f82f75b8f1d",
+      "englishName": "Siberian House-Martin",
+      "scientificName": "Delichon lagopodum",
+      "ebirdCode": "comhom2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Hirundinidae",
+        "genus": "Delichon",
+        "speciesEpithet": "lagopodum"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Hirundinidae",
+          "Delichon",
+          "lagopodum"
+        ],
+        "Siberian House-Martin"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 345714,
+          "name": "Delichon urbicum",
+          "common": "Siberian House Martin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Hirundinidae > Delichon > urbicum"
+        }
+      ],
+      "holdReason": "Historical Delichon urbicum includes Western and Siberian House-Martins; common label alone is insufficient.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=95E56B06C7B70EC1&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 122,
+          "section": "main",
+          "number": 293,
+          "englishName": "Siberian House-Martin",
+          "scientificName": "Delichon lagopodum",
+          "robson": {
+            "number": "552",
+            "englishName": "Northern House-martin",
+            "scientificName": "Delichon urbicum"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Delichon urbicum lagopodum (monotypic D. lagopodum)",
+        "findingsRaw": "Winter visitor and passage migrant over open wetlands and hills in Cambodia; row 345714 uses parent binomial D. urbicum despite Siberian House Martin common label.",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [
+        345714
+      ],
+      "notes": ""
+    },
+    {
+      "speciesId": "e7ec96d9-e637-4cb6-9241-8045f8ea0a1f",
+      "englishName": "Manchurian Bush Warbler",
+      "scientificName": "Horornis canturians",
+      "ebirdCode": "manbuw1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Cettiidae",
+        "genus": "Horornis",
+        "speciesEpithet": "canturians"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Cettiidae",
+          "Horornis",
+          "canturians"
+        ],
+        "Manchurian Bush Warbler"
+      ],
+      "occurrenceStatus": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 344286,
+          "name": "Horornis borealis",
+          "common": "Manchurian Bush Warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Cettiidae > Horornis > borealis"
+        }
+      ],
+      "holdReason": "Horornis borealis is Korean Bush Warbler under split taxonomies, not a proven match to H. canturians.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=CF833D569CDC594B&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 145,
+          "section": "additional",
+          "number": 21,
+          "englishName": "Manchurian Bush Warbler",
+          "scientificName": "Horornis canturians"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "acb03d5c-64a0-4632-bb90-35fe01a07f36",
+      "englishName": "Black-headed Bulbul",
+      "scientificName": "Microtarsus melanocephalos",
+      "ebirdCode": "blhbul1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Pycnonotidae",
+        "genus": "Microtarsus",
+        "speciesEpithet": "melanocephalos"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pycnonotidae",
+          "Microtarsus",
+          "melanocephalos"
+        ],
+        "Black-headed Bulbul"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 348260,
+          "name": "Brachypodius melanocephalos",
+          "common": "Black-headed Bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Brachypodius > melanocephalos"
+        },
+        {
+          "index": 348330,
+          "name": "Pycnonotus atriceps",
+          "common": "Black-headed Bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > atriceps"
+        }
+      ],
+      "holdReason": "Two Black-headed Bulbul classes. Andaman has its own row but the limits of the two aliases are not explicit.",
+      "sourceUrlsFromR152": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=182895",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1998427B405DA8A9&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 138,
+          "section": "main",
+          "number": 566,
+          "englishName": "Black-headed Bulbul",
+          "scientificName": "Brachypodius melanocephalos",
+          "robson": {
+            "number": "538",
+            "englishName": "Black-headed Bulbul",
+            "scientificName": "Pycnonotus atriceps"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Brachypodius melanocephalos / Pycnonotus atriceps (M. m. melanocephalos)",
+        "findingsRaw": "Common resident in lowland evergreen and secondary forests across Cambodia; duplicate candidate rows 348260 and 348330 create unverified split between aliases.",
+        "referencesRaw": "https://nih.gov | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [
+        348260,
+        348330
+      ],
+      "notes": ""
+    },
+    {
+      "speciesId": "00d581db-9e0c-4bec-b715-d67cac875bc4",
+      "englishName": "Olive-winged Bulbul",
+      "scientificName": "Pycnonotus plumosus",
+      "ebirdCode": "olwbul9",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Pycnonotidae",
+        "genus": "Pycnonotus",
+        "speciesEpithet": "plumosus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pycnonotidae",
+          "Pycnonotus",
+          "plumosus"
+        ],
+        "Olive-winged Bulbul"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 348363,
+          "name": "Pycnonotus plumosus",
+          "common": "Olive-winged bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > plumosus"
+        }
+      ],
+      "holdReason": "R14 held exact name; Clements 2026 split Barusan Bulbul from Olive-winged Bulbul.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=C8AEA8BE526E0F64"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 137,
+          "section": "main",
+          "number": 560,
+          "englishName": "Olive-winged Bulbul",
+          "scientificName": "Pycnonotus plumosus",
+          "robson": {
+            "number": "542",
+            "englishName": "Olive-winged Bulbul",
+            "scientificName": "Pycnonotus plumosus"
+          },
+          "decision": "Cambodian source needs occurrence review. The regional cross-check omits Olive-winged Bulbul."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "e8196043-b017-4084-a69b-8034e8e7dd28",
+      "englishName": "Streak-eared Bulbul",
+      "scientificName": "Pycnonotus conradi",
+      "ebirdCode": "stebul2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Pycnonotidae",
+        "genus": "Pycnonotus",
+        "speciesEpithet": "conradi"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pycnonotidae",
+          "Pycnonotus",
+          "conradi"
+        ],
+        "Streak-eared Bulbul"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 348334,
+          "name": "Pycnonotus blanfordi",
+          "common": "Streak-eared bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > blanfordi"
+        }
+      ],
+      "holdReason": "Current P. blanfordi is Ayeyarwady Bulbul; old Streak-eared concept included P. conradi.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026/",
+        "https://avibase.bsc-eoc.org/checklist.jsp?list=ioc&region=sea",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D469940FCA795D49&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 137,
+          "section": "main",
+          "number": 558,
+          "englishName": "Streak-eared Bulbul",
+          "scientificName": "Pycnonotus conradi",
+          "robson": {
+            "number": "543",
+            "englishName": "Streak-eared Bulbul",
+            "scientificName": "Pycnonotus blanfordi"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Pycnonotus blanfordi conradi (P. c. conradi)",
+        "findingsRaw": "Abundant resident throughout lowland scrub, gardens, and open woods in Cambodia; row 348334 carries binomial P. blanfordi (now restricted to Ayeyarwady Bulbul).",
+        "referencesRaw": "https://cornell.edu | https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "efb740fe-f516-48b3-98f3-a9b7c6a42b48",
+      "englishName": "Pin-striped Tit-Babbler",
+      "scientificName": "Mixornis gularis",
+      "ebirdCode": "sttbab1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Timaliidae",
+        "genus": "Mixornis",
+        "speciesEpithet": "gularis"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Timaliidae",
+          "Mixornis",
+          "gularis"
+        ],
+        "Pin-striped Tit-Babbler"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 349406,
+          "name": "Macronus gularis",
+          "common": "Striped tit-babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Macronus > gularis"
+        }
+      ],
+      "holdReason": "Subspecies limits between Pin-striped and Bold-striped Tit-Babblers changed in Clements 2026; R14 regional policy also unresolved.",
+      "sourceUrlsFromR152": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1948886",
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026-page-2/"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 140,
+          "section": "main",
+          "number": 595,
+          "englishName": "Pin-striped Tit-Babbler",
+          "scientificName": "Mixornis gularis",
+          "robson": {
+            "number": "603",
+            "englishName": "Pin-striped Tit-babbler",
+            "scientificName": "Macronous gularis"
+          },
+          "decision": "Retained name and code but changed limits. Check revised tit-babbler concept."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "71b93113-ac37-49cf-a1af-b65ded137aa6",
+      "englishName": "Rufous-fronted Babbler",
+      "scientificName": "Cyanoderma rufifrons",
+      "ebirdCode": "rufbab10",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Timaliidae",
+        "genus": "Cyanoderma",
+        "speciesEpithet": "rufifrons"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Timaliidae",
+          "Cyanoderma",
+          "rufifrons"
+        ],
+        "Rufous-fronted Babbler"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 349446,
+          "name": "Stachyridopsis rufifrons",
+          "common": "Rufous-fronted Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > rufifrons"
+        }
+      ],
+      "holdReason": "Avibase recognizes alternative Rufous-fronted / Deignan's / Buff-chested concepts. Verify the older row's scope.",
+      "sourceUrlsFromR152": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282008",
+        "https://avibase.bsc-eoc.org/checklist.jsp?region=kh",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=2D0AAC5C"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 140,
+          "section": "main",
+          "number": 593,
+          "englishName": "Buff-chested Babbler",
+          "scientificName": "Cyanoderma ambiguum",
+          "robson": {
+            "number": "602",
+            "englishName": "Rufous-fronted Babbler",
+            "scientificName": "Stachyridopsis rufifrons"
+          },
+          "decision": "Broader species, AviList 24413 and Robson name."
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "ea2764c3-dd09-4889-81db-c3aa3c8dc2b5",
+      "englishName": "Rufous-winged Fulvetta",
+      "scientificName": "Schoeniparus castaneceps",
+      "ebirdCode": "ruwful1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Pellorneidae",
+        "genus": "Schoeniparus",
+        "speciesEpithet": "castaneceps"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pellorneidae",
+          "Schoeniparus",
+          "castaneceps"
+        ],
+        "Rufous-winged Fulvetta"
+      ],
+      "occurrenceStatus": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 347688,
+          "name": "Alcippe castaneceps",
+          "common": "Rufous-winged fulvetta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > castaneceps"
+        }
+      ],
+      "holdReason": "Avibase documents combined Rufous-winged and Black-crowned Fulvetta concept; verify older row narrowly applies.",
+      "sourceUrlsFromR152": [
+        "https://www.gbif.org/taxon/BKLD",
+        "https://en.wikipedia.org/wiki/Rufous-winged_fulvetta",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=BEA21CCAE8424BC4&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 145,
+          "section": "additional",
+          "number": 31,
+          "englishName": "Rufous-winged Fulvetta",
+          "scientificName": "Schoeniparus castaneceps"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "7b666f13-03b8-4e22-9b0f-b345833480d3",
+      "englishName": "Short-tailed Scimitar-Babbler",
+      "scientificName": "Napothera danjoui",
+      "ebirdCode": "stsbab1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Pellorneidae",
+        "genus": "Napothera",
+        "speciesEpithet": "danjoui"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pellorneidae",
+          "Napothera",
+          "danjoui"
+        ],
+        "Short-tailed Scimitar-Babbler"
+      ],
+      "occurrenceStatus": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 347714,
+          "name": "Jabouilleia danjoui",
+          "common": "Short-tailed scimitar babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Jabouilleia > danjoui"
+        }
+      ],
+      "holdReason": "Clements 2019 re-established Naung Mung Scimitar-Babbler as separate from Short-tailed Scimitar-Babbler.",
+      "sourceUrlsFromR152": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282054",
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/overview-august-2019/updates-corrections-august-2019/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=31867BF6592F9EC2&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 145,
+          "section": "additional",
+          "number": 30,
+          "englishName": "Short-tailed Scimitar-Babbler",
+          "scientificName": "Napothera danjoui"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "479c08a8-3e57-4bd5-a064-3065610b03a8",
+      "englishName": "Cambodian Laughingthrush",
+      "scientificName": "Garrulax ferrarius",
+      "ebirdCode": "camlau1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Leiothrichidae",
+        "genus": "Garrulax",
+        "speciesEpithet": "ferrarius"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Leiothrichidae",
+          "Garrulax",
+          "ferrarius"
+        ],
+        "Cambodian Laughingthrush"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "no_distinct_published_row_identified",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [],
+      "holdReason": "Clements 2011 elevated Garrulax strepitans ferrarius (White-necked Laughingthrush), not Black-hooded Laughingthrush. No distinct row found; search exact historical subspecies separately.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/feb11overview/feb11/",
+        "https://www.dof.dk/images/grupper/navne/dokumenter/Navne_pa_alverdens_fugle._Systematiske_danske_engelske_og_tyske_navne_PDF.pdf#page=655",
+        "https://avibase.bsc-eoc.org/checklist.jsp?region=kh"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 141,
+          "section": "main",
+          "number": 609,
+          "englishName": "Cambodian Laughingthrush",
+          "scientificName": "Garrulax ferrarius",
+          "robson": {
+            "number": "617",
+            "englishName": "Cambodian Laughingthrush",
+            "scientificName": "Garrulax ferrarius"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Garrulax strepitans ferrarius (monotypic G. ferrarius)",
+        "findingsRaw": "Endemic resident restricted to montane evergreen forest (700–1,600 m) in SW Cambodia's Cardamom Mountains (Phnom Aural, Phnom Samkos); no distinct vector in R14.",
+        "referencesRaw": "https://cornell.edu | https://avibase.bsc-eoc.org/checklist.jsp?region=kh",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [
+        {
+          "name": "Garrulax strepitans ferrarius",
+          "evidenceStatus": "documented historical subspecies",
+          "source": "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/feb11overview/feb11/",
+          "use": "diagnostic_only_pending_concept_verification"
+        }
+      ],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "0b8ee93a-4b8a-47bc-8d4f-ca3b4024f223",
+      "englishName": "Siamese Pied Starling",
+      "scientificName": "Gracupica floweri",
+      "ebirdCode": "aspsta7",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Sturnidae",
+        "genus": "Gracupica",
+        "speciesEpithet": "floweri"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Sturnidae",
+          "Gracupica",
+          "floweri"
+        ],
+        "Siamese Pied Starling"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 348622,
+          "name": "Gracupica contra",
+          "common": "Pied myna",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Sturnidae > Gracupica > contra"
+        }
+      ],
+      "holdReason": "Siamese Pied Starling split from old Pied Myna complex; candidate G. contra is not automatically equivalent.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5DC5A1CC4A563DAB"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 134,
+          "section": "main",
+          "number": 493,
+          "englishName": "Siamese Pied Starling",
+          "scientificName": "Gracupica floweri",
+          "robson": {
+            "number": "469",
+            "englishName": "Asian Pied Starling",
+            "scientificName": "Gracupica contra"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Gracupica contra floweri / Sturnus contra floweri (monotypic G. floweri)",
+        "findingsRaw": "Local resident in open lowlands and agricultural areas of W and NW Cambodia; row 348622 reflects broad pre-split Pied Myna (G. contra) complex.",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "d466f376-5a52-49c3-bc50-df6ce30b7b59",
+      "englishName": "Chestnut-tailed Starling",
+      "scientificName": "Sturnia malabarica",
+      "ebirdCode": "chtsta2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Sturnidae",
+        "genus": "Sturnia",
+        "speciesEpithet": "malabarica"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Sturnidae",
+          "Sturnia",
+          "malabarica"
+        ],
+        "Chestnut-tailed Starling"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 348689,
+          "name": "Sturnia malabarica",
+          "common": "Chestnut-tailed starling",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Sturnidae > Sturnia > malabarica"
+        }
+      ],
+      "holdReason": "R14 held exact name owing to historical concept; Chestnut-tailed and Malabar Starling were treated together.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=594C51DD5361AA8F"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 134,
+          "section": "main",
+          "number": 496,
+          "englishName": "Chestnut-tailed Starling",
+          "scientificName": "Sturnus malabaricus",
+          "robson": {
+            "number": "472",
+            "englishName": "Chestnut-tailed Starling",
+            "scientificName": "Sturnus malabaricus"
+          }
+        }
+      ],
+      "reviewerEvidence": {
+        "historicalNameRaw": "Sturnus malabaricus (S. m. nemoricola)",
+        "findingsRaw": "Common resident and winter visitor across open forests and plains in Cambodia; row 348689 predates split of Malabar Starling (Sturnia blythii).",
+        "referencesRaw": "https://bsc-eoc.org",
+        "verification": "unverified_lead_only"
+      },
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "67b9fe3e-86e4-46de-ba8c-4e225de45458",
+      "englishName": "Asian Brown Flycatcher",
+      "scientificName": "Muscicapa dauurica",
+      "ebirdCode": "asbfly",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Muscicapa",
+        "speciesEpithet": "dauurica"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Muscicapa",
+          "dauurica"
+        ],
+        "Asian Brown Flycatcher"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346848,
+          "name": "Muscicapa latirostris",
+          "common": "Asian brown flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Muscicapa > latirostris"
+        }
+      ],
+      "holdReason": "Name correction documented but assignment of siamensis and umbrosa unverified.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/sep12overview/sept12/",
+        "https://www.gbif.org/taxon/44Q5W",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=50CAB6E995A530E0&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 136,
+          "section": "main",
+          "number": 534,
+          "englishName": "Asian Brown Flycatcher",
+          "scientificName": "Muscicapa dauurica",
+          "robson": {
+            "number": "526",
+            "englishName": "Asian Brown Flycatcher",
+            "scientificName": "Muscicapa dauurica"
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "887c08de-f140-403c-a86d-5b4b69e14a76",
+      "englishName": "Indochinese Blue Flycatcher",
+      "scientificName": "Cyornis sumatrensis",
+      "ebirdCode": "tibfly4",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Cyornis",
+        "speciesEpithet": "sumatrensis"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Cyornis",
+          "sumatrensis"
+        ],
+        "Indochinese Blue Flycatcher"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346727,
+          "name": "Cyornis tickelliae",
+          "common": "Indochinese Blue Flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Cyornis > tickelliae"
+        }
+      ],
+      "holdReason": "Tickell's and Indochinese Blue Flycatchers are split taxa; candidate common name matches but scientific scope unresolved.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=16C6AC8A1EDE0816&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 137,
+          "section": "main",
+          "number": 550,
+          "englishName": "Indochinese Blue Flycatcher",
+          "scientificName": "Cyornis sumatrensis",
+          "robson": {
+            "number": "509",
+            "englishName": "Tickell's Blue Flycatcher",
+            "scientificName": "Cyornis tickelliae"
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "3801953d-6219-4dec-b305-c7e5d5b62bcd",
+      "englishName": "Brown-chested Jungle Flycatcher",
+      "scientificName": "Cyornis brunneatus",
+      "ebirdCode": "bncjuf1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Cyornis",
+        "speciesEpithet": "brunneatus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Cyornis",
+          "brunneatus"
+        ],
+        "Brown-chested Jungle Flycatcher"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346942,
+          "name": "Rhinomyias brunneatus",
+          "common": "Brown-chested Jungle Flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Rhinomyias > brunneatus"
+        }
+      ],
+      "holdReason": "No evidence 346942 excludes Nicobar Jungle Flycatcher after the 2011 split.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/23aug2011overview/aug2011/",
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=916361",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1AFE0391A880BEF4"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 147,
+          "section": "additional",
+          "number": 53,
+          "englishName": "Brown-chested Jungle Flycatcher",
+          "scientificName": "Cyornis brunneatus"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "dd2b562b-b492-4509-b87d-5a27ccf68393",
+      "englishName": "Northern Forktail",
+      "scientificName": "Enicurus sinensis",
+      "ebirdCode": "whcfor4",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Enicurus",
+        "speciesEpithet": "sinensis"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Enicurus",
+          "sinensis"
+        ],
+        "Northern Forktail"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346740,
+          "name": "Enicurus leschenaulti",
+          "common": "White-crowned Forktail",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Enicurus > leschenaulti"
+        }
+      ],
+      "holdReason": "White-crowned Forktail historical complex includes Northern, Malayan and Javan Forktails.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5F5FB120"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 135,
+          "section": "main",
+          "number": 518,
+          "englishName": "White-crowned Forktail",
+          "scientificName": "Enicurus leschenaulti",
+          "robson": {
+            "number": "503",
+            "englishName": "White-crowned Forktail",
+            "scientificName": "Enicurus leschenaulti"
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "6a9b8bc7-1f39-4cde-804f-33df4588ad87",
+      "englishName": "Chinese Whistling-Thrush",
+      "scientificName": "Myophonus caeruleus",
+      "ebirdCode": "bluwht1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Myophonus",
+        "speciesEpithet": "caeruleus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Myophonus",
+          "caeruleus"
+        ],
+        "Chinese Whistling-Thrush"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346873,
+          "name": "Myophonus caeruleus",
+          "common": "Blue Whistling Thrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Myophonus > caeruleus"
+        }
+      ],
+      "holdReason": "Shared historical Blue Whistling Thrush row 346873 includes Chinese and Yellow-billed Whistling-Thrush concepts.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=75B45D32"
+      ],
+      "masterLegacyReferences": [],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "existing_unavailable_photos",
+      "publishedProbePriority": [],
+      "notes": "Do not relabel evaluation photos; owner review of two historical Blue Whistling-Thrush images pending."
+    },
+    {
+      "speciesId": "c2fd10c5-9596-4a55-8b5e-3f27e15419bd",
+      "englishName": "Yellow-billed Whistling-Thrush",
+      "scientificName": "Myophonus flavirostris",
+      "ebirdCode": "bluwht2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Myophonus",
+        "speciesEpithet": "flavirostris"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Myophonus",
+          "flavirostris"
+        ],
+        "Yellow-billed Whistling-Thrush"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346873,
+          "name": "Myophonus caeruleus",
+          "common": "Blue Whistling Thrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Myophonus > caeruleus"
+        }
+      ],
+      "holdReason": "Shared historical Blue Whistling Thrush row 346873 includes Chinese and Yellow-billed Whistling-Thrush concepts.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=0BC38C7E"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 135,
+          "section": "main",
+          "number": 515,
+          "englishName": "Blue Whistling Thrush",
+          "scientificName": "Myophonus caeruleus",
+          "robson": {
+            "number": "504",
+            "englishName": "Blue Whistling Thrush",
+            "scientificName": "Myophonus caeruleus"
+          },
+          "relationship": "BROADER_PARENT"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": "Do not relabel evaluation photos; owner review of two historical Blue Whistling-Thrush images pending."
+    },
+    {
+      "speciesId": "3e7b49ac-1b29-4f24-a684-8a82271c7293",
+      "englishName": "Japanese Robin",
+      "scientificName": "Larvivora akahige",
+      "ebirdCode": "japrob2",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Larvivora",
+        "speciesEpithet": "akahige"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Larvivora",
+          "akahige"
+        ],
+        "Japanese Robin"
+      ],
+      "occurrenceStatus": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346746,
+          "name": "Erithacus akahige",
+          "common": "Japanese robin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Erithacus > akahige"
+        }
+      ],
+      "holdReason": "No evidence the old Erithacus class excludes Izu Robin after the 2022 split.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=76E2708CEAFB384A&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 146,
+          "section": "additional",
+          "number": 43,
+          "englishName": "Japanese Robin",
+          "scientificName": "Larvivora akahige"
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "6b4f1806-d888-4493-bf27-a340a8b7543c",
+      "englishName": "Siberian Stonechat",
+      "scientificName": "Saxicola maurus",
+      "ebirdCode": "sibsto1",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Muscicapidae",
+        "genus": "Saxicola",
+        "speciesEpithet": "maurus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Muscicapidae",
+          "Saxicola",
+          "maurus"
+        ],
+        "Siberian Stonechat"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "defaultEligible": false,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 346961,
+          "name": "Saxicola maurus",
+          "common": "Siberian stonechat",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Saxicola > maurus"
+        }
+      ],
+      "holdReason": "R14 held exact name owing to non-equivalent historical Siberian Stonechat complex; do not override.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=96B25E93A62C7A10"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 135,
+          "section": "main",
+          "number": 521,
+          "englishName": "Siberian Stonechat",
+          "scientificName": "Saxicola maurus",
+          "robson": {
+            "number": "499",
+            "englishName": "Eastern Stonechat",
+            "scientificName": "Saxicola maurus"
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "ef3b85d1-ea41-4910-b232-2891380fce66",
+      "englishName": "Cambodian Flowerpecker",
+      "scientificName": "Dicaeum cambodianum",
+      "ebirdCode": "fibflo3",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Dicaeidae",
+        "genus": "Dicaeum",
+        "speciesEpithet": "cambodianum"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Dicaeidae",
+          "Dicaeum",
+          "cambodianum"
+        ],
+        "Cambodian Flowerpecker"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "no_distinct_published_row_identified",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [],
+      "holdReason": "Clements 2023 split Cambodian Flowerpecker from Fire-breasted Flowerpecker; historically D. ignipectus cambodianum and originally D. beccarii cambodianum. Existing Fire-breasted species owns index 344804; do not reuse it.",
+      "sourceUrlsFromR152": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=8C11AB08"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 131,
+          "section": "main",
+          "number": 666,
+          "englishName": "Cambodian Flowerpecker",
+          "scientificName": "Dicaeum cambodianum",
+          "robson": {
+            "number": "-",
+            "englishName": null,
+            "scientificName": null
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [
+        {
+          "name": "Dicaeum ignipectus cambodianum",
+          "evidenceStatus": "documented historical subspecies",
+          "source": "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+          "use": "diagnostic_only_pending_concept_verification"
+        },
+        {
+          "name": "Dicaeum beccarii cambodianum",
+          "evidenceStatus": "documented original combination",
+          "source": "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+          "use": "diagnostic_only_pending_concept_verification"
+        }
+      ],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    },
+    {
+      "speciesId": "e7cd3b3b-835d-4bb3-b586-12d1d2147efa",
+      "englishName": "Ornate Sunbird",
+      "scientificName": "Cinnyris ornatus",
+      "ebirdCode": "olbsun4",
+      "canonicalTaxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Nectariniidae",
+        "genus": "Cinnyris",
+        "speciesEpithet": "ornatus"
+      },
+      "officialStyleInput": [
+        [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Nectariniidae",
+          "Cinnyris",
+          "ornatus"
+        ],
+        "Ornate Sunbird"
+      ],
+      "occurrenceStatus": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "defaultEligible": true,
+      "publishedMappingStatus": "held_scope_uncertain",
+      "r153Disposition": "generate_canonical_experimental",
+      "selectedPublishedIndex": null,
+      "publishedCandidates": [
+        {
+          "index": 347079,
+          "name": "Cinnyris jugularis",
+          "common": "Olive-backed Sunbird",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Nectariniidae > Cinnyris > jugularis"
+        }
+      ],
+      "holdReason": "Historical Olive-backed Sunbird includes multiple current split species, including Ornate Sunbird.",
+      "sourceUrlsFromR152": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=6A17A440E5D499F8&lang=EN"
+      ],
+      "masterLegacyReferences": [
+        {
+          "sourceId": "owner-v6",
+          "page": 130,
+          "section": "main",
+          "number": 436,
+          "englishName": "Ornate Sunbird",
+          "scientificName": "Cinnyris ornatus",
+          "robson": {
+            "number": "418",
+            "englishName": "Olive-backed Sunbird",
+            "scientificName": "Cinnyris jugularis"
+          }
+        }
+      ],
+      "reviewerEvidence": null,
+      "explicitHistoricalProbes": [],
+      "priority": "no_current_unflagged_photo_confirmed",
+      "publishedProbePriority": [],
+      "notes": ""
+    }
+  ]
+}

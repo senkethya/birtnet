@@ -1,3 +1,5 @@
+import { Confidence } from './Confidence'
+import type { Reliability } from '../modules/identification/reliability'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Bird } from '../modules/bird/catalogue'
 import type { Match } from '../modules/identification/service'
@@ -10,6 +12,7 @@ import type { Copy } from './Directory'
 import { matchScore } from './format'
 
 interface Props {
+  reliability?: Reliability
   matches: Match[]
   editing?: boolean
   children?: ReactNode
@@ -18,13 +21,19 @@ interface Props {
   onReject: () => void
 }
 
-export function Suggestions({ matches, t, editing, children, onOpen, onReject }: Props) {
-  const [expanded, setExpanded] = useState(false)
+export function Suggestions({ reliability, matches, t, editing, children, onOpen, onReject }: Props) {
+  const [limit, setLimit] = useState(2)
+  const complete = limit >= Math.min(10, matches.length)
   const [selectedId, setSelectedId] = useState(matches[0]?.id)
   const [birds, setBirds] = useState<Bird[] | null>()
   const panel = useRef<HTMLElement>(null)
   const selected = matches.find(match => match.id === selectedId)
   const reference = birds?.find(bird => bird.id === selectedId)
+
+  function changeLimit() {
+    if (complete && !matches.slice(0, 2).some(row => row.id === selectedId)) setSelectedId(matches[0]?.id)
+    setLimit(complete ? 2 : limit === 2 ? 5 : 10)
+  }
 
   function compare(id: string) {
     setSelectedId(id)
@@ -37,26 +46,37 @@ export function Suggestions({ matches, t, editing, children, onOpen, onReject }:
     // Keep matches usable even if the offline directory is unavailable.
     void catalogue.load().then(setBirds).catch(() => setBirds(null))
   }, [])
-  const best = matches.findIndex(match =>
-    match.occurrenceStatus === 'RECORDED' && match.taxonomyStatus === 'MATCHED')
   return <>
-    {selected && <section className="reference" ref={panel} hidden={editing} aria-live="polite">
+    {selected && <section className="selected-info panel" ref={panel} hidden={editing} aria-live="polite">
+      <div>
+        <BirdNames bird={selected} />
+        <span className="badge">{selected.occurrenceStatus === 'POTENTIAL' ? t.potential : t.recorded}</span>
+        {['unsupported', 'unresolved'].includes(selected.policy ?? '') && <span className="badge potential">{t.unconfirmed}</span>}
+      </div>
+      <div>
+        <h2>{t.keyFeatures}</h2>
+        <p>{reference?.overview[t.en ? 'en' : 'km'] || reference?.overview.en || t.noTips}</p>
+        <a className="selected-detail-link" href={'#directory/' + selected.id} onClick={event => onOpen(event.currentTarget)}>{t.details}</a>
+      </div>
+    </section>}
+    {children}
+    {selected && <section className="reference" hidden={editing} aria-live="polite">
       <h2>{t.reference}</h2>
       {reference ? <PhotoGallery key={reference.id} bird={reference} t={t} comparison />
         : <div className="gallery panel empty"><PerchedBird />
           <p>{birds === undefined ? t.loadingBirds : t.directoryError}</p>
         </div>}
-      <BirdNames bird={selected} />
     </section>}
     <section className="results" hidden={editing} aria-live="polite">
       <h2>{t.results}</h2>
       <p>{t.note}</p>
       <ol className="suggestions" id="suggestions">
-        {matches.slice(0, expanded ? 5 : 3).map((match, index) => {
+        {matches.slice(0, limit).map((match, index) => {
           const score = matchScore(match.score)
-          const warning = match.taxonomyStatus === 'PENDING_REVIEW' ? t.unresolved
+          const warning = match.policy === 'unsupported' || match.policy === 'unresolved' ? t.unconfirmed
+            : match.taxonomyStatus === 'PENDING_REVIEW' ? t.unresolved
             : match.occurrenceStatus === 'POTENTIAL' ? t.potential : undefined
-          return <li key={match.id} className={index === best && score.endsWith('%') ? 'best' : undefined}>
+          return <li key={match.id} className={index === 0 && !warning && score.endsWith('%') ? 'best' : undefined}>
             <BirdSummary bird={birds?.find(bird => bird.id === match.id)}>
               <button className="compare" aria-pressed={match.id === selectedId}
                 aria-label={t.compare + ' ' + match.englishName} onClick={() => compare(match.id)} />
@@ -64,6 +84,8 @@ export function Suggestions({ matches, t, editing, children, onOpen, onReject }:
               <div className="score">{t.score} <output>
                 {score === 'negative' ? t.negativeScore : score === 'unavailable' ? t.noScore : score}
               </output></div>
+              {index === 0 && reliability && <Confidence fullCatalogue value={reliability} en={t.en} />}
+              {match.source === 'generated_canonical' && <span className="badge">{t.experimental}</span>}
               {warning && <span className="badge potential">{warning} · {t.expert}</span>}
             </BirdSummary>
             <a className="details-link" href={'#directory/' + match.id}
@@ -74,13 +96,12 @@ export function Suggestions({ matches, t, editing, children, onOpen, onReject }:
         })}
       </ol>
       <div className="result-actions">
-        {matches.length > 3 && <button className="button more-matches" aria-expanded={expanded}
-          aria-controls="suggestions" onClick={() => setExpanded(!expanded)}>
-          {expanded ? t.fewerMatches : t.moreMatches}
+        {matches.length > 2 && <button className="button more-matches" aria-expanded={limit > 2}
+          aria-controls="suggestions" onClick={changeLimit}>
+          {complete ? t.fewerMatches : t.moreMatches}
         </button>}
         <button className="button none" onClick={onReject}>{t.none}</button>
       </div>
-      {children}
     </section>
   </>
 }

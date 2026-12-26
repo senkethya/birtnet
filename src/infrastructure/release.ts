@@ -2,14 +2,21 @@ import region from '../../data/occurrence/cambodia.json'
 
 export const cacheName = 'birdnet-ai-v1'
 export const revision = '2957b322090f9cb17ae72c71981c7218a28d81e0'
-// Pinned BETA-03A.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
+// Pinned R15.5, BETA-03A.1 and BETA-01E release. JSON digests use JSON.stringify after parsing
 // so line endings and whitespace do not affect the browser's integrity check.
 export const hashes = {
   'encoder.onnx': 'e2543092c45aa4f9428dfb19d34dca790d189ca1d4d34cb98396cd37a0ffb37b',
   'text.f32': '31ed97f9a5f504cb74144a81b1e160e090ea5d8dfe7978c1a69be12442ff94a1',
   'birds.json': 'b4bfc885c8fd5acac1c49f46ea05750b6183dbb446340f3010b47a8429690604',
   'dataset.json': 'e1861f1451288e27ca5fccc625e8a8a89e19d3fe6c69454e742df4ffeff4bfbe',
+  'official.f32': 'df4e169ce6b2a8cd5dbda7768e53ea7a3014a3b64baa91c5cdd6120412443d89',
+  'official.json': '35c8fba205f801b863a91cccdec20c834b7bfb295fa16e1cefd8ef7dbf1168f2',
   'embeddings.json': '2034a721edeaa7867e45a37fa6b042be2737769f04a2dfdc84317012e2d647c8',
+}
+
+export const legacyHashes = { ...hashes,
+  'official.f32': 'e13c3e2cc55a0a2624d0293c05083c104a5a64e94c24959558da8d719e406ca7',
+  'official.json': 'e152fa32768a1128f41120b6358215667b9b97c8c4aad08814dfd92b8c9d39b1',
 }
 
 export type Name = keyof typeof hashes
@@ -32,9 +39,12 @@ export async function sha256(data: ArrayBuffer) {
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
 }
 
-export function validateRelease(value: Release, production = import.meta.env.PROD): Release {
-  const required = Object.keys(hashes).map(name => 'local-ai/' + name)
-  if (value.protocol !== 1 || value.master !== region.masterSha256 || value.dataset !== '0.2.2' ||
+export function validateRelease(value: Release, production = import.meta.env.PROD, installed = false): Release {
+  // Existing protocol 1 installations can still use the original classifier offline.
+  const legacy = installed && value.protocol === 1
+  const previous = installed && value.protocol === 2
+  const required = Object.keys(hashes).filter(name => !legacy || !name.startsWith('official.')).map(name => 'local-ai/' + name)
+  if ((!legacy && !previous && value.protocol !== 3) || value.master !== region.masterSha256 || value.dataset !== '0.2.2' ||
       value.model !== revision || value.embeddings !== hashes['text.f32'] || !Array.isArray(value.files)) {
     throw new Error('Incompatible release')
   }
@@ -46,6 +56,7 @@ export function validateRelease(value: Release, production = import.meta.env.PRO
     }
     paths.add(file.path)
     if ((file.path === 'local-ai/encoder.onnx' && file.sha256 !== hashes['encoder.onnx']) ||
+        (file.path === 'local-ai/official.f32' && file.sha256 !== (previous ? legacyHashes : hashes)['official.f32']) ||
         (file.path === 'local-ai/text.f32' && file.sha256 !== value.embeddings)) throw new Error('Invalid binary')
   }
   const runtime = [/^assets\/identify\.worker-[\w-]+\.js$/, /^assets\/ort-wasm-[\w.-]+\.wasm$/, /^assets\/ort-wasm-[\w.-]+\.mjs$/]
@@ -63,7 +74,7 @@ export function key(hash: string) {
 
 export async function active(cache: Cache) {
   const entry = await cache.match(key('active'))
-  return entry && validateRelease(await entry.json())
+  return entry && validateRelease(await entry.json(), import.meta.env.PROD, true)
 }
 
 export function source(cache: Cache, release: Release) {

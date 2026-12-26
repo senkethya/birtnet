@@ -1,9 +1,11 @@
 import { active, cacheName, key, sha256, source, url, validateRelease, type Asset, type Release } from './release'
+import type { Coverage } from '../modules/identification/official'
 import { repository } from './assets'
 
 export type Phase = 'checking' | 'downloading' | 'verifying' | 'removing'
 export type Problem = 'storage' | 'quota' | 'download' | 'corrupt' | 'unavailable'
 export interface Installation {
+  coverage?: Coverage
   installed?: Release
   available?: Release
   retained?: boolean
@@ -77,12 +79,13 @@ async function onlineRelease(signal: AbortSignal) {
 }
 
 export async function activate(cache: Cache, release: Release, signal: AbortSignal) {
-  await repository(source(cache, release)).load()
+  const data = await repository(source(cache, release), release.protocol).load()
   const present = new Set((await cache.keys()).map(request => request.url))
   if (release.files.some(file => !present.has(key(file.sha256)))) throw new Error('corrupt')
   signal.throwIfAborted()
   // One atomic Cache.put is the only commit point. Until then the old package stays live.
   await cache.put(key('active'), Response.json(release))
+  return data.official?.coverage
 }
 
 async function exclusive(action: () => Promise<void>) {
@@ -125,14 +128,13 @@ export class Installer {
         }
       }
       if (local) await check(local)
-      let installed = local
-      if (local && (remaining(local, known) || !await repository(source(cache, local)).load().catch(() => null))) {
-        installed = undefined
-      }
+      const data = local && !remaining(local, known)
+        ? await repository(source(cache, local), local.protocol).load().catch(() => null) : undefined
+      const installed = data ? local : undefined
       const stored = (await cache.keys()).length > 0
       const retained = await navigator.storage?.persisted?.().catch(() => false)
       task.signal.throwIfAborted()
-      this.publish({ installed, retained, stored, available: undefined })
+      this.publish({ installed, coverage: data?.official?.coverage, retained, stored, available: undefined })
       const available = navigator.onLine
         ? await onlineRelease(AbortSignal.any([task.signal, AbortSignal.timeout(12000)])).catch(() => undefined)
         : undefined
@@ -188,12 +190,12 @@ export class Installer {
           this.verified.add(file.sha256)
         }
         this.publish({ phase: 'verifying' })
-        await activate(cache, release, signal)
+        const coverage = await activate(cache, release, signal)
         const keep = new Set([key('active'), ...release.files.map(file => key(file.sha256))])
         for (const request of await cache.keys().catch(() => [])) {
           if (!keep.has(request.url)) await cache.delete(request).catch(() => false)
         }
-        this.publish({ installed: release, stored: true, total: 0, phase: undefined })
+        this.publish({ installed: release, coverage, stored: true, total: 0, phase: undefined })
       })
     } catch (error) {
       const reason = error instanceof Error ? error : new Error()
@@ -215,7 +217,7 @@ export class Installer {
       await exclusive(async () => { await caches.delete(cacheName) })
       this.verified.clear()
       const available = this.state.available
-      this.publish({ installed: undefined, stored: false, phase: undefined, received: 0,
+      this.publish({ installed: undefined, coverage: undefined, stored: false, phase: undefined, received: 0,
         total: available ? remaining(available, this.verified) : 0, error: available ? undefined : 'unavailable' })
     } catch {
       this.publish({ phase: undefined, error: 'storage' })

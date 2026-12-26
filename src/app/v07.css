@@ -1,0 +1,7 @@
+.v07 { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
+.v07 summary { cursor: pointer; font-weight: 600; padding-block: var(--sm); }
+.v07 .crop-actions { flex-wrap: wrap; align-items: center; }
+.v07 .table-scroll { max-height: 40vh; margin-block: var(--sm); }
+.lab .v07 td.phrase { white-space: normal; text-align: left; min-width: 12rem; }
+.lab .v07 td button { text-decoration: underline; }
+.v07 h3 { margin-top: var(--md); }

@@ -1,0 +1,1193 @@
+{
+  "inputSha256": "4a7d8c91f2f7dd32af0e7e5ab13fab714cb8e04925de45360d131e524bd30e53",
+  "experiment": {
+    "version": "R16.2-native-prompt-experiments-v1",
+    "researchOnly": true,
+    "productionApproved": false,
+    "baseline": "R15.5",
+    "template": "an image of {c}.",
+    "model": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+    "tree": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "inputHashes": {
+      "native-representations.csv": "434ffc18ee7559e6711bc98c257c830521aea35b766ac406a5367559cfd5c9bd",
+      "failure-analysis.csv": "8198368d1ce87ed4e90198793c1fcd127f674e6ca5a8b41513f79e6d506dd1a3",
+      "reproduction-controls.csv": "f2280dfbda757bc252b581a9254b77a8cbc27e0e29aec6b66b87b0b4837eb6bf",
+      "proposed-extensions.json": "c77470735e111eaebb4ad6c5a7c06f57a033001ee3cbbd304e0ba2b633158646"
+    },
+    "scope": "10 priority error targets; independent one-species replacements only, unchanged competitor vectors; full 625 ranked candidates for every photo",
+    "species": [
+      {
+        "uuid": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+        "english": "Gray-headed Woodpecker",
+        "scientific": "Picus canus",
+        "representation": "published",
+        "baselineVectorSha256": "e96fd9035f6b233ba87f6a8df2164d16952b1564ebc79edf7aca9165e3f9f34e",
+        "publishedIndex": 350898,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Piciformes",
+          "Picidae",
+          "Picus",
+          "canus"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Piciformes",
+          "Picidae",
+          "Picus",
+          "canus"
+        ],
+        "nativeInputCommon": "Sumatran Woodpecker",
+        "baselinePrompt": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Sumatran Woodpecker.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 28,
+        "publishedVsReconstructed": 0.9415525448331797,
+        "primaryPhotos": 7,
+        "primaryCorrect": 4,
+        "primaryErrors": 3,
+        "competingSpecies": [
+          {
+            "uuid": "e058f732-1c57-4439-92c3-ea3b1faa47b5",
+            "english": "Lesser Yellownape",
+            "misses": 1,
+            "positivePhotos": 0
+          },
+          {
+            "uuid": "4358ed52-bd7f-42b3-ae8a-f39062415267",
+            "english": "Streak-throated Woodpecker",
+            "misses": 2,
+            "positivePhotos": 0
+          }
+        ],
+        "reviewNotes": "Published binomial matches but Sumatran label historically refers to dedemi, which some authorities separate. Cannot infer actual published vector scope. Text-only corrected label and no-vernacular controls; no mapping activation.",
+        "taxonomySources": [
+          "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/overview-august-2015/2015-updates-corrections/",
+          "https://datazone.birdlife.org/species/factsheet/sumatran-woodpecker-picus-dedemi"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Sumatran Woodpecker."
+          },
+          {
+            "id": "N2-common",
+            "phase": "A",
+            "change": "replace conflicting common label only",
+            "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Gray-headed Woodpecker."
+          },
+          {
+            "id": "N2-omit",
+            "phase": "A",
+            "change": "omit common label only",
+            "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus."
+          }
+        ]
+      },
+      {
+        "uuid": "074f760a-c790-4992-b282-951a8223d250",
+        "english": "Brown Prinia",
+        "scientific": "Prinia polychroa",
+        "representation": "published",
+        "baselineVectorSha256": "6b29da8320b99440719ac35cbbf1e269943bbef261dec7c1f22b1aa034ea89ca",
+        "publishedIndex": 344475,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Cisticolidae",
+          "Prinia",
+          "polychroa"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Cisticolidae",
+          "Prinia",
+          "polychroa"
+        ],
+        "nativeInputCommon": "Burmese Prinia",
+        "baselinePrompt": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa with common name Burmese Prinia.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 30,
+        "publishedVsReconstructed": 0.9620678170122439,
+        "primaryPhotos": 1,
+        "primaryCorrect": 0,
+        "primaryErrors": 1,
+        "competingSpecies": [
+          {
+            "uuid": "134a84a2-dfae-4ade-b7ed-8dc2dd935d8b",
+            "english": "Annam Prinia",
+            "misses": 1,
+            "positivePhotos": 1
+          }
+        ],
+        "reviewNotes": "Burmese Prinia cooki and Annam Prinia rocki split from former polychroa complex; do not use Burmese as a synonym of current Brown. Text-only label scope experiment; group-only no species-level automatic override, one positive photo.",
+        "taxonomySources": [
+          "https://www-static.shanghaibirding.com/wp-content/uploads/2019/10/Alstrom-et-al.-2019-Prinia-crinigera-polychroa-Ibis.pdf",
+          "https://birdnet.cornell.edu/taxonomy/species/Prinia%20polychroa"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa with common name Burmese Prinia."
+          },
+          {
+            "id": "N2-common",
+            "phase": "A",
+            "change": "replace conflicting common label only",
+            "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa with common name Brown Prinia."
+          },
+          {
+            "id": "N2-omit",
+            "phase": "A",
+            "change": "omit common label only",
+            "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa."
+          }
+        ]
+      },
+      {
+        "uuid": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+        "english": "Collared Owlet",
+        "scientific": "Taenioptynx brodiei",
+        "representation": "generated_canonical",
+        "baselineVectorSha256": "8f71c5d7d6b0c4ce286c441854a0d5d13c153517f5e12a728206017c7a8043e1",
+        "publishedIndex": null,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Strigiformes",
+          "Strigidae",
+          "Taenioptynx",
+          "brodiei"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Strigiformes",
+          "Strigidae",
+          "Taenioptynx",
+          "brodiei"
+        ],
+        "nativeInputCommon": "Collared Owlet",
+        "baselinePrompt": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet.",
+        "baselinePromptStatus": "recorded R15.3 generated prompt",
+        "baselinePromptTokens": 33,
+        "publishedVsReconstructed": null,
+        "primaryPhotos": 6,
+        "primaryCorrect": 0,
+        "primaryErrors": 6,
+        "competingSpecies": [
+          {
+            "uuid": "6841497d-66e5-4997-9b41-782e7cd121e9",
+            "english": "Asian Barred Owlet",
+            "misses": 6,
+            "positivePhotos": 3
+          }
+        ],
+        "reviewNotes": "No distinct published vector verified. Historical Glaucidium brodiei can denote wider pre-split complex; use historical name only as a clearly experimental text variant retaining Collared Owlet common name; no historical vector substitution. Alternative common name is a separate probe.",
+        "taxonomySources": [
+          "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/",
+          "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1244679&source=to_print",
+          "https://avibase.bsc-eoc.org/species.jsp?avibaseid=E00675D2D47BF621",
+          "https://birdnet.cornell.edu/taxonomy/species/Taenioptynx%20brodiei"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet."
+          },
+          {
+            "id": "N2-historical",
+            "phase": "A",
+            "change": "historical genus text only; scope uncertain",
+            "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Glaucidium brodiei with common name Collared Owlet."
+          },
+          {
+            "id": "N2-common",
+            "phase": "A",
+            "change": "alternative common name only",
+            "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Pygmy Owl."
+          }
+        ]
+      },
+      {
+        "uuid": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+        "english": "Shikra",
+        "scientific": "Tachyspiza badia",
+        "representation": "VERIFIED_SYNONYM",
+        "baselineVectorSha256": "cf3a5b77b1bf3ae432fb73a17a4ac66ba78533c0496526da178ef52e94e96dfa",
+        "publishedIndex": 340938,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Accipitriformes",
+          "Accipitridae",
+          "Accipiter",
+          "badius"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Accipitriformes",
+          "Accipitridae",
+          "Tachyspiza",
+          "badia"
+        ],
+        "nativeInputCommon": "Shikra",
+        "baselinePrompt": "an image of Animalia Chordata Aves Accipitriformes Accipitridae Accipiter badius with common name Shikra.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 32,
+        "publishedVsReconstructed": 0.9913424130010671,
+        "primaryPhotos": 1,
+        "primaryCorrect": 0,
+        "primaryErrors": 1,
+        "competingSpecies": [
+          {
+            "uuid": "9a83e219-8d32-4c0c-a635-273e43444bf8",
+            "english": "Japanese Sparrowhawk",
+            "misses": 1,
+            "positivePhotos": 0
+          }
+        ],
+        "reviewNotes": "Verified synonym Accipiter badius to Tachyspiza badia; one positive, no reverse Japanese Sparrowhawk photo; label-only test.",
+        "taxonomySources": [
+          "https://www.birds.cornell.edu/clementschecklist/about/methods/",
+          "https://avibase.bsc-eoc.org/search.jsp?qstr=Accipiter+badius"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Accipitriformes Accipitridae Accipiter badius with common name Shikra."
+          },
+          {
+            "id": "N2-lineage",
+            "phase": "A",
+            "change": "current lineage only; common label unchanged",
+            "text": "an image of Animalia Chordata Aves Accipitriformes Accipitridae Tachyspiza badia with common name Shikra."
+          }
+        ]
+      },
+      {
+        "uuid": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+        "english": "Black-headed Parrotbill",
+        "scientific": "Paradoxornis margaritae",
+        "representation": "published",
+        "baselineVectorSha256": "6378065f3fbaaf565e1da73903805dbff9f2d043005f3e8d67d419a5a5ea25d6",
+        "publishedIndex": 348731,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Sylviidae",
+          "Psittiparus",
+          "margaritae"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Paradoxornithidae",
+          "Paradoxornis",
+          "margaritae"
+        ],
+        "nativeInputCommon": "Black-headed Parrotbill",
+        "baselinePrompt": "an image of Animalia Chordata Aves Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 37,
+        "publishedVsReconstructed": 0.9779695347577115,
+        "primaryPhotos": 4,
+        "primaryCorrect": 3,
+        "primaryErrors": 1,
+        "competingSpecies": [
+          {
+            "uuid": "f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc",
+            "english": "Yellow-eyed Babbler",
+            "misses": 1,
+            "positivePhotos": 10
+          }
+        ],
+        "reviewNotes": "Existing reviewed family/genus alias only; do not use former broader Gray-headed Parrotbill taxon as equivalent.",
+        "taxonomySources": [
+          "https://avibase.bsc-eoc.org/species.jsp?avibaseid=DBBA3A9A2D826900&lang=EN"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill."
+          },
+          {
+            "id": "N2-lineage",
+            "phase": "A",
+            "change": "current lineage only; common label unchanged",
+            "text": "an image of Animalia Chordata Aves Passeriformes Paradoxornithidae Paradoxornis margaritae with common name Black-headed Parrotbill."
+          }
+        ]
+      },
+      {
+        "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+        "english": "Blue Pitta",
+        "scientific": "Hydrornis cyaneus",
+        "representation": "published",
+        "baselineVectorSha256": "653d3fe4b098c90c2c9fb1c1f43acea4657a25f4b9e0518950ce1c6b999d6567",
+        "publishedIndex": 347961,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pittidae",
+          "Pitta",
+          "cyanea"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pittidae",
+          "Hydrornis",
+          "cyaneus"
+        ],
+        "nativeInputCommon": "Blue Pitta",
+        "baselinePrompt": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta cyanea with common name Blue Pitta.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 29,
+        "publishedVsReconstructed": 0.9772504781815479,
+        "primaryPhotos": 22,
+        "primaryCorrect": 20,
+        "primaryErrors": 2,
+        "competingSpecies": [
+          {
+            "uuid": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+            "english": "Eared Pitta",
+            "misses": 1,
+            "positivePhotos": 3
+          },
+          {
+            "uuid": "178349d4-88e3-477b-a837-f6c4ceb91c91",
+            "english": "Rufous-throated Fulvetta",
+            "misses": 1,
+            "positivePhotos": 0
+          }
+        ],
+        "reviewNotes": "Adult male anatomy is not universal; no automated sex selection.",
+        "taxonomySources": [
+          "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=397295",
+          "https://avibase.bsc-eoc.org/species.jsp?avibaseid=261187A8DEBE8C3C&lang=EN"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta cyanea with common name Blue Pitta."
+          },
+          {
+            "id": "N2-lineage",
+            "phase": "A",
+            "change": "current lineage only; common label unchanged",
+            "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Hydrornis cyaneus with common name Blue Pitta."
+          }
+        ]
+      },
+      {
+        "uuid": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+        "english": "Bar-bellied Pitta",
+        "scientific": "Hydrornis elliotii",
+        "representation": "published",
+        "baselineVectorSha256": "ae6f72a2ec8ba0248b786a6d558051c1b07b355a6454eba0f2866341784abb49",
+        "publishedIndex": 347963,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pittidae",
+          "Pitta",
+          "elliotii"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Passeriformes",
+          "Pittidae",
+          "Hydrornis",
+          "elliotii"
+        ],
+        "nativeInputCommon": "Bar-bellied Pitta",
+        "baselinePrompt": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta elliotii with common name Bar-bellied Pitta.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 32,
+        "publishedVsReconstructed": 0.9860903935679641,
+        "primaryPhotos": 12,
+        "primaryCorrect": 10,
+        "primaryErrors": 2,
+        "competingSpecies": [
+          {
+            "uuid": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+            "english": "Blue Pitta",
+            "misses": 1,
+            "positivePhotos": 22
+          },
+          {
+            "uuid": "a8bfbe53-63f7-479d-8f5a-12218afdb0ce",
+            "english": "Fairy Pitta",
+            "misses": 1,
+            "positivePhotos": 12
+          }
+        ],
+        "reviewNotes": "Adult male anatomy is not universal; no automated sex selection.",
+        "taxonomySources": [
+          "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1F56AB5CB5548229&lang=EN"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta elliotii with common name Bar-bellied Pitta."
+          },
+          {
+            "id": "N2-lineage",
+            "phase": "A",
+            "change": "current lineage only; common label unchanged",
+            "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Hydrornis elliotii with common name Bar-bellied Pitta."
+          }
+        ]
+      },
+      {
+        "uuid": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+        "english": "Banded Kingfisher",
+        "scientific": "Lacedo pulchella",
+        "representation": "published",
+        "baselineVectorSha256": "51f14e0fb8d438e171c4d0c78b44bc075c3a6fd7f113a704045feaf885b8ab23",
+        "publishedIndex": 342918,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Coraciiformes",
+          "Alcedinidae",
+          "Lacedo",
+          "pulchella"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Coraciiformes",
+          "Alcedinidae",
+          "Lacedo",
+          "pulchella"
+        ],
+        "nativeInputCommon": "Banded Kingfisher",
+        "baselinePrompt": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Lacedo pulchella with common name Banded Kingfisher.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 31,
+        "publishedVsReconstructed": 0.9422329192740685,
+        "primaryPhotos": 21,
+        "primaryCorrect": 18,
+        "primaryErrors": 3,
+        "competingSpecies": [
+          {
+            "uuid": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+            "english": "Ruddy Kingfisher",
+            "misses": 2,
+            "positivePhotos": 2
+          },
+          {
+            "uuid": "d76b0232-41aa-499e-979f-12b61bbf271e",
+            "english": "Brown-streaked Flycatcher",
+            "misses": 1,
+            "positivePhotos": 0
+          }
+        ],
+        "reviewNotes": "Anatomy chosen to apply to both adult sexes; does not use colour specific to one sex.",
+        "taxonomySources": [],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Lacedo pulchella with common name Banded Kingfisher."
+          }
+        ]
+      },
+      {
+        "uuid": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+        "english": "Ruddy Kingfisher",
+        "scientific": "Halcyon coromanda",
+        "representation": "published",
+        "baselineVectorSha256": "742f61ce0942b97279b583fd2131c4db3a7bebe39901e246ab5c34b9384c2ccf",
+        "publishedIndex": 342907,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Coraciiformes",
+          "Alcedinidae",
+          "Halcyon",
+          "coromanda"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Coraciiformes",
+          "Alcedinidae",
+          "Halcyon",
+          "coromanda"
+        ],
+        "nativeInputCommon": "Ruddy kingfisher",
+        "baselinePrompt": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Halcyon coromanda with common name Ruddy kingfisher.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 33,
+        "publishedVsReconstructed": 0.9692426818127436,
+        "primaryPhotos": 2,
+        "primaryCorrect": 1,
+        "primaryErrors": 1,
+        "competingSpecies": [
+          {
+            "uuid": "dac458cd-899d-4228-980e-b8740ca49966",
+            "english": "Black-backed Dwarf-Kingfisher",
+            "misses": 1,
+            "positivePhotos": 11
+          }
+        ],
+        "reviewNotes": "Previously adverse comparisons on Black-backed Dwarf-Kingfisher controls; must measure false positives.",
+        "taxonomySources": [],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Halcyon coromanda with common name Ruddy kingfisher."
+          }
+        ]
+      },
+      {
+        "uuid": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+        "english": "Malaysian Plover",
+        "scientific": "Anarhynchus peronii",
+        "representation": "published",
+        "baselineVectorSha256": "9d6fa17f845d5efdfafebec883416ed1876c874b6ed11d26beb7093530f2314d",
+        "publishedIndex": 342149,
+        "nativeInputLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Charadriiformes",
+          "Charadriidae",
+          "Charadrius",
+          "peronii"
+        ],
+        "catalogueLineage": [
+          "Animalia",
+          "Chordata",
+          "Aves",
+          "Charadriiformes",
+          "Charadriidae",
+          "Anarhynchus",
+          "peronii"
+        ],
+        "nativeInputCommon": "Malaysian plover",
+        "baselinePrompt": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Charadrius peronii with common name Malaysian plover.",
+        "baselinePromptStatus": "pinned script reconstruction, original unverified",
+        "baselinePromptTokens": 32,
+        "publishedVsReconstructed": 0.9652585322379574,
+        "primaryPhotos": 6,
+        "primaryCorrect": 3,
+        "primaryErrors": 3,
+        "competingSpecies": [
+          {
+            "uuid": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+            "english": "White-faced Plover",
+            "misses": 3,
+            "positivePhotos": 0
+          }
+        ],
+        "reviewNotes": "No positive White-faced Plover photographs; anatomical probe one-sided exploratory only.",
+        "taxonomySources": [
+          "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5D09A65705223EBC&lang=EN"
+        ],
+        "arms": [
+          {
+            "id": "N1",
+            "phase": "A",
+            "change": "unmodified local reconstruction",
+            "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Charadrius peronii with common name Malaysian plover."
+          },
+          {
+            "id": "N2-lineage",
+            "phase": "A",
+            "change": "current lineage only; common label unchanged",
+            "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Anarhynchus peronii with common name Malaysian plover."
+          }
+        ]
+      }
+    ],
+    "deferredTargets": [
+      "Asian Green Bee-eater",
+      "Black-throated Sunbird",
+      "Blyth's Paradise-Flycatcher",
+      "Chestnut-headed Partridge",
+      "Collared Falconet",
+      "Eastern Marsh Harrier",
+      "Lesser Shortwing",
+      "Small Minivet",
+      "Stork-billed Kingfisher"
+    ],
+    "summary": {
+      "targetSpecies": 10,
+      "primaryErrorsCovered": 23,
+      "phaseAArms": 21,
+      "phaseBArms": 7
+    }
+  },
+  "vectors": [
+    {
+      "target": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "targetName": "Gray-headed Woodpecker",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "e96fd9035f6b233ba87f6a8df2164d16952b1564ebc79edf7aca9165e3f9f34e",
+      "cosineN0": 1.0,
+      "cosineN1": 0.9415525534641285,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "targetName": "Gray-headed Woodpecker",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Sumatran Woodpecker.",
+      "source": "R16.2",
+      "tokens": 28,
+      "sha256": "31c967e1553249e762be556f7a5a6d1ca4a987a0a8487de8b666b46678a0dbe5",
+      "cosineN0": 0.9415525534641285,
+      "cosineN1": 1.0,
+      "maxAbsN0": 0.052519991993904114,
+      "identicalN0": false
+    },
+    {
+      "target": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "targetName": "Gray-headed Woodpecker",
+      "arm": "N2-common",
+      "candidates": 625,
+      "change": "replace conflicting common label only",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus with common name Gray-headed Woodpecker.",
+      "source": "R16.2",
+      "tokens": 29,
+      "sha256": "f1507f679e030a844e43dc49117661995ee27c99235efcefd753627bda4c6cc3",
+      "cosineN0": 0.8442518846134375,
+      "cosineN1": 0.9365428305687035,
+      "maxAbsN0": 0.11264501512050629,
+      "identicalN0": false
+    },
+    {
+      "target": "4077c5a1-ea09-4b8c-8595-62013ae2e12b",
+      "targetName": "Gray-headed Woodpecker",
+      "arm": "N2-omit",
+      "candidates": 625,
+      "change": "omit common label only",
+      "text": "an image of Animalia Chordata Aves Piciformes Picidae Picus canus.",
+      "source": "R16.2",
+      "tokens": 22,
+      "sha256": "1873f695ff8e19ac1e380a3c0585745291d690dd348d8dcfcd28a223cea63d86",
+      "cosineN0": 0.8355352525382033,
+      "cosineN1": 0.9344128687708578,
+      "maxAbsN0": 0.12625060975551605,
+      "identicalN0": false
+    },
+    {
+      "target": "074f760a-c790-4992-b282-951a8223d250",
+      "targetName": "Brown Prinia",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "6b29da8320b99440719ac35cbbf1e269943bbef261dec7c1f22b1aa034ea89ca",
+      "cosineN0": 1.0,
+      "cosineN1": 0.9620678287858326,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "074f760a-c790-4992-b282-951a8223d250",
+      "targetName": "Brown Prinia",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa with common name Burmese Prinia.",
+      "source": "R16.2",
+      "tokens": 30,
+      "sha256": "1be1ec96d7f96b2b672041af2ba88f2aada3509580a10fbf9c88087a877a5cf7",
+      "cosineN0": 0.9620678287858326,
+      "cosineN1": 0.9999999999999998,
+      "maxAbsN0": 0.03275587689131498,
+      "identicalN0": false
+    },
+    {
+      "target": "074f760a-c790-4992-b282-951a8223d250",
+      "targetName": "Brown Prinia",
+      "arm": "N2-common",
+      "candidates": 625,
+      "change": "replace conflicting common label only",
+      "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa with common name Brown Prinia.",
+      "source": "R16.2",
+      "tokens": 30,
+      "sha256": "f3f17c9232f6d7e0d07725b9f7beccaf0c6dd01e6600267be9eb18dcaf9cf6f0",
+      "cosineN0": 0.9109889838840365,
+      "cosineN1": 0.9546071888862013,
+      "maxAbsN0": 0.0496554896235466,
+      "identicalN0": false
+    },
+    {
+      "target": "074f760a-c790-4992-b282-951a8223d250",
+      "targetName": "Brown Prinia",
+      "arm": "N2-omit",
+      "candidates": 625,
+      "change": "omit common label only",
+      "text": "an image of Animalia Chordata Aves Passeriformes Cisticolidae Prinia polychroa.",
+      "source": "R16.2",
+      "tokens": 24,
+      "sha256": "23aa1ea7829cb9c009b4c9b0dd31049ba91198c08b9e95627c966e23e78f9600",
+      "cosineN0": 0.9182323883398054,
+      "cosineN1": 0.9553743519141195,
+      "maxAbsN0": 0.0526881143450737,
+      "identicalN0": false
+    },
+    {
+      "target": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "targetName": "Collared Owlet",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "generated_canonical",
+      "tokens": null,
+      "sha256": "8f71c5d7d6b0c4ce286c441854a0d5d13c153517f5e12a728206017c7a8043e1",
+      "cosineN0": 1.0000000000000002,
+      "cosineN1": 1.0000000000000002,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "targetName": "Collared Owlet",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet.",
+      "source": "R15.3",
+      "tokens": 33,
+      "sha256": "8f71c5d7d6b0c4ce286c441854a0d5d13c153517f5e12a728206017c7a8043e1",
+      "cosineN0": 1.0000000000000002,
+      "cosineN1": 1.0000000000000002,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "targetName": "Collared Owlet",
+      "arm": "N2-historical",
+      "candidates": 625,
+      "change": "historical genus text only; scope uncertain",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Glaucidium brodiei with common name Collared Owlet.",
+      "source": "R16.2",
+      "tokens": 31,
+      "sha256": "7fa44da00d0d53f78c4754c0ff4ceed9b6fc4d86ee19e0e8950a24ec755935a5",
+      "cosineN0": 0.8253089811071219,
+      "cosineN1": 0.8253089811071219,
+      "maxAbsN0": 0.07371128723025322,
+      "identicalN0": false
+    },
+    {
+      "target": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "targetName": "Collared Owlet",
+      "arm": "N2-common",
+      "candidates": 625,
+      "change": "alternative common name only",
+      "text": "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Pygmy Owl.",
+      "source": "R16.2",
+      "tokens": 34,
+      "sha256": "7377b63b6dfd05c38e9bf448e828da95d3afe1b5e54f83c3492f041bcdda3b46",
+      "cosineN0": 0.9145968332599453,
+      "cosineN1": 0.9145968332599453,
+      "maxAbsN0": 0.04797502979636192,
+      "identicalN0": false
+    },
+    {
+      "target": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "targetName": "Shikra",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "VERIFIED_SYNONYM",
+      "tokens": null,
+      "sha256": "cf3a5b77b1bf3ae432fb73a17a4ac66ba78533c0496526da178ef52e94e96dfa",
+      "cosineN0": 0.9999999999999998,
+      "cosineN1": 0.9913424480911573,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "targetName": "Shikra",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Accipitriformes Accipitridae Accipiter badius with common name Shikra.",
+      "source": "R16.2",
+      "tokens": 32,
+      "sha256": "6352421b1ef87efe20d4644e144bef65254a5b1aeb239b62a93ec01261a0ad40",
+      "cosineN0": 0.9913424480911573,
+      "cosineN1": 1.0,
+      "maxAbsN0": 0.01691018044948578,
+      "identicalN0": false
+    },
+    {
+      "target": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "targetName": "Shikra",
+      "arm": "N2-lineage",
+      "candidates": 625,
+      "change": "current lineage only; common label unchanged",
+      "text": "an image of Animalia Chordata Aves Accipitriformes Accipitridae Tachyspiza badia with common name Shikra.",
+      "source": "R15.3",
+      "tokens": 32,
+      "sha256": "efe8372217127cf740d3d26e42016c3d99d541dce6fb73e9e81cd155a97e02dd",
+      "cosineN0": 0.727114538304718,
+      "cosineN1": 0.7218447384393766,
+      "maxAbsN0": 0.08851922303438187,
+      "identicalN0": false
+    },
+    {
+      "target": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "targetName": "Black-headed Parrotbill",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "6378065f3fbaaf565e1da73903805dbff9f2d043005f3e8d67d419a5a5ea25d6",
+      "cosineN0": 1.0000000000000002,
+      "cosineN1": 0.9779695347577115,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "targetName": "Black-headed Parrotbill",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Passeriformes Sylviidae Psittiparus margaritae with common name Black-headed Parrotbill.",
+      "source": "R16.2",
+      "tokens": 37,
+      "sha256": "f4408e98a9082470d7e26942f5cb1bcfcd79e1bb4edea6cc4c827ecdb2a78ab2",
+      "cosineN0": 0.9779695347577115,
+      "cosineN1": 1.0,
+      "maxAbsN0": 0.026203442364931107,
+      "identicalN0": false
+    },
+    {
+      "target": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "targetName": "Black-headed Parrotbill",
+      "arm": "N2-lineage",
+      "candidates": 625,
+      "change": "current lineage only; common label unchanged",
+      "text": "an image of Animalia Chordata Aves Passeriformes Paradoxornithidae Paradoxornis margaritae with common name Black-headed Parrotbill.",
+      "source": "R16.2",
+      "tokens": 37,
+      "sha256": "29fdfc99a38d0dea0e8cf91b754da7b78fe1833da7d55f1744fa99eb4dc62054",
+      "cosineN0": 0.8678436952265046,
+      "cosineN1": 0.8839147004268078,
+      "maxAbsN0": 0.0717977024614811,
+      "identicalN0": false
+    },
+    {
+      "target": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "targetName": "Blue Pitta",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "653d3fe4b098c90c2c9fb1c1f43acea4657a25f4b9e0518950ce1c6b999d6567",
+      "cosineN0": 1.0,
+      "cosineN1": 0.9772504753283476,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "targetName": "Blue Pitta",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta cyanea with common name Blue Pitta.",
+      "source": "R16.2",
+      "tokens": 29,
+      "sha256": "2f2503c11ca6ab3619affb231e783bc6ee40c5119f7f9f922cea9ff45b0e9966",
+      "cosineN0": 0.9772504753283476,
+      "cosineN1": 1.0000000000000002,
+      "maxAbsN0": 0.031702110543847084,
+      "identicalN0": false
+    },
+    {
+      "target": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "targetName": "Blue Pitta",
+      "arm": "N2-lineage",
+      "candidates": 625,
+      "change": "current lineage only; common label unchanged",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Hydrornis cyaneus with common name Blue Pitta.",
+      "source": "R16.2",
+      "tokens": 30,
+      "sha256": "71e5d5c2bad6a3f2ff5a7134796c341257a707eb0f607268d9e9f3bcf1ba3e1a",
+      "cosineN0": 0.8748914846591168,
+      "cosineN1": 0.871973264482104,
+      "maxAbsN0": 0.055923684034496546,
+      "identicalN0": false
+    },
+    {
+      "target": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "targetName": "Bar-bellied Pitta",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "ae6f72a2ec8ba0248b786a6d558051c1b07b355a6454eba0f2866341784abb49",
+      "cosineN0": 0.9999999999999998,
+      "cosineN1": 0.9860904238431105,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "targetName": "Bar-bellied Pitta",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Pitta elliotii with common name Bar-bellied Pitta.",
+      "source": "R16.2",
+      "tokens": 32,
+      "sha256": "449ac439b395369ea2e418118c27cedc8b19eb022e35a013248a08a54bf9fe8f",
+      "cosineN0": 0.9860904238431105,
+      "cosineN1": 0.9999999999999999,
+      "maxAbsN0": 0.018585695885121822,
+      "identicalN0": false
+    },
+    {
+      "target": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "targetName": "Bar-bellied Pitta",
+      "arm": "N2-lineage",
+      "candidates": 625,
+      "change": "current lineage only; common label unchanged",
+      "text": "an image of Animalia Chordata Aves Passeriformes Pittidae Hydrornis elliotii with common name Bar-bellied Pitta.",
+      "source": "R16.2",
+      "tokens": 33,
+      "sha256": "b40a378c4e4985b22ec64fc3af1239982286cf9a59b30633f11f3b2b55bf511d",
+      "cosineN0": 0.8532439203047986,
+      "cosineN1": 0.8385720419596799,
+      "maxAbsN0": 0.06366508081555367,
+      "identicalN0": false
+    },
+    {
+      "target": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "targetName": "Banded Kingfisher",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "51f14e0fb8d438e171c4d0c78b44bc075c3a6fd7f113a704045feaf885b8ab23",
+      "cosineN0": 1.0000000000000002,
+      "cosineN1": 0.9422329831373737,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "targetName": "Banded Kingfisher",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Lacedo pulchella with common name Banded Kingfisher.",
+      "source": "R16.2",
+      "tokens": 31,
+      "sha256": "599d72e283926bc60d3e32087080ffb714c3f4fff5e21f3fe9cec99bf7cb15af",
+      "cosineN0": 0.9422329831373737,
+      "cosineN1": 0.9999999999999998,
+      "maxAbsN0": 0.04694741778075695,
+      "identicalN0": false
+    },
+    {
+      "target": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+      "targetName": "Ruddy Kingfisher",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "742f61ce0942b97279b583fd2131c4db3a7bebe39901e246ab5c34b9384c2ccf",
+      "cosineN0": 0.9999999999999998,
+      "cosineN1": 0.9692426404162453,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "3c921dc3-7b16-46e2-9f3a-8f42129459c9",
+      "targetName": "Ruddy Kingfisher",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Coraciiformes Alcedinidae Halcyon coromanda with common name Ruddy kingfisher.",
+      "source": "R16.2",
+      "tokens": 33,
+      "sha256": "816159a1b0bda07be030ae871c55c12a492932ab3782f8ed3a5202972968c395",
+      "cosineN0": 0.9692426404162453,
+      "cosineN1": 0.9999999999999998,
+      "maxAbsN0": 0.03193758614361286,
+      "identicalN0": false
+    },
+    {
+      "target": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "targetName": "Malaysian Plover",
+      "arm": "N0",
+      "candidates": 625,
+      "change": "frozen",
+      "text": null,
+      "source": "published",
+      "tokens": null,
+      "sha256": "9d6fa17f845d5efdfafebec883416ed1876c874b6ed11d26beb7093530f2314d",
+      "cosineN0": 1.0,
+      "cosineN1": 0.9652585314717372,
+      "maxAbsN0": 0.0,
+      "identicalN0": true
+    },
+    {
+      "target": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "targetName": "Malaysian Plover",
+      "arm": "N1",
+      "candidates": 625,
+      "change": "unmodified local reconstruction",
+      "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Charadrius peronii with common name Malaysian plover.",
+      "source": "R16.2",
+      "tokens": 32,
+      "sha256": "d072afbeb527de692918f2f729e02d0e6967665f282b04c5d611841d76cd34a4",
+      "cosineN0": 0.9652585314717372,
+      "cosineN1": 1.0,
+      "maxAbsN0": 0.03145161364227533,
+      "identicalN0": false
+    },
+    {
+      "target": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "targetName": "Malaysian Plover",
+      "arm": "N2-lineage",
+      "candidates": 625,
+      "change": "current lineage only; common label unchanged",
+      "text": "an image of Animalia Chordata Aves Charadriiformes Charadriidae Anarhynchus peronii with common name Malaysian plover.",
+      "source": "R16.2",
+      "tokens": 34,
+      "sha256": "f5b8fa6e33bb103a579f0a502c05b3f6c44f9962b3b7bfd3edaddea3992d5379",
+      "cosineN0": 0.9065904288191738,
+      "cosineN1": 0.901363606919011,
+      "maxAbsN0": 0.04910996463149786,
+      "identicalN0": false
+    }
+  ],
+  "cache": {
+    "input": "4a7d8c91f2f7dd32af0e7e5ab13fab714cb8e04925de45360d131e524bd30e53",
+    "digest": "2e2920bd644dfe74388c386e06a61562cf65a628a8d57dfd36618c44e8c2d98c",
+    "tokens": [
+      28,
+      29,
+      22,
+      30,
+      30,
+      24,
+      33,
+      31,
+      34,
+      32,
+      32,
+      37,
+      37,
+      29,
+      30,
+      32,
+      33,
+      31,
+      33,
+      32,
+      34
+    ],
+    "reused": [
+      "an image of Animalia Chordata Aves Strigiformes Strigidae Taenioptynx brodiei with common name Collared Owlet.",
+      "an image of Animalia Chordata Aves Accipitriformes Accipitridae Tachyspiza badia with common name Shikra."
+    ]
+  },
+  "runtime": {
+    "generator": "f8c9cb97059c2af340ca6ccf594bbf6f74d7eabb",
+    "templates": [
+      "an image of {c}."
+    ],
+    "publishedParity": false,
+    "dependencies": {
+      "torch": "2.14.1+cu130",
+      "open_clip_torch": "4.3.0",
+      "numpy": "2.5.5",
+      "torchvision": "0.29.1+cu130",
+      "ftfy": "6.3.1",
+      "regex": "2026.12.10",
+      "tqdm": "4.70.1"
+    },
+    "checkpoint": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef",
+    "tokenizer": "SimpleTokenizer"
+  },
+  "controls": {
+    "published": 39,
+    "threshold": 0.99999,
+    "passed": 0
+  }
+}

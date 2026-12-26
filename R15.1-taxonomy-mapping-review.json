@@ -1,0 +1,3414 @@
+{
+  "version": "R15.1-taxonomy-mapping-review",
+  "reviewDate": "2026-12-19",
+  "scope": "All 107 previously unmapped catalogue taxa; three owner-confirmed occurrence updates across 711 catalogue records",
+  "status": "research_proposal_not_imported",
+  "imageModelRevision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "treeOfLifeRevision": "5f2dc493b3dc0e544438a04038ab15faa646b749",
+  "inputSha256": {
+    "unmapped-species.csv": "228da8ff7cf24f7c4be0b447e6dba021f5f9451d7c259c3915a794c5733c2af3",
+    "coverage.csv": "4eb6f023572a3df3e28e6909ebf109016f02c2bf7c7156bed7ce591d4426d2a5",
+    "summary.json": "09583638e85e2f6c17624d0351cc8bafb89953c76e2046d7cbf8d74182c95655"
+  },
+  "summary": {
+    "collectionRecords": 711,
+    "previousMapped": 604,
+    "previousUnmapped": 107,
+    "proposedAliases": 74,
+    "heldTaxonomicConcepts": 30,
+    "noDistinctRowLocated": 3,
+    "ownerConfirmedOccurrenceUpdates": 3,
+    "maximumMappedIfAllProposedAccepted": 678,
+    "previousRecordedOfficial": 542,
+    "maximumRecordedOfficialIfAllProposedAcceptedAndOwnerUpdatesApplied": 604
+  },
+  "records": [
+    {
+      "speciesId": "3d652c06-caee-459b-bca7-89804c5d01ed",
+      "englishName": "Green-billed Malkoha",
+      "scientificName": "Phaenicophaeus tristis",
+      "family": "Cuculidae",
+      "genus": "Phaenicophaeus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343169,
+        "name": "Rhopodytes tristis",
+        "common": "Green-billed Malkoha",
+        "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Rhopodytes > tristis"
+      },
+      "allR14Leads": [
+        {
+          "index": 343169,
+          "name": "Rhopodytes tristis",
+          "common": "Green-billed Malkoha",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Rhopodytes > tristis"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/4FLFB"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "f69a5379-9d9d-4787-9175-2e8df9111056",
+      "englishName": "Little Bronze-Cuckoo",
+      "scientificName": "Chalcites minutillus",
+      "family": "Cuculidae",
+      "genus": "Chalcites",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 343091,
+          "name": "Chrysococcyx minutillus",
+          "common": "Little bronze cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Chrysococcyx > minutillus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=99AA2886F48B1EBE&lang=EN"
+      ],
+      "reviewNote": "Clements 2024 split Pied Bronze-Cuckoo from Little Bronze-Cuckoo. The older row may cover both.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "113c1246-aea2-4355-bab1-cd5be736f140",
+      "englishName": "Moustached Hawk-Cuckoo",
+      "scientificName": "Hierococcyx vagans",
+      "family": "Cuculidae",
+      "genus": "Hierococcyx",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialListed",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343139,
+        "name": "Cuculus vagans",
+        "common": "Moustached Hawk-Cuckoo",
+        "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > vagans"
+      },
+      "allR14Leads": [
+        {
+          "index": 343139,
+          "name": "Cuculus vagans",
+          "common": "Moustached Hawk-Cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > vagans"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=7B055529838E8A03&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e2daa305-76be-49a5-a37a-9e21a2229336",
+      "englishName": "Large Hawk-Cuckoo",
+      "scientificName": "Hierococcyx sparverioides",
+      "family": "Cuculidae",
+      "genus": "Hierococcyx",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 343137,
+          "name": "Cuculus sparverioides",
+          "common": "Large Hawk-Cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > sparverioides"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CNWZL",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=60BF94A40AC278DC&lang=EN"
+      ],
+      "reviewNote": "Older Large/Dark Hawk-Cuckoo concept includes H. bocki; confirm the row is narrowly Large Hawk-Cuckoo.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "4168f4c1-57b7-41f7-9819-feb8f8c03d86",
+      "englishName": "Hodgson's Hawk-Cuckoo",
+      "scientificName": "Hierococcyx nisicolor",
+      "family": "Cuculidae",
+      "genus": "Hierococcyx",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343129,
+        "name": "Cuculus nisicolor",
+        "common": "Hodgson's Hawk-Cuckoo",
+        "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > nisicolor"
+      },
+      "allR14Leads": [
+        {
+          "index": 343124,
+          "name": "Cuculus fugax",
+          "common": "Hodgson's hawk-cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > fugax"
+        },
+        {
+          "index": 343129,
+          "name": "Cuculus nisicolor",
+          "common": "Hodgson's Hawk-Cuckoo",
+          "lineage": "Animalia > Chordata > Aves > Cuculiformes > Cuculidae > Cuculus > nisicolor"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=099F2928"
+      ],
+      "reviewNote": "Use Cuculus nisicolor, not C. fugax (the latter belongs to another present-day hawk-cuckoo concept).",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "b889a46a-5e2e-4595-837e-7efe7788ec16",
+      "englishName": "Sarus Crane",
+      "scientificName": "Antigone antigone",
+      "family": "Gruidae",
+      "genus": "Antigone",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343579,
+        "name": "Grus antigone",
+        "common": "Sarus Crane",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Gruidae > Grus > antigone"
+      },
+      "allR14Leads": [
+        {
+          "index": 343579,
+          "name": "Grus antigone",
+          "common": "Sarus Crane",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Gruidae > Grus > antigone"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=2717063&mode=Info"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "9837b7f5-1ed1-4d0d-9bca-39fd0ea85098",
+      "englishName": "Demoiselle Crane",
+      "scientificName": "Grus virgo",
+      "family": "Gruidae",
+      "genus": "Grus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343574,
+        "name": "Anthropoides virgo",
+        "common": "Demoiselle crane",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Gruidae > Anthropoides > virgo"
+      },
+      "allR14Leads": [
+        {
+          "index": 343574,
+          "name": "Anthropoides virgo",
+          "common": "Demoiselle crane",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Gruidae > Anthropoides > virgo"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Anthropoides+virgo"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "558f35c6-f0fa-41b4-8fb7-84bb9c293f1c",
+      "englishName": "Slaty-breasted Rail",
+      "scientificName": "Lewinia striata",
+      "family": "Rallidae",
+      "genus": "Lewinia",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343668,
+        "name": "Gallirallus striatus",
+        "common": "Slaty-breasted Rail",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Gallirallus > striatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 343668,
+          "name": "Gallirallus striatus",
+          "common": "Slaty-breasted Rail",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Gallirallus > striatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CNYVC",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=139D32219E23DB69&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "84367a13-b187-40b1-8e75-e38f9deaba8b",
+      "englishName": "Gray-headed Swamphen",
+      "scientificName": "Porphyrio poliocephalus",
+      "family": "Rallidae",
+      "genus": "Porphyrio",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 343706,
+          "name": "Porphyrio indicus",
+          "common": "Black-backed swamphen",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porphyrio > indicus"
+        },
+        {
+          "index": 343710,
+          "name": "Porphyrio porphyrio",
+          "common": "Purple Swamphen",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porphyrio > porphyrio"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.worldbirdnames.org/new/updates/species-updates/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=B85A0398DA91EBD0&lang=EN"
+      ],
+      "reviewNote": "P. indicus is a distinct/narrower Black-backed Swamphen concept under some authorities; P. porphyrio is a broader historical complex. Neither row can be assumed equivalent.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d41dc436-b6ce-4cee-b88e-e79975066487",
+      "englishName": "White-browed Crake",
+      "scientificName": "Poliolimnas cinereus",
+      "family": "Rallidae",
+      "genus": "Poliolimnas",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343716,
+        "name": "Porzana cinerea",
+        "common": "White-browed crake",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > cinerea"
+      },
+      "allR14Leads": [
+        {
+          "index": 343716,
+          "name": "Porzana cinerea",
+          "common": "White-browed crake",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > cinerea"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1294536&mode=Info"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "53336d46-7e7a-403d-a4ed-30dea04ce8f7",
+      "englishName": "Ruddy-breasted Crake",
+      "scientificName": "Zapornia fusca",
+      "family": "Rallidae",
+      "genus": "Zapornia",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343719,
+        "name": "Porzana fusca",
+        "common": "Ruddy-breasted crake",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > fusca"
+      },
+      "allR14Leads": [
+        {
+          "index": 343719,
+          "name": "Porzana fusca",
+          "common": "Ruddy-breasted crake",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > fusca"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CPPDJ",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=3BCF2F6D"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "6c9f5bba-e8e2-4ef4-9171-264c2b65c8b4",
+      "englishName": "Band-bellied Crake",
+      "scientificName": "Zapornia paykullii",
+      "family": "Rallidae",
+      "genus": "Zapornia",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343724,
+        "name": "Porzana paykullii",
+        "common": "Band-bellied crake",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > paykullii"
+      },
+      "allR14Leads": [
+        {
+          "index": 343724,
+          "name": "Porzana paykullii",
+          "common": "Band-bellied crake",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > paykullii"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1244232&source=to_print",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=3FEE66C7AC71C262&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e7d28416-9b8d-46c9-89c5-d6af95ad284d",
+      "englishName": "Baillon's Crake",
+      "scientificName": "Zapornia pusilla",
+      "family": "Rallidae",
+      "genus": "Zapornia",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343726,
+        "name": "Porzana pusilla",
+        "common": "Baillon's crake",
+        "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > pusilla"
+      },
+      "allR14Leads": [
+        {
+          "index": 343726,
+          "name": "Porzana pusilla",
+          "common": "Baillon's crake",
+          "lineage": "Animalia > Chordata > Aves > Gruiformes > Rallidae > Porzana > pusilla"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Porzana+porzana"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "b1d3d6bf-3cc5-4878-a82f-14b8d6558753",
+      "englishName": "Long-billed Plover",
+      "scientificName": "Thinornis placidus",
+      "family": "Charadriidae",
+      "genus": "Thinornis",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342150,
+        "name": "Charadrius placidus",
+        "common": "Long-billed plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > placidus"
+      },
+      "allR14Leads": [
+        {
+          "index": 342150,
+          "name": "Charadrius placidus",
+          "common": "Long-billed plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > placidus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=8294655EB86B37C1&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "71fd8c8e-b8c1-4b6b-8cbb-0232bbc3af3e",
+      "englishName": "Little Ringed Plover",
+      "scientificName": "Thinornis dubius",
+      "family": "Charadriidae",
+      "genus": "Thinornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342132,
+        "name": "Charadrius dubius",
+        "common": "Little ringed plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > dubius"
+      },
+      "allR14Leads": [
+        {
+          "index": 342132,
+          "name": "Charadrius dubius",
+          "common": "Little ringed plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > dubius"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3808304/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=056C1AAE"
+      ],
+      "reviewNote": "Cornell Clements 2024 genus transfer documented on Long-billed Plover query as well as Little Ringed Plover.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "6603a022-5a51-4701-b991-a268e472332f",
+      "englishName": "Oriental Plover",
+      "scientificName": "Anarhynchus veredus",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342156,
+        "name": "Charadrius veredus",
+        "common": "Oriental plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > veredus"
+      },
+      "allR14Leads": [
+        {
+          "index": 342156,
+          "name": "Charadrius veredus",
+          "common": "Oriental plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > veredus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=02091964A47E998B&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "cbc70023-7945-4f9e-bf0e-b1c0d594dfc5",
+      "englishName": "Tibetan Sand-Plover",
+      "scientificName": "Anarhynchus atrifrons",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 342142,
+          "name": "Charadrius mongolus",
+          "common": "Mongolian Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > mongolus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Charadrius+mongolus"
+      ],
+      "reviewNote": "Former Mongolian Plover comprised Tibetan and Siberian Sand-Plovers. Shared row 342142; do not duplicate.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "2d59d92d-15c1-40d9-a4ca-7c306b24079d",
+      "englishName": "Siberian Sand-Plover",
+      "scientificName": "Anarhynchus mongolus",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 342142,
+          "name": "Charadrius mongolus",
+          "common": "Mongolian Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > mongolus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=45C8AEA960762028"
+      ],
+      "reviewNote": "Former Mongolian Plover comprised Tibetan and Siberian Sand-Plovers. Shared row 342142; do not duplicate.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "c0d85705-27d6-41eb-a686-458856f7fa9f",
+      "englishName": "Greater Sand-Plover",
+      "scientificName": "Anarhynchus leschenaultii",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342138,
+        "name": "Charadrius leschenaultii",
+        "common": "Greater sand plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > leschenaultii"
+      },
+      "allR14Leads": [
+        {
+          "index": 342138,
+          "name": "Charadrius leschenaultii",
+          "common": "Greater sand plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > leschenaultii"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=46BFB17D"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "39eee26e-7dec-44f9-babf-a46f3d6926e8",
+      "englishName": "Malaysian Plover",
+      "scientificName": "Anarhynchus peronii",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342149,
+        "name": "Charadrius peronii",
+        "common": "Malaysian plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > peronii"
+      },
+      "allR14Leads": [
+        {
+          "index": 342149,
+          "name": "Charadrius peronii",
+          "common": "Malaysian plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > peronii"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5D09A65705223EBC&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "8b00e1f5-892f-41b6-8c71-1e76868f9ab3",
+      "englishName": "White-faced Plover",
+      "scientificName": "Anarhynchus dealbatus",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342131,
+        "name": "Charadrius dealbatus",
+        "common": "White-faced Plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > dealbatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 342131,
+          "name": "Charadrius dealbatus",
+          "common": "White-faced Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > dealbatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=2699424&mode=Info"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "b219a967-3f12-4ece-a2fa-66e520b90631",
+      "englishName": "Kentish Plover",
+      "scientificName": "Anarhynchus alexandrinus",
+      "family": "Charadriidae",
+      "genus": "Anarhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 342125,
+        "name": "Charadrius alexandrinus",
+        "common": "Kentish Plover",
+        "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > alexandrinus"
+      },
+      "allR14Leads": [
+        {
+          "index": 342125,
+          "name": "Charadrius alexandrinus",
+          "common": "Kentish Plover",
+          "lineage": "Animalia > Chordata > Aves > Charadriiformes > Charadriidae > Charadrius > alexandrinus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/VCDL4",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=AAF8300D0C6E7C9D&lang=EN"
+      ],
+      "reviewNote": "Separate White-faced Plover row exists in the supplied inventory, but confirm Kentish Plover scope independently.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "33368e81-0caa-45df-97ca-fe41d3021916",
+      "englishName": "Black Bittern",
+      "scientificName": "Botaurus flavicollis",
+      "family": "Ardeidae",
+      "genus": "Botaurus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350427,
+        "name": "Dupetor flavicollis",
+        "common": "Black bittern",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Dupetor > flavicollis"
+      },
+      "allR14Leads": [
+        {
+          "index": 350427,
+          "name": "Dupetor flavicollis",
+          "common": "Black bittern",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Dupetor > flavicollis"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CR94Y",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=06637E95D1726DFF&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "7f985c5a-229b-4719-9b92-8a1387caa3b5",
+      "englishName": "Cinnamon Bittern",
+      "scientificName": "Botaurus cinnamomeus",
+      "family": "Ardeidae",
+      "genus": "Botaurus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350446,
+        "name": "Ixobrychus cinnamomeus",
+        "common": "Cinnamon bittern",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > cinnamomeus"
+      },
+      "allR14Leads": [
+        {
+          "index": 350446,
+          "name": "Ixobrychus cinnamomeus",
+          "common": "Cinnamon bittern",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > cinnamomeus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CR8RS"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "f9498d9a-b2dd-4088-bf35-51f95c611100",
+      "englishName": "Schrenck's Bittern",
+      "scientificName": "Botaurus eurhythmus",
+      "family": "Ardeidae",
+      "genus": "Botaurus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350448,
+        "name": "Ixobrychus eurhythmus",
+        "common": "Von Schrenck's Bittern",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > eurhythmus"
+      },
+      "allR14Leads": [
+        {
+          "index": 350448,
+          "name": "Ixobrychus eurhythmus",
+          "common": "Von Schrenck's Bittern",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > eurhythmus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=E04AFC71"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "235f63a8-8dbc-4354-85dd-df6bcd2d370f",
+      "englishName": "Yellow Bittern",
+      "scientificName": "Botaurus sinensis",
+      "family": "Ardeidae",
+      "genus": "Botaurus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350453,
+        "name": "Ixobrychus sinensis",
+        "common": "Yellow bittern",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > sinensis"
+      },
+      "allR14Leads": [
+        {
+          "index": 350453,
+          "name": "Ixobrychus sinensis",
+          "common": "Yellow bittern",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Ixobrychus > sinensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CR94N",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=534174660B12695D&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "4271718c-a77a-4c5e-8063-fc3e75fd8f68",
+      "englishName": "White-eared Night Heron",
+      "scientificName": "Oroanassa magnifica",
+      "family": "Ardeidae",
+      "genus": "Oroanassa",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350444,
+        "name": "Gorsachius magnificus",
+        "common": "White-eared night heron",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Gorsachius > magnificus"
+      },
+      "allR14Leads": [
+        {
+          "index": 350444,
+          "name": "Gorsachius magnificus",
+          "common": "White-eared night heron",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Gorsachius > magnificus"
+        }
+      ],
+      "sourceUrls": [
+        "https://datazone.birdlife.org/species/factsheet/white-eared-night-heron-oroanassa-magnifica"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "00d6d6ac-9904-42d9-b6a2-5973b437735a",
+      "englishName": "Little Heron",
+      "scientificName": "Butorides atricapilla",
+      "family": "Ardeidae",
+      "genus": "Butorides",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 350423,
+          "name": "Butorides striata",
+          "common": "Striated heron",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Butorides > striata"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=A18535A8AFC8A9AD"
+      ],
+      "reviewNote": "Little Heron is a daughter taxon of historical Striated Heron; row may include other populations/species.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "9a9ffbb4-f7bd-4061-b316-05d6d8b3fbd3",
+      "englishName": "Medium Egret",
+      "scientificName": "Ardea intermedia",
+      "family": "Ardeidae",
+      "genus": "Ardea",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 350434,
+          "name": "Egretta intermedia",
+          "common": "Plumed Egret",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Egretta > intermedia"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+        "https://heronconservation.org/herons-of-the-world/list/intermediate-egret/",
+        "https://www.mybis.gov.my/sp/48112"
+      ],
+      "reviewNote": "Historical Egretta intermedia has Plumed Egret label; Medium, Plumed and Yellow-billed egret concepts need to be distinguished.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "0f09a772-2cbd-42e3-a6f3-821460390896",
+      "englishName": "Eastern Cattle-Egret",
+      "scientificName": "Ardea coromanda",
+      "family": "Ardeidae",
+      "genus": "Ardea",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350421,
+        "name": "Bubulcus coromandus",
+        "common": "Eastern cattle egret",
+        "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Bubulcus > coromandus"
+      },
+      "allR14Leads": [
+        {
+          "index": 350421,
+          "name": "Bubulcus coromandus",
+          "common": "Eastern cattle egret",
+          "lineage": "Animalia > Chordata > Aves > Pelecaniformes > Ardeidae > Bubulcus > coromandus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CPZZ7",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=0653A8AD"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "ad013d52-dafa-47da-8fb0-2737528650b2",
+      "englishName": "Pacific Swift",
+      "scientificName": "Apus pacificus",
+      "family": "Apodidae",
+      "genus": "Apus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 341462,
+          "name": "Apus pacificus",
+          "common": "Fork-tailed Swift",
+          "lineage": "Animalia > Chordata > Aves > Apodiformes > Apodidae > Apus > pacificus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=68E950E5"
+      ],
+      "reviewNote": "R14 explicitly held exact name because historical Fork-tailed Swift may include other split swifts.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "3d6cec22-6d8b-4869-a4c9-98e635eeb4d1",
+      "englishName": "Eastern Barn Owl",
+      "scientificName": "Tyto javanica",
+      "family": "Tytonidae",
+      "genus": "Tyto",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 351838,
+          "name": "Tyto alba",
+          "common": "Barn owl",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Tytonidae > Tyto > alba"
+        },
+        {
+          "index": 351846,
+          "name": "Tyto javanica",
+          "common": "Eastern Barn Owl",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Tytonidae > Tyto > javanica"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=9E668317A0504D2B&lang=EN"
+      ],
+      "reviewNote": "Exact Eastern Barn Owl row is promising, but R14 explicitly held it for historical concept. Reject broad Tyto alba row.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "da1b3912-04c2-4eca-978a-b710a5f60a71",
+      "englishName": "Collared Owlet",
+      "scientificName": "Taenioptynx brodiei",
+      "family": "Strigidae",
+      "genus": "Taenioptynx",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 351642,
+          "name": "Glaucidium brodiei",
+          "common": "Sunda Owlet",
+          "lineage": "Animalia > Chordata > Aves > Strigiformes > Strigidae > Glaucidium > brodiei"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/",
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1244679&source=to_print"
+      ],
+      "reviewNote": "Historical Glaucidium brodiei encompasses Collared and Sunda Owlet; candidate common name actually says Sunda Owlet.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "593a8593-25e4-45b0-9a0b-9059b59d5a2b",
+      "englishName": "Black Eagle",
+      "scientificName": "Ictinaetus malaiensis",
+      "family": "Accipitridae",
+      "genus": "Ictinaetus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 341122,
+        "name": "Ictinaetus malayensis",
+        "common": "Black Eagle",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Ictinaetus > malayensis"
+      },
+      "allR14Leads": [
+        {
+          "index": 341122,
+          "name": "Ictinaetus malayensis",
+          "common": "Black Eagle",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Ictinaetus > malayensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=28D7E7CCE03B9442"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "69046f01-9533-4276-a55c-bdb1caa1319b",
+      "englishName": "Indian Spotted Eagle",
+      "scientificName": "Clanga hastata",
+      "family": "Accipitridae",
+      "genus": "Clanga",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340993,
+        "name": "Aquila hastata",
+        "common": "Indian Spotted Eagle",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Aquila > hastata"
+      },
+      "allR14Leads": [
+        {
+          "index": 340993,
+          "name": "Aquila hastata",
+          "common": "Indian Spotted Eagle",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Aquila > hastata"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CTW5H",
+        "https://lod.nal.usda.gov/nalt/en/page/262279?anylang=on&clang=en"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "68ec2d58-a59d-4a15-ae63-90290f30daf0",
+      "englishName": "Greater Spotted Eagle",
+      "scientificName": "Clanga clanga",
+      "family": "Accipitridae",
+      "genus": "Clanga",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340990,
+        "name": "Aquila clanga",
+        "common": "Greater Spotted Eagle",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Aquila > clanga"
+      },
+      "allR14Leads": [
+        {
+          "index": 340990,
+          "name": "Aquila clanga",
+          "common": "Greater Spotted Eagle",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Aquila > clanga"
+        }
+      ],
+      "sourceUrls": [
+        "https://lod.nal.usda.gov/nalt/en/page/322839"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "8c1c6cdd-d00b-4968-b8de-2784fde9d8e0",
+      "englishName": "Crested Goshawk",
+      "scientificName": "Lophospiza trivirgata",
+      "family": "Accipitridae",
+      "genus": "Lophospiza",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340982,
+        "name": "Accipiter trivirgatus",
+        "common": "Crested goshawk",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > trivirgatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 340982,
+          "name": "Accipiter trivirgatus",
+          "common": "Crested goshawk",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > trivirgatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CVWFH",
+        "https://malaysianbird.report/wp-content/uploads/12-Clements-2024-Taxonomic-Updates-Malaysian-Bird-Report-Dec2024-Final-27Dec2024.pdf#page=2",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=343194A71731CE78"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "843a6303-2035-4e5f-a724-cfe2e1df3eb9",
+      "englishName": "Besra",
+      "scientificName": "Tachyspiza virgata",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340984,
+        "name": "Accipiter virgatus",
+        "common": "Besra",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > virgatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 340984,
+          "name": "Accipiter virgatus",
+          "common": "Besra",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > virgatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1254096",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=A59A2D4D6942EC6C&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "9a83e219-8d32-4c0c-a635-273e43444bf8",
+      "englishName": "Japanese Sparrowhawk",
+      "scientificName": "Tachyspiza gularis",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340955,
+        "name": "Accipiter gularis",
+        "common": "Japanese sparrowhawk",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > gularis"
+      },
+      "allR14Leads": [
+        {
+          "index": 340955,
+          "name": "Accipiter gularis",
+          "common": "Japanese sparrowhawk",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > gularis"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/CVWBS",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=DE9DF20D518D3AFE"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "5acd5b35-6e87-4d05-84ed-d84e3649d9d2",
+      "englishName": "Shikra",
+      "scientificName": "Tachyspiza badia",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 340938,
+          "name": "Accipiter badius",
+          "common": "Shikra",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > badius"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/about/methods/",
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Accipiter+badius"
+      ],
+      "reviewNote": "Historical Shikra included African and Asian populations; verify the row matches current Asian Shikra.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "65ec691c-78cd-4972-b277-65a2c32fc4da",
+      "englishName": "Chinese Sparrowhawk",
+      "scientificName": "Tachyspiza soloensis",
+      "family": "Accipitridae",
+      "genus": "Tachyspiza",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 340976,
+        "name": "Accipiter soloensis",
+        "common": "Chinese sparrowhawk",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > soloensis"
+      },
+      "allR14Leads": [
+        {
+          "index": 340976,
+          "name": "Accipiter soloensis",
+          "common": "Chinese sparrowhawk",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Accipiter > soloensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1253621",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D188E45CC088BAC0&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "a71d9886-c786-4f35-bfed-9d1a819063ea",
+      "englishName": "White-bellied Sea-Eagle",
+      "scientificName": "Icthyophaga leucogaster",
+      "family": "Accipitridae",
+      "genus": "Icthyophaga",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 341097,
+        "name": "Haliaeetus leucogaster",
+        "common": "White-bellied Sea Eagle",
+        "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Haliaeetus > leucogaster"
+      },
+      "allR14Leads": [
+        {
+          "index": 341097,
+          "name": "Haliaeetus leucogaster",
+          "common": "White-bellied Sea Eagle",
+          "lineage": "Animalia > Chordata > Aves > Accipitriformes > Accipitridae > Haliaeetus > leucogaster"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.worldbirdnames.org/updates/taxonomy/"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "8405f184-3dc4-4742-b919-a278c819ed53",
+      "englishName": "Blue-eared Barbet",
+      "scientificName": "Psilopogon cyanotis",
+      "family": "Megalaimidae",
+      "genus": "Psilopogon",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 350674,
+          "name": "Psilopogon duvaucelii",
+          "common": "Blue-eared barbet",
+          "lineage": "Animalia > Chordata > Aves > Piciformes > Megalaimidae > Psilopogon > duvaucelii"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=05525BAAE81D49EF"
+      ],
+      "reviewNote": "Blue-eared and Black-eared barbet were split; candidate P. duvaucelii is not an unambiguous current P. cyanotis.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "4f00195c-4710-4e3a-8b36-b669c3f6be9e",
+      "englishName": "White-rumped Falcon",
+      "scientificName": "Neohierax insignis",
+      "family": "Falconidae",
+      "genus": "Neohierax",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343253,
+        "name": "Polihierax insignis",
+        "common": "White-rumped Falcon",
+        "lineage": "Animalia > Chordata > Aves > Falconiformes > Falconidae > Polihierax > insignis"
+      },
+      "allR14Leads": [
+        {
+          "index": 343253,
+          "name": "Polihierax insignis",
+          "common": "White-rumped Falcon",
+          "lineage": "Animalia > Chordata > Aves > Falconiformes > Falconidae > Polihierax > insignis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=7FC41231EF8A259B&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "2d36551e-4843-418d-8c74-7ccc2f0eda48",
+      "englishName": "Black-and-red Broadbill",
+      "scientificName": "Cymbirhynchus macrorhynchos",
+      "family": "Eurylaimidae",
+      "genus": "Cymbirhynchus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 345066,
+          "name": "Cymbirhynchus macrorhynchos",
+          "common": "Black-and-red broadbill",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Eurylaimidae > Cymbirhynchus > macrorhynchos"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=2F81A394BE6ECFFD"
+      ],
+      "reviewNote": "R14 held exact spelling because historical Black-and-red Broadbill may include Ayeyarwady Broadbill.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1",
+      "englishName": "Eared Pitta",
+      "scientificName": "Hydrornis phayrei",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347949,
+        "name": "Anthocincla phayrei",
+        "common": "Eared Pitta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Anthocincla > phayrei"
+      },
+      "allR14Leads": [
+        {
+          "index": 347949,
+          "name": "Anthocincla phayrei",
+          "common": "Eared Pitta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Anthocincla > phayrei"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1260405&source=to_print"
+      ],
+      "reviewNote": "ITIS explicitly lists Anthocincla phayrei and Pitta phayrei under Hydrornis phayrei.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "746da661-f388-41e3-9862-10d887a653b5",
+      "englishName": "Rusty-naped Pitta",
+      "scientificName": "Hydrornis oatesi",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347976,
+        "name": "Pitta oatesi",
+        "common": "Rusty-naped pitta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > oatesi"
+      },
+      "allR14Leads": [
+        {
+          "index": 347976,
+          "name": "Pitta oatesi",
+          "common": "Rusty-naped pitta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > oatesi"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1260407&source=to_print",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=699D09902D50BA4D&lang=EN"
+      ],
+      "reviewNote": "Taxonomic mapping separate from existing regionalPolicy=unsupported; do not change Cambodia status.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "27ca75bb-2c3b-4efc-bc9a-1416d148a387",
+      "englishName": "Blue-rumped Pitta",
+      "scientificName": "Hydrornis soror",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347981,
+        "name": "Pitta soror",
+        "common": "Blue-rumped Pitta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > soror"
+      },
+      "allR14Leads": [
+        {
+          "index": 347981,
+          "name": "Pitta soror",
+          "common": "Blue-rumped Pitta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > soror"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1260410",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=4A17C99277E1FBAE&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d7261a84-0c54-4e87-aabf-501f90ff3c09",
+      "englishName": "Blue Pitta",
+      "scientificName": "Hydrornis cyaneus",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347961,
+        "name": "Pitta cyanea",
+        "common": "Blue Pitta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > cyanea"
+      },
+      "allR14Leads": [
+        {
+          "index": 347961,
+          "name": "Pitta cyanea",
+          "common": "Blue Pitta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > cyanea"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=397295",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=261187A8DEBE8C3C&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e",
+      "englishName": "Bar-bellied Pitta",
+      "scientificName": "Hydrornis elliotii",
+      "family": "Pittidae",
+      "genus": "Hydrornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347963,
+        "name": "Pitta elliotii",
+        "common": "Bar-bellied Pitta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > elliotii"
+      },
+      "allR14Leads": [
+        {
+          "index": 347963,
+          "name": "Pitta elliotii",
+          "common": "Bar-bellied Pitta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pittidae > Pitta > elliotii"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1F56AB5CB5548229&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "eda43faa-6959-4784-91ca-3eb8aef32180",
+      "englishName": "Black-winged Cuckooshrike",
+      "scientificName": "Lalage melaschistos",
+      "family": "Campephagidae",
+      "genus": "Lalage",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344155,
+        "name": "Coracina melaschistos",
+        "common": "Black-winged Cuckooshrike",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Campephagidae > Coracina > melaschistos"
+      },
+      "allR14Leads": [
+        {
+          "index": 344155,
+          "name": "Coracina melaschistos",
+          "common": "Black-winged Cuckooshrike",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Campephagidae > Coracina > melaschistos"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/Y9BD",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=FAE71B8F"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "b394d097-93ff-4bf6-9af6-eb42d416562a",
+      "englishName": "Indochinese Cuckooshrike",
+      "scientificName": "Lalage polioptera",
+      "family": "Campephagidae",
+      "genus": "Lalage",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344168,
+        "name": "Coracina polioptera",
+        "common": "Indochinese cuckooshrike",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Campephagidae > Coracina > polioptera"
+      },
+      "allR14Leads": [
+        {
+          "index": 344168,
+          "name": "Coracina polioptera",
+          "common": "Indochinese cuckooshrike",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Campephagidae > Coracina > polioptera"
+        },
+        {
+          "index": 344198,
+          "name": "Pericrocotus cantonensis",
+          "common": "Swinhoe's Minivet",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Campephagidae > Pericrocotus > cantonensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://commons.wikimedia.org/wiki/Category%3ACoracina_polioptera",
+        "https://avibase.bsc-eoc.org/checklist.jsp?region=KHkhsb"
+      ],
+      "reviewNote": "Coracina polioptera is the scientific-name match; Pericrocotus cantonensis is a different minivet and must not be selected.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "664ff82e-2c89-4ed4-8bc0-4a5925469cb2",
+      "englishName": "Blyth's Paradise-Flycatcher",
+      "scientificName": "Terpsiphone affinis",
+      "family": "Monarchidae",
+      "genus": "Terpsiphone",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346571,
+          "name": "Terpsiphone paradisi",
+          "common": "Indian paradise flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Monarchidae > Terpsiphone > paradisi"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=12E1874374C9EEF5&lang=EN"
+      ],
+      "reviewNote": "Older Asian/Indian Paradise-Flycatcher complex may include T. affinis, T. incei and T. paradisi.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "421704a9-a123-4370-bc6f-16aa12556b1a",
+      "englishName": "Amur Paradise-Flycatcher",
+      "scientificName": "Terpsiphone incei",
+      "family": "Monarchidae",
+      "genus": "Terpsiphone",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; no distinct row located",
+      "decision": "no_distinct_row_located",
+      "candidateMapping": null,
+      "allR14Leads": [],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D293082B0B0B889F&lang=EN"
+      ],
+      "reviewNote": "No distinct row found in R14. Historical Asian Paradise-Flycatcher complex includes T. incei; search T. paradisi incei and other exact historical aliases; do not reuse broad row.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "668a97e3-b403-4e56-8471-b06b87b1bdcf",
+      "englishName": "Indochinese Bushlark",
+      "scientificName": "Plocealauda erythrocephala",
+      "family": "Alaudidae",
+      "genus": "Plocealauda",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344049,
+        "name": "Mirafra erythrocephala",
+        "common": "Indochinese bushlark",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Alaudidae > Mirafra > erythrocephala"
+      },
+      "allR14Leads": [
+        {
+          "index": 344049,
+          "name": "Mirafra erythrocephala",
+          "common": "Indochinese bushlark",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Alaudidae > Mirafra > erythrocephala"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=6249B61F"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "6df1237b-c22a-447a-a936-312f917bb36b",
+      "englishName": "Thick-billed Warbler",
+      "scientificName": "Arundinax aedon",
+      "family": "Acrocephalidae",
+      "genus": "Arundinax",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 343945,
+        "name": "Iduna aedon",
+        "common": "Thick-billed Warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Acrocephalidae > Iduna > aedon"
+      },
+      "allR14Leads": [
+        {
+          "index": 343945,
+          "name": "Iduna aedon",
+          "common": "Thick-billed Warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Acrocephalidae > Iduna > aedon"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=68478"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "30f35d06-0e55-4ef0-aa5b-74e22ec2781b",
+      "englishName": "Pallas's Grasshopper Warbler",
+      "scientificName": "Helopsaltes certhiola",
+      "family": "Locustellidae",
+      "genus": "Helopsaltes",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346089,
+        "name": "Locustella certhiola",
+        "common": "Pallas's grasshopper warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Locustellidae > Locustella > certhiola"
+      },
+      "allR14Leads": [
+        {
+          "index": 346089,
+          "name": "Locustella certhiola",
+          "common": "Pallas's grasshopper warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Locustellidae > Locustella > certhiola"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/search.jsp?qstr=Locustella+certhiola"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d1d75b06-f0c9-441b-a185-0f82f75b8f1d",
+      "englishName": "Siberian House-Martin",
+      "scientificName": "Delichon lagopodum",
+      "family": "Hirundinidae",
+      "genus": "Delichon",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 345714,
+          "name": "Delichon urbicum",
+          "common": "Siberian House Martin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Hirundinidae > Delichon > urbicum"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=95E56B06C7B70EC1&lang=EN"
+      ],
+      "reviewNote": "Historical Delichon urbicum includes Western and Siberian House-Martins; common label alone is insufficient.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "0aadc130-6893-40a0-9789-a1cf19709b21",
+      "englishName": "Mountain Tailorbird",
+      "scientificName": "Phyllergates cucullatus",
+      "family": "Cettiidae",
+      "genus": "Phyllergates",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344299,
+        "name": "Phyllergates cuculatus",
+        "common": "Mountain Tailorbird",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Cettiidae > Phyllergates > cuculatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 344299,
+          "name": "Phyllergates cuculatus",
+          "common": "Mountain Tailorbird",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Cettiidae > Phyllergates > cuculatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/4H4VR",
+        "https://avifauna.hkbws.org.hk/species/0310/037100",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=DA391FDDC7DC33AF&lang=EN"
+      ],
+      "reviewNote": "Documented spelling variant Phyllergates cuculatus; check historical scope.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e7ec96d9-e637-4cb6-9241-8045f8ea0a1f",
+      "englishName": "Manchurian Bush Warbler",
+      "scientificName": "Horornis canturians",
+      "family": "Cettiidae",
+      "genus": "Horornis",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 344286,
+          "name": "Horornis borealis",
+          "common": "Manchurian Bush Warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Cettiidae > Horornis > borealis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=CF833D569CDC594B&lang=EN"
+      ],
+      "reviewNote": "Horornis borealis is Korean Bush Warbler under split taxonomies, not a proven match to H. canturians.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d517519e-bb33-4b03-989a-40659cf302a4",
+      "englishName": "Gray-crowned Warbler",
+      "scientificName": "Phylloscopus tephrocephalus",
+      "family": "Phylloscopidae",
+      "genus": "Phylloscopus",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347891,
+        "name": "Seicercus tephrocephalus",
+        "common": "Gray-crowned warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > tephrocephalus"
+      },
+      "allR14Leads": [
+        {
+          "index": 347891,
+          "name": "Seicercus tephrocephalus",
+          "common": "Gray-crowned warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > tephrocephalus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "ac9abf7e-f0d3-4c0c-830a-aa0f243436a2",
+      "englishName": "Gray-cheeked Warbler",
+      "scientificName": "Phylloscopus poliogenys",
+      "family": "Phylloscopidae",
+      "genus": "Phylloscopus",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347889,
+        "name": "Seicercus poliogenys",
+        "common": "Grey-cheeked Warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > poliogenys"
+      },
+      "allR14Leads": [
+        {
+          "index": 347889,
+          "name": "Seicercus poliogenys",
+          "common": "Grey-cheeked Warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > poliogenys"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=C8AB31F2"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e486fa50-7ab1-403e-b13d-cc6857261ae0",
+      "englishName": "Martens's Warbler",
+      "scientificName": "Phylloscopus omeiensis",
+      "family": "Phylloscopidae",
+      "genus": "Phylloscopus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347888,
+        "name": "Seicercus omeiensis",
+        "common": "Martens's Warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > omeiensis"
+      },
+      "allR14Leads": [
+        {
+          "index": 347888,
+          "name": "Seicercus omeiensis",
+          "common": "Martens's Warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > omeiensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=86B50297&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "dbef4309-003c-412f-901d-5bc66fe0fdd8",
+      "englishName": "Alström's Warbler",
+      "scientificName": "Phylloscopus soror",
+      "family": "Phylloscopidae",
+      "genus": "Phylloscopus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347890,
+        "name": "Seicercus soror",
+        "common": "Plain-tailed warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > soror"
+      },
+      "allR14Leads": [
+        {
+          "index": 347890,
+          "name": "Seicercus soror",
+          "common": "Plain-tailed warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > soror"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=65EA17D986DD56A6&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "bbe21bf5-3977-4b49-afd8-803c27569775",
+      "englishName": "Chestnut-crowned Warbler",
+      "scientificName": "Phylloscopus castaniceps",
+      "family": "Phylloscopidae",
+      "genus": "Phylloscopus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347885,
+        "name": "Seicercus castaniceps",
+        "common": "Chestnut-crowned warbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > castaniceps"
+      },
+      "allR14Leads": [
+        {
+          "index": 347885,
+          "name": "Seicercus castaniceps",
+          "common": "Chestnut-crowned warbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Phylloscopidae > Seicercus > castaniceps"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=B7E6971BE3109DCD&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "acb03d5c-64a0-4632-bb90-35fe01a07f36",
+      "englishName": "Black-headed Bulbul",
+      "scientificName": "Microtarsus melanocephalos",
+      "family": "Pycnonotidae",
+      "genus": "Microtarsus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 348260,
+        "name": "Brachypodius melanocephalos",
+        "common": "Black-headed Bulbul",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Brachypodius > melanocephalos"
+      },
+      "allR14Leads": [
+        {
+          "index": 348260,
+          "name": "Brachypodius melanocephalos",
+          "common": "Black-headed Bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Brachypodius > melanocephalos"
+        },
+        {
+          "index": 348330,
+          "name": "Pycnonotus atriceps",
+          "common": "Black-headed Bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > atriceps"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=182895",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1998427B405DA8A9&lang=EN"
+      ],
+      "reviewNote": "Prefer Brachypodius melanocephalos, a directly documented name combination; do not use both rows; check whether older class includes Andaman Bulbul.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "c689ca2f-903c-46c6-86c7-8712a0415cbd",
+      "englishName": "Black-crested Bulbul",
+      "scientificName": "Rubigula flaviventris",
+      "family": "Pycnonotidae",
+      "genus": "Rubigula",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 348347,
+        "name": "Pycnonotus flaviventris",
+        "common": "Black-crested Bulbul",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > flaviventris"
+      },
+      "allR14Leads": [
+        {
+          "index": 348347,
+          "name": "Pycnonotus flaviventris",
+          "common": "Black-crested Bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > flaviventris"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/august-2018/updates-corrections-2018/",
+        "https://www.birdforum.net/opus/Pycnonotus_flaviventris",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=CD40E800"
+      ],
+      "reviewNote": "Clements 2018 explicitly changed genus; inspect historical scope for other former members of the Black-crested Bulbul complex.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "00d581db-9e0c-4bec-b715-d67cac875bc4",
+      "englishName": "Olive-winged Bulbul",
+      "scientificName": "Pycnonotus plumosus",
+      "family": "Pycnonotidae",
+      "genus": "Pycnonotus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 348363,
+          "name": "Pycnonotus plumosus",
+          "common": "Olive-winged bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > plumosus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=C8AEA8BE526E0F64"
+      ],
+      "reviewNote": "R14 held exact name; Clements 2026 split Barusan Bulbul from Olive-winged Bulbul.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e8196043-b017-4084-a69b-8034e8e7dd28",
+      "englishName": "Streak-eared Bulbul",
+      "scientificName": "Pycnonotus conradi",
+      "family": "Pycnonotidae",
+      "genus": "Pycnonotus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 348334,
+          "name": "Pycnonotus blanfordi",
+          "common": "Streak-eared bulbul",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pycnonotidae > Pycnonotus > blanfordi"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026/",
+        "https://avibase.bsc-eoc.org/checklist.jsp?list=ioc&region=sea",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=D469940FCA795D49&lang=EN"
+      ],
+      "reviewNote": "Current P. blanfordi is Ayeyarwady Bulbul; old Streak-eared concept included P. conradi.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "8a03dcfc-37ca-47d6-ac58-2b2b726ce408",
+      "englishName": "Black-headed Parrotbill",
+      "scientificName": "Paradoxornis margaritae",
+      "family": "Paradoxornithidae",
+      "genus": "Paradoxornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 348731,
+        "name": "Psittiparus margaritae",
+        "common": "Black-headed Parrotbill",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Sylviidae > Psittiparus > margaritae"
+      },
+      "allR14Leads": [
+        {
+          "index": 348731,
+          "name": "Psittiparus margaritae",
+          "common": "Black-headed Parrotbill",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Sylviidae > Psittiparus > margaritae"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=DBBA3A9A2D826900&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "1a790c67-2f71-4572-91e0-bde7f9bbc47a",
+      "englishName": "Indochinese Yuhina",
+      "scientificName": "Staphida torqueola",
+      "family": "Zosteropidae",
+      "genus": "Staphida",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 350282,
+        "name": "Yuhina torqueola",
+        "common": "Indochinese yuhina",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Zosteropidae > Yuhina > torqueola"
+      },
+      "allR14Leads": [
+        {
+          "index": 350282,
+          "name": "Yuhina torqueola",
+          "common": "Indochinese yuhina",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Zosteropidae > Yuhina > torqueola"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.worldbirdnames.org/new/updates/taxonomy/",
+        "https://www.dof.dk/images/grupper/navne/dokumenter/Navne_pa_alverdens_fugle._Systematiske_danske_engelske_og_tyske_navne_PDF.pdf#page=623",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1872C8D1EB93E3F1&lang=EN"
+      ],
+      "reviewNote": "Yuhina torqueola already names the split Indochinese Yuhina, not the older broad Y. castaniceps.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "a92705e1-0531-4c06-b744-33922196efaa",
+      "englishName": "Gray-faced Tit-Babbler",
+      "scientificName": "Mixornis kelleyi",
+      "family": "Timaliidae",
+      "genus": "Mixornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 349407,
+        "name": "Macronus kelleyi",
+        "common": "Grey-faced Tit-Babbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Macronus > kelleyi"
+      },
+      "allR14Leads": [
+        {
+          "index": 349407,
+          "name": "Macronus kelleyi",
+          "common": "Grey-faced Tit-Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Macronus > kelleyi"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1281997"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "efb740fe-f516-48b3-98f3-a9b7c6a42b48",
+      "englishName": "Pin-striped Tit-Babbler",
+      "scientificName": "Mixornis gularis",
+      "family": "Timaliidae",
+      "genus": "Mixornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 349406,
+          "name": "Macronus gularis",
+          "common": "Striped tit-babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Macronus > gularis"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1948886",
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026-page-2/"
+      ],
+      "reviewNote": "Subspecies limits between Pin-striped and Bold-striped Tit-Babblers changed in Clements 2026; R14 regional policy also unresolved.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e50d8cde-c995-4058-87ce-d16781138e53",
+      "englishName": "Golden Babbler",
+      "scientificName": "Cyanoderma chrysaeum",
+      "family": "Timaliidae",
+      "genus": "Cyanoderma",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 349443,
+        "name": "Stachyridopsis chrysaea",
+        "common": "Golden Babbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > chrysaea"
+      },
+      "allR14Leads": [
+        {
+          "index": 349443,
+          "name": "Stachyridopsis chrysaea",
+          "common": "Golden Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > chrysaea"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282002"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "71b93113-ac37-49cf-a1af-b65ded137aa6",
+      "englishName": "Rufous-fronted Babbler",
+      "scientificName": "Cyanoderma rufifrons",
+      "family": "Timaliidae",
+      "genus": "Cyanoderma",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unresolved",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 349446,
+          "name": "Stachyridopsis rufifrons",
+          "common": "Rufous-fronted Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > rufifrons"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282008",
+        "https://avibase.bsc-eoc.org/checklist.jsp?region=kh",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=2D0AAC5C"
+      ],
+      "reviewNote": "Avibase recognizes alternative Rufous-fronted / Deignan's / Buff-chested concepts. Verify the older row's scope.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "20c08fc8-b4d6-478c-8d25-ca44e514e87b",
+      "englishName": "Rufous-capped Babbler",
+      "scientificName": "Cyanoderma ruficeps",
+      "family": "Timaliidae",
+      "genus": "Cyanoderma",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 349445,
+        "name": "Stachyridopsis ruficeps",
+        "common": "Rufous-capped Babbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > ruficeps"
+      },
+      "allR14Leads": [
+        {
+          "index": 349445,
+          "name": "Stachyridopsis ruficeps",
+          "common": "Rufous-capped Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Stachyridopsis > ruficeps"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282007",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5B5B6598221BCD37&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "163f3c6e-3eb6-4f86-a90d-ae4e4f83bacd",
+      "englishName": "Large Scimitar-Babbler",
+      "scientificName": "Erythrogenys hypoleucos",
+      "family": "Timaliidae",
+      "genus": "Erythrogenys",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 349420,
+        "name": "Pomatorhinus hypoleucos",
+        "common": "Large Scimitar Babbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Pomatorhinus > hypoleucos"
+      },
+      "allR14Leads": [
+        {
+          "index": 349420,
+          "name": "Pomatorhinus hypoleucos",
+          "common": "Large Scimitar Babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Timaliidae > Pomatorhinus > hypoleucos"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1928C4DD0949A0ED"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "ea2764c3-dd09-4889-81db-c3aa3c8dc2b5",
+      "englishName": "Rufous-winged Fulvetta",
+      "scientificName": "Schoeniparus castaneceps",
+      "family": "Pellorneidae",
+      "genus": "Schoeniparus",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 347688,
+          "name": "Alcippe castaneceps",
+          "common": "Rufous-winged fulvetta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > castaneceps"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gbif.org/taxon/BKLD",
+        "https://en.wikipedia.org/wiki/Rufous-winged_fulvetta",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=BEA21CCAE8424BC4&lang=EN"
+      ],
+      "reviewNote": "Avibase documents combined Rufous-winged and Black-crowned Fulvetta concept; verify older row narrowly applies.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "178349d4-88e3-477b-a837-f6c4ceb91c91",
+      "englishName": "Rufous-throated Fulvetta",
+      "scientificName": "Schoeniparus rufogularis",
+      "family": "Pellorneidae",
+      "genus": "Schoeniparus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347701,
+        "name": "Alcippe rufogularis",
+        "common": "Rufous-throated Fulvetta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > rufogularis"
+      },
+      "allR14Leads": [
+        {
+          "index": 347701,
+          "name": "Alcippe rufogularis",
+          "common": "Rufous-throated Fulvetta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > rufogularis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=9B49B7D111AC8EA4&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "89b768e9-e288-43f8-957e-e7e1615bcbc6",
+      "englishName": "Rusty-capped Fulvetta",
+      "scientificName": "Schoeniparus dubius",
+      "family": "Pellorneidae",
+      "genus": "Schoeniparus",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347691,
+        "name": "Alcippe dubia",
+        "common": "Rusty-capped Fulvetta",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > dubia"
+      },
+      "allR14Leads": [
+        {
+          "index": 347691,
+          "name": "Alcippe dubia",
+          "common": "Rusty-capped Fulvetta",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Alcippe > dubia"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282030",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=82D77E3A1B1B1FAE&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "7b666f13-03b8-4e22-9b0f-b345833480d3",
+      "englishName": "Short-tailed Scimitar-Babbler",
+      "scientificName": "Napothera danjoui",
+      "family": "Pellorneidae",
+      "genus": "Napothera",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 347714,
+          "name": "Jabouilleia danjoui",
+          "common": "Short-tailed scimitar babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Jabouilleia > danjoui"
+        }
+      ],
+      "sourceUrls": [
+        "https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282054",
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/overview-august-2019/updates-corrections-august-2019/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=31867BF6592F9EC2&lang=EN"
+      ],
+      "reviewNote": "Clements 2019 re-established Naung Mung Scimitar-Babbler as separate from Short-tailed Scimitar-Babbler.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "252e84c7-4441-4778-85a5-c1d9df3bfeb4",
+      "englishName": "Streaked Wren-Babbler",
+      "scientificName": "Gypsophila brevicaudata",
+      "family": "Pellorneidae",
+      "genus": "Gypsophila",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347730,
+        "name": "Napothera brevicaudata",
+        "common": "Streaked wren-babbler",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Napothera > brevicaudata"
+      },
+      "allR14Leads": [
+        {
+          "index": 347730,
+          "name": "Napothera brevicaudata",
+          "common": "Streaked wren-babbler",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Pellorneidae > Napothera > brevicaudata"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1282586",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=09CD8F76"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "8b972b8c-1ff5-42a5-8277-91c67a9819a2",
+      "englishName": "Gray-crowned Crocias",
+      "scientificName": "Laniellus langbianis",
+      "family": "Leiothrichidae",
+      "genus": "Laniellus",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 345947,
+        "name": "Crocias langbianis",
+        "common": "Grey-crowned crocias",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Crocias > langbianis"
+      },
+      "allR14Leads": [
+        {
+          "index": 345947,
+          "name": "Crocias langbianis",
+          "common": "Grey-crowned crocias",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Crocias > langbianis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=8D9E3FCFD54565C9"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "7cf6f28a-c7bd-4bb5-922c-15fd52908f9a",
+      "englishName": "Blue-winged Minla",
+      "scientificName": "Actinodura cyanouroptera",
+      "family": "Leiothrichidae",
+      "genus": "Actinodura",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346011,
+        "name": "Minla cyanouroptera",
+        "common": "Blue-winged Minla",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Minla > cyanouroptera"
+      },
+      "allR14Leads": [
+        {
+          "index": 346011,
+          "name": "Minla cyanouroptera",
+          "common": "Blue-winged Minla",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Minla > cyanouroptera"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=241760&mode=Info",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=FDAE4BF6F9220925&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "5f5aa788-21bc-4148-af0a-7c324bb03da4",
+      "englishName": "Rufous-backed Sibia",
+      "scientificName": "Leioptila annectens",
+      "family": "Leiothrichidae",
+      "genus": "Leioptila",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 345992,
+        "name": "Heterophasia annectans",
+        "common": "Rufous-backed Sibia",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Heterophasia > annectans"
+      },
+      "allR14Leads": [
+        {
+          "index": 345992,
+          "name": "Heterophasia annectans",
+          "common": "Rufous-backed Sibia",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Heterophasia > annectans"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=932DB585DA843AF7&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "479c08a8-3e57-4bd5-a064-3065610b03a8",
+      "englishName": "Cambodian Laughingthrush",
+      "scientificName": "Garrulax ferrarius",
+      "family": "Leiothrichidae",
+      "genus": "Garrulax",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; no distinct row located",
+      "decision": "no_distinct_row_located",
+      "candidateMapping": null,
+      "allR14Leads": [],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/feb11overview/feb11/",
+        "https://www.dof.dk/images/grupper/navne/dokumenter/Navne_pa_alverdens_fugle._Systematiske_danske_engelske_og_tyske_navne_PDF.pdf#page=655",
+        "https://avibase.bsc-eoc.org/checklist.jsp?region=kh"
+      ],
+      "reviewNote": "Clements 2011 elevated Garrulax strepitans ferrarius (White-necked Laughingthrush), not Black-hooded Laughingthrush. No distinct row found; search exact historical subspecies separately.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "1b207e0c-cb2f-493d-8c54-f5804f6b4999",
+      "englishName": "White-cheeked Laughingthrush",
+      "scientificName": "Pterorhinus vassali",
+      "family": "Leiothrichidae",
+      "genus": "Pterorhinus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 345991,
+        "name": "Garrulax vassali",
+        "common": "White-cheeked laughingthrush",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Garrulax > vassali"
+      },
+      "allR14Leads": [
+        {
+          "index": 345991,
+          "name": "Garrulax vassali",
+          "common": "White-cheeked laughingthrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Garrulax > vassali"
+        },
+        {
+          "index": 346001,
+          "name": "Ianthocincla vassali",
+          "common": "White-cheeked laughingthrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Ianthocincla > vassali"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=1282095&source=to_print",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=7EA7CEE777D49C35&lang=EN"
+      ],
+      "reviewNote": "Prefer ITIS-documented Garrulax vassali; another historical synonym Ianthocincla vassali exists but must not become a second candidate.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "a5c6072c-8f86-4aca-8e4b-e76edecb58f8",
+      "englishName": "Black-throated Laughingthrush",
+      "scientificName": "Pterorhinus chinensis",
+      "family": "Leiothrichidae",
+      "genus": "Pterorhinus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 345958,
+        "name": "Garrulax chinensis",
+        "common": "Black-throated laughingthrush",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Garrulax > chinensis"
+      },
+      "allR14Leads": [
+        {
+          "index": 345958,
+          "name": "Garrulax chinensis",
+          "common": "Black-throated laughingthrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Leiothrichidae > Garrulax > chinensis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=48A456CC08BF8AAA&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "0b8ee93a-4b8a-47bc-8d4f-ca3b4024f223",
+      "englishName": "Siamese Pied Starling",
+      "scientificName": "Gracupica floweri",
+      "family": "Sturnidae",
+      "genus": "Gracupica",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 348622,
+          "name": "Gracupica contra",
+          "common": "Pied myna",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Sturnidae > Gracupica > contra"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5DC5A1CC4A563DAB"
+      ],
+      "reviewNote": "Siamese Pied Starling split from old Pied Myna complex; candidate G. contra is not automatically equivalent.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d466f376-5a52-49c3-bc50-df6ce30b7b59",
+      "englishName": "Chestnut-tailed Starling",
+      "scientificName": "Sturnia malabarica",
+      "family": "Sturnidae",
+      "genus": "Sturnia",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 348689,
+          "name": "Sturnia malabarica",
+          "common": "Chestnut-tailed starling",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Sturnidae > Sturnia > malabarica"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=594C51DD5361AA8F"
+      ],
+      "reviewNote": "R14 held exact name owing to historical concept; Chestnut-tailed and Malabar Starling were treated together.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "67b9fe3e-86e4-46de-ba8c-4e225de45458",
+      "englishName": "Asian Brown Flycatcher",
+      "scientificName": "Muscicapa dauurica",
+      "family": "Muscicapidae",
+      "genus": "Muscicapa",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346848,
+        "name": "Muscicapa latirostris",
+        "common": "Asian brown flycatcher",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Muscicapa > latirostris"
+      },
+      "allR14Leads": [
+        {
+          "index": 346848,
+          "name": "Muscicapa latirostris",
+          "common": "Asian brown flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Muscicapa > latirostris"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/sep12overview/sept12/",
+        "https://www.gbif.org/taxon/44Q5W",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=50CAB6E995A530E0&lang=EN"
+      ],
+      "reviewNote": "Clements 2012 documents correction between dauurica and latirostris and a subspecies reassignment; validate historical scope.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "d4d2177b-c310-428c-81b5-335b831ea17f",
+      "englishName": "White-tailed Flycatcher",
+      "scientificName": "Leucoptilon concretum",
+      "family": "Muscicapidae",
+      "genus": "Leucoptilon",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346707,
+        "name": "Cyornis concretus",
+        "common": "White-tailed Flycatcher",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Cyornis > concretus"
+      },
+      "allR14Leads": [
+        {
+          "index": 346707,
+          "name": "Cyornis concretus",
+          "common": "White-tailed Flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Cyornis > concretus"
+        }
+      ],
+      "sourceUrls": [
+        "https://indianbirds.in/pdfs/IB_18_1_Praveen_Jayapal_TaxonomicUpdates2022.pdf#page=3"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "887c08de-f140-403c-a86d-5b4b69e14a76",
+      "englishName": "Indochinese Blue Flycatcher",
+      "scientificName": "Cyornis sumatrensis",
+      "family": "Muscicapidae",
+      "genus": "Cyornis",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346727,
+          "name": "Cyornis tickelliae",
+          "common": "Indochinese Blue Flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Cyornis > tickelliae"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=16C6AC8A1EDE0816&lang=EN"
+      ],
+      "reviewNote": "Tickell's and Indochinese Blue Flycatchers are split taxa; candidate common name matches but scientific scope unresolved.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "3801953d-6219-4dec-b305-c7e5d5b62bcd",
+      "englishName": "Brown-chested Jungle Flycatcher",
+      "scientificName": "Cyornis brunneatus",
+      "family": "Muscicapidae",
+      "genus": "Cyornis",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialListed",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346942,
+        "name": "Rhinomyias brunneatus",
+        "common": "Brown-chested Jungle Flycatcher",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Rhinomyias > brunneatus"
+      },
+      "allR14Leads": [
+        {
+          "index": 346942,
+          "name": "Rhinomyias brunneatus",
+          "common": "Brown-chested Jungle Flycatcher",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Rhinomyias > brunneatus"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/23aug2011overview/aug2011/",
+        "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=916361",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=1AFE0391A880BEF4"
+      ],
+      "reviewNote": "Clements 2011 documents genus transfer and separate Nicobar Jungle-Flycatcher split. Proposed only after confirming the old row covers Brown-chested, not the broader Brown-chested/Nicobar complex.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "2dc9fd65-43ec-4197-b6a4-30354542a2b2",
+      "englishName": "Siberian Rubythroat",
+      "scientificName": "Calliope calliope",
+      "family": "Muscicapidae",
+      "genus": "Calliope",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346808,
+        "name": "Luscinia calliope",
+        "common": "Siberian rubythroat",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > calliope"
+      },
+      "allR14Leads": [
+        {
+          "index": 346808,
+          "name": "Luscinia calliope",
+          "common": "Siberian rubythroat",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > calliope"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=229100&lin=f&lvl=3&mode=Info",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=EA4FB49F4091C9AF"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "dd2b562b-b492-4509-b87d-5a27ccf68393",
+      "englishName": "Northern Forktail",
+      "scientificName": "Enicurus sinensis",
+      "family": "Muscicapidae",
+      "genus": "Enicurus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346740,
+          "name": "Enicurus leschenaulti",
+          "common": "White-crowned Forktail",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Enicurus > leschenaulti"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=5F5FB120"
+      ],
+      "reviewNote": "White-crowned Forktail historical complex includes Northern, Malayan and Javan Forktails.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "6a9b8bc7-1f39-4cde-804f-33df4588ad87",
+      "englishName": "Chinese Whistling-Thrush",
+      "scientificName": "Myophonus caeruleus",
+      "family": "Muscicapidae",
+      "genus": "Myophonus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346873,
+          "name": "Myophonus caeruleus",
+          "common": "Blue Whistling Thrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Myophonus > caeruleus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=75B45D32"
+      ],
+      "reviewNote": "Shared historical Blue Whistling Thrush row 346873 includes Chinese and Yellow-billed Whistling-Thrush concepts.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "c2fd10c5-9596-4a55-8b5e-3f27e15419bd",
+      "englishName": "Yellow-billed Whistling-Thrush",
+      "scientificName": "Myophonus flavirostris",
+      "family": "Muscicapidae",
+      "genus": "Myophonus",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346873,
+          "name": "Myophonus caeruleus",
+          "common": "Blue Whistling Thrush",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Myophonus > caeruleus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=0BC38C7E"
+      ],
+      "reviewNote": "Shared historical Blue Whistling Thrush row 346873 includes Chinese and Yellow-billed Whistling-Thrush concepts.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "dfefc6ae-a247-4486-9daf-86096726a5f1",
+      "englishName": "Siberian Blue Robin",
+      "scientificName": "Larvivora cyane",
+      "family": "Muscicapidae",
+      "genus": "Larvivora",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346809,
+        "name": "Luscinia cyane",
+        "common": "Siberian Blue Robin",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > cyane"
+      },
+      "allR14Leads": [
+        {
+          "index": 346809,
+          "name": "Luscinia cyane",
+          "common": "Siberian Blue Robin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > cyane"
+        }
+      ],
+      "sourceUrls": [
+        "https://checklist.americanornithology.org/taxa/13091"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "3e7b49ac-1b29-4f24-a684-8a82271c7293",
+      "englishName": "Japanese Robin",
+      "scientificName": "Larvivora akahige",
+      "family": "Muscicapidae",
+      "genus": "Larvivora",
+      "occurrence": "POTENTIAL",
+      "regionalPolicy": "potentialOnly",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; unverified lead only",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346746,
+        "name": "Erithacus akahige",
+        "common": "Japanese robin",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Erithacus > akahige"
+      },
+      "allR14Leads": [
+        {
+          "index": 346746,
+          "name": "Erithacus akahige",
+          "common": "Japanese robin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Erithacus > akahige"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=76E2708CEAFB384A&lang=EN"
+      ],
+      "reviewNote": "Avibase records former Erithacus name; verify species scope before activation.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "db0fc295-b301-45f8-8e14-bccfe767da0b",
+      "englishName": "Rufous-headed Robin",
+      "scientificName": "Larvivora ruficeps",
+      "family": "Muscicapidae",
+      "genus": "Larvivora",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 346815,
+        "name": "Luscinia ruficeps",
+        "common": "Rufous-headed robin",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > ruficeps"
+      },
+      "allR14Leads": [
+        {
+          "index": 346815,
+          "name": "Luscinia ruficeps",
+          "common": "Rufous-headed robin",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Luscinia > ruficeps"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/overview-august-2016/updates-corrections-august-2016/",
+        "https://www.dof.dk/images/grupper/navne/dokumenter/Navne_pa_alverdens_fugle._Systematiske_danske_engelske_og_tyske_navne_PDF.pdf#page=714"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "6b4f1806-d888-4493-bf27-a340a8b7543c",
+      "englishName": "Siberian Stonechat",
+      "scientificName": "Saxicola maurus",
+      "family": "Muscicapidae",
+      "genus": "Saxicola",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "unsupported",
+      "previousMapping": "ambiguous",
+      "previousReason": "Exact spelling held due to non-equivalent historical concept",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 346961,
+          "name": "Saxicola maurus",
+          "common": "Siberian stonechat",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Muscicapidae > Saxicola > maurus"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=96B25E93A62C7A10"
+      ],
+      "reviewNote": "R14 held exact name owing to non-equivalent historical Siberian Stonechat complex; do not override.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "793d6adb-90b8-4a73-871d-ba1d97c5f09a",
+      "englishName": "Thick-billed Flowerpecker",
+      "scientificName": "Pachyglossa agilis",
+      "family": "Dicaeidae",
+      "genus": "Pachyglossa",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344784,
+        "name": "Dicaeum agile",
+        "common": "Thick-billed flowerpecker",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Dicaeidae > Dicaeum > agile"
+      },
+      "allR14Leads": [
+        {
+          "index": 344784,
+          "name": "Dicaeum agile",
+          "common": "Thick-billed flowerpecker",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Dicaeidae > Dicaeum > agile"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=78B55ACC3EFE2230&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "05eae06e-3cae-4a4c-995d-6c584ca54826",
+      "englishName": "Yellow-vented Flowerpecker",
+      "scientificName": "Pachyglossa chrysorrhea",
+      "family": "Dicaeidae",
+      "genus": "Pachyglossa",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 344791,
+        "name": "Dicaeum chrysorrheum",
+        "common": "Yellow-vented flowerpecker",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Dicaeidae > Dicaeum > chrysorrheum"
+      },
+      "allR14Leads": [
+        {
+          "index": 344791,
+          "name": "Dicaeum chrysorrheum",
+          "common": "Yellow-vented flowerpecker",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Dicaeidae > Dicaeum > chrysorrheum"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2024/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=6F078270439C3C54&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "ef3b85d1-ea41-4910-b232-2891380fce66",
+      "englishName": "Cambodian Flowerpecker",
+      "scientificName": "Dicaeum cambodianum",
+      "family": "Dicaeidae",
+      "genus": "Dicaeum",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "unsupported",
+      "previousReason": "No current or R12 historical binomial match; no distinct row located",
+      "decision": "no_distinct_row_located",
+      "candidateMapping": null,
+      "allR14Leads": [],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/october-2023/updates-and-corrections/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=8C11AB08"
+      ],
+      "reviewNote": "Clements 2023 split Cambodian Flowerpecker from Fire-breasted Flowerpecker; historically D. ignipectus cambodianum and originally D. beccarii cambodianum. Existing Fire-breasted species owns index 344804; do not reuse it.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "a99a26d8-91bf-4340-bb83-30ab3a3ee8a9",
+      "englishName": "Purple-naped Spiderhunter",
+      "scientificName": "Kurochkinegramma hypogrammicum",
+      "family": "Nectariniidae",
+      "genus": "Kurochkinegramma",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "proposed_alias",
+      "candidateMapping": {
+        "index": 347125,
+        "name": "Hypogramma hypogrammicum",
+        "common": "Purple-naped sunbird",
+        "lineage": "Animalia > Chordata > Aves > Passeriformes > Nectariniidae > Hypogramma > hypogrammicum"
+      },
+      "allR14Leads": [
+        {
+          "index": 347125,
+          "name": "Hypogramma hypogrammicum",
+          "common": "Purple-naped sunbird",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Nectariniidae > Hypogramma > hypogrammicum"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.birds.cornell.edu/clementschecklist/introduction/updateindex/overview-august-2019/updates-corrections-august-2019/",
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=7700E7E6440747AC&lang=EN"
+      ],
+      "reviewNote": "Published taxonomy supports the historical name combination or spelling. Validate that the actual pinned vector row has the same species scope before applying.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    },
+    {
+      "speciesId": "e7cd3b3b-835d-4bb3-b586-12d1d2147efa",
+      "englishName": "Ornate Sunbird",
+      "scientificName": "Cinnyris ornatus",
+      "family": "Nectariniidae",
+      "genus": "Cinnyris",
+      "occurrence": "RECORDED",
+      "regionalPolicy": "verifiedRecorded",
+      "previousMapping": "ambiguous",
+      "previousReason": "Historical or guide name only; no verified mapping",
+      "decision": "hold_taxonomic_concept",
+      "candidateMapping": null,
+      "allR14Leads": [
+        {
+          "index": 347079,
+          "name": "Cinnyris jugularis",
+          "common": "Olive-backed Sunbird",
+          "lineage": "Animalia > Chordata > Aves > Passeriformes > Nectariniidae > Cinnyris > jugularis"
+        }
+      ],
+      "sourceUrls": [
+        "https://avibase.bsc-eoc.org/species.jsp?avibaseid=6A17A440E5D499F8&lang=EN"
+      ],
+      "reviewNote": "Historical Olive-backed Sunbird includes multiple current split species, including Ornate Sunbird.",
+      "requiresPinnedRowValidation": true,
+      "approvedForProduction": false
+    }
+  ],
+  "occurrenceUpdates": [
+    {
+      "speciesId": "113c1246-aea2-4355-bab1-cd5be736f140",
+      "englishName": "Moustached Hawk-Cuckoo",
+      "scientificName": "Hierococcyx vagans",
+      "fromOccurrence": "POTENTIAL",
+      "toOccurrence": "RECORDED",
+      "fromRegionalPolicy": "potentialListed",
+      "proposedRegionalPolicy": "verifiedRecorded",
+      "evidenceType": "owner_confirmed_and_regional_checklist_corroboration",
+      "sourceUrl": "https://avibase.bsc-eoc.org/checklist.jsp?region=kh",
+      "notes": "Owner confirmed Cambodian occurrence on 2026-12-19; Avibase lists the species as rare/accidental. Exact dated observation not independently verified. Owner recalls 2025; date remains unverified."
+    },
+    {
+      "speciesId": "db85ad05-78cf-4e0e-9410-52410558b8bc",
+      "englishName": "Orange-breasted Laughingthrush",
+      "scientificName": "Garrulax annamensis",
+      "fromOccurrence": "POTENTIAL",
+      "toOccurrence": "RECORDED",
+      "fromRegionalPolicy": "potentialListed",
+      "proposedRegionalPolicy": "verifiedRecorded",
+      "evidenceType": "owner_confirmed_and_regional_checklist_corroboration",
+      "sourceUrl": "https://avibase.bsc-eoc.org/checklist.jsp?region=KH",
+      "notes": "Owner confirmed Cambodian occurrence on 2026-12-19; Avibase lists the species as rare/accidental. Exact dated observation not independently verified."
+    },
+    {
+      "speciesId": "3801953d-6219-4dec-b305-c7e5d5b62bcd",
+      "englishName": "Brown-chested Jungle Flycatcher",
+      "scientificName": "Cyornis brunneatus",
+      "fromOccurrence": "POTENTIAL",
+      "toOccurrence": "RECORDED",
+      "fromRegionalPolicy": "potentialListed",
+      "proposedRegionalPolicy": "verifiedRecorded",
+      "evidenceType": "owner_confirmed_and_regional_checklist_corroboration",
+      "sourceUrl": "https://avibase.bsc-eoc.org/checklist.jsp?region=KHpppp",
+      "notes": "Owner confirmed Cambodian occurrence on 2026-12-19; Avibase lists the species as rare/accidental. Exact dated observation not independently verified."
+    }
+  ],
+  "integrationRules": [
+    "Use current eBird/Clements 2026 taxonomy as the reference for species concepts. Historical taxonomies provide alias evidence only. Preserve current catalogue IDs and names in this work; report any catalogue discrepancies separately.",
+    "Never modify current catalogue UUIDs, accepted scientific names, taxonomy or Khmer/English names during mapping.",
+    "Validate every proposed index, exact lineage, label, revision and taxonomic scope against the pinned local TreeOfLife data. Historical synonymy does not establish identical class circumscription. If scope is unresolved, leave unmapped.",
+    "One distinct published species vector per catalogue taxon; reject collisions against existing and new mappings. Do not reuse broad historical vectors for split species.",
+    "Do not infer regional eligibility from a successful alias. Apply only the three explicitly owner-confirmed occurrence changes separately, using the project existing verified-recorded workflow. No other occurrence or regionalPolicy changes.",
+    "No synthetic embeddings, prompt changes, score changes, production activation or commit/push during review."
+  ],
+  "taxonomyAuthority": {
+    "primary": "eBird/Clements 2026 species concepts",
+    "supporting": "Avibase, ITIS, IOC and Catalogue of Life/GBIF for historical names only; reconcile any disagreement against Clements before activation",
+    "checklistUrl": "https://www.birds.cornell.edu/clementschecklist/"
+  }
+}

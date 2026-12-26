@@ -25,6 +25,7 @@ function validBird(value: unknown): value is Bird {
   const bird = value as Partial<Bird>
   return uuid(bird.id)
     && text(bird.englishName) && text(bird.scientificName) && text(bird.family)
+    && uuid(bird.familyId) && uuid(bird.genusId) && text(bird.genus)
     && text(bird.order) && Array.isArray(bird.historicalScientific) && bird.historicalScientific.every(text)
     && !!bird.overview && typeof bird.overview === 'object' && !Array.isArray(bird.overview)
     && Object.entries(bird.overview).every(([key, value]) => (key === 'en' || key === 'km') && text(value))
