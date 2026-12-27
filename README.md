@@ -2,6 +2,8 @@
 
 BirdNet is a mobile-first field guide for birds of Cambodia. Identify runs BioCLIP 2 locally in a browser. Directory searches the local catalogue independently of the AI model.
 
+**[BirdNet Beta UI Baseline 1.0](docs/Beta-UI-Baseline-1.0.md)** records the owner-accepted interface, editorial limitations and outstanding release checks. Deployment remains pending.
+
 ## Local development
 
 Use Node.js 22 LTS (22.12 or newer in the 22.x line) and npm.
@@ -34,7 +36,7 @@ For **Identify**, run `npm run prepare:ai` to copy the approved local AI assets
 and follow the [offline installation instructions](docs/research/BETA-02C-Offline-Installation.md).
 Use **Install model** to approve the displayed download. The first **Identify**
 request initializes the model automatically. Use the production build for offline restarts.
-You can identify the full image immediately or select **Crop photo**. Drag any
+You can identify the full image immediately or open the crop dialog from **Crop photo** or the photo overlay. Drag any
 corner to resize freely and drag inside the rectangle to move it. With a handle
 focused, arrow keys adjust one original pixel and Shift with an arrow adjusts ten.
 **Reset crop** expands the draft to the whole image. **Cancel** or Escape discards
@@ -48,10 +50,8 @@ normalization. A wide or tall selection can still lose content at the edges duri
 model preprocessing. Keep the bird near the centre. The original 64 MP limit
 still applies because the browser must decode the entire file.
 
-Run `node scripts/check-crop.mjs` for local Chrome interaction and EXIF checks.
-Pass a local bird photo path as the first argument to also check WASM inference
-and restored scores with the staged assets. Use a representative photo where
-the test crop changes the scores.
+Run `node scripts/check-identify-layout.mjs` for Chrome checks of the modal crop editor,
+comparison and navigation. It uses fixed predictions and writes local screenshots.
 
 See [BETA-01F](docs/research/BETA-01F-Browser-Inference.md) for required assets,
 browser verification and measurements. Keep the staged build local.

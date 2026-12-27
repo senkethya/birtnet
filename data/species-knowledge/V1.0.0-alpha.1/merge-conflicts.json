@@ -1,0 +1,386 @@
+{
+  "pendingReview": [
+    {
+      "speciesId": "113c1246-aea2-4355-bab1-cd5be736f140",
+      "englishName": "Moustached Hawk-Cuckoo",
+      "field": "occurrenceStatus",
+      "selected": {
+        "master": "POTENTIAL"
+      },
+      "alternative": {
+        "C-V09.1.stagedStatus": "RECORDED",
+        "input": "RECORDED",
+        "draft": "RECORDED"
+      }
+    },
+    {
+      "speciesId": "843a6303-2035-4e5f-a724-cfe2e1df3eb9",
+      "englishName": "Besra",
+      "field": "occurrenceStatus",
+      "selected": {
+        "master": "RECORDED"
+      },
+      "alternative": {
+        "C-V09.1.stagedStatus": "POTENTIAL",
+        "input": "POTENTIAL",
+        "draft": "POTENTIAL"
+      }
+    },
+    {
+      "speciesId": "dac458cd-899d-4228-980e-b8740ca49966",
+      "englishName": "Black-backed Dwarf-Kingfisher",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A tiny kingfisher with a disproportionately large head and a short compact body.",
+          "A small bird with a long straight red bill, very short tail and short red legs.",
+          "A miniature kingfisher with dark blue-black wings and back.",
+          "A colourful kingfisher with a reddish lilac crown and orange-yellow underparts.",
+          "A bird with a white throat contrasting with warm yellow-orange breast feathers.",
+          "A tiny kingfisher with reddish rump and tail contrasting with dark upperparts.",
+          "A small kingfisher with a dark forehead marking and blue and white markings on the side of the neck.",
+          "A compact orange and dark-blue bird with a prominent red pointed bill."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Tiny compact kingfisher with a rounded head, long pointed orange-red bill and very short tail.",
+          "Bright orange-rufous crown with pinkish-magenta and violet tones.",
+          "Deep cobalt-blue patches near the forehead and rear ear-coverts.",
+          "Golden-orange cheeks with a contrasting white patch on the side of the neck.",
+          "Small white throat patch beneath the orange-red bill.",
+          "Blackish navy-blue mantle and scapulars with vivid blue feather markings.",
+          "Dark navy-blue wing coverts patterned with numerous bright cobalt-blue spots.",
+          "Brilliant blue spots contrast strongly with the dark overlapping wing feathers.",
+          "Dark charcoal-blue flight feathers with subtle blue edging.",
+          "Reddish-magenta lower back and rump with pinkish-purple tones.",
+          "Rich golden-yellow breast and belly contrasting with dark blue-black wings.",
+          "Very short reddish-orange tail.",
+          "Bright orange-red legs and feet."
+        ]
+      }
+    },
+    {
+      "speciesId": "dac458cd-899d-4228-980e-b8740ca49966",
+      "englishName": "Black-backed Dwarf-Kingfisher",
+      "field": "appearance.juvenile.fieldMarks",
+      "selected": {
+        "owner": [
+          "A young dwarf kingfisher with less vivid reddish and lilac plumage.",
+          "An immature kingfisher with a yellow-orange bill and pale bill tip.",
+          "A juvenile dwarf kingfisher with pale underparts and blue wing feathers."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Juvenile has duller and paler underparts than the adult.",
+          "Juvenile breast may show a brownish wash.",
+          "Juvenile bill is duller than the bright red adult bill."
+        ]
+      }
+    },
+    {
+      "speciesId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "englishName": "Banded Kingfisher",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A compact kingfisher with a strong pointed bill and a short feather crest.",
+          "An adult kingfisher with a sturdy red bill and distinctly barred upperparts.",
+          "A kingfisher with transverse feather bands across the back, wings and tail.",
+          "A crested kingfisher with a large head and compact body.",
+          "A kingfisher with short legs, a prominent bill and patterned wings."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Medium-sized compact kingfisher with a large rounded head and broad-based pointed reddish bill.",
+          "Slightly elongated crown feathers capable of forming a raised crest.",
+          "Strong contrasting transverse markings across the wings and tail.",
+          "Relatively long narrow tail with repeated transverse bars.",
+          "White to creamy-white throat contrasting with the surrounding head and breast."
+        ]
+      }
+    },
+    {
+      "speciesId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "englishName": "Banded Kingfisher",
+      "field": "appearance.male.fieldMarks",
+      "selected": {
+        "owner": [
+          "A male kingfisher with a blue crown, chestnut facial plumage and red bill.",
+          "A male kingfisher with dark wings crossed by blue feather bands.",
+          "A male kingfisher with rufous breast and flanks and a white central belly.",
+          "A blue-crested male kingfisher with barred wings and tail.",
+          "A male kingfisher with a reddish face, patterned upperparts and warm orange-brown underparts."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Chestnut-brown forehead and face contrasting with a brilliant cobalt-blue hindcrown.",
+          "Rich reddish-brown cheeks and ear-coverts surrounding a prominent round eye.",
+          "Blue crown feathers with a dark chestnut forehead.",
+          "Blackish mantle and scapulars crossed by repeated pale blue transverse bars.",
+          "Dark wings patterned with bright cobalt-blue and bluish-white bands.",
+          "Blackish flight feathers with small contrasting pale markings.",
+          "Warm golden-buff to ochre breast becoming paler toward the lower belly.",
+          "Relatively long dark blue tail with repeated pale transverse bars.",
+          "Strong contrast between chestnut face, blue crown, barred blue-black wings and golden-buff underparts."
+        ]
+      }
+    },
+    {
+      "speciesId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "englishName": "Banded Kingfisher",
+      "field": "appearance.female.fieldMarks",
+      "selected": {
+        "owner": [
+          "A female kingfisher with alternating black and rufous bands across the back.",
+          "A female kingfisher with a red bill and brown barred upperparts.",
+          "A female kingfisher with white underparts and dark bars across the chest and flanks.",
+          "A female kingfisher with patterned wings, barred tail and a short crest.",
+          "A rufous and black barred female kingfisher with a compact body and prominent bill."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Rufous-buff crown densely patterned with blackish bars and scale-like markings.",
+          "Buff-brown cheeks and head covered with closely spaced dark markings.",
+          "Rufous-brown mantle and scapulars with bold black transverse barring.",
+          "Dark wing feathers crossed by repeated orange-buff bands.",
+          "White throat contrasting with a creamy-white breast covered in dark scale-like markings.",
+          "Pale breast and flanks with numerous blackish bars and scales.",
+          "Mostly creamy-white lower belly with fewer dark markings.",
+          "Relatively long rufous-brown tail crossed by regularly spaced black bars.",
+          "Strong contrast between heavily barred brown upperparts and pale dark-scaled underparts."
+        ]
+      }
+    },
+    {
+      "speciesId": "8bd542ab-5591-4641-bacf-f5c157a8bd45",
+      "englishName": "Banded Kingfisher",
+      "field": "appearance.juvenile.fieldMarks",
+      "selected": {
+        "owner": [
+          "A young kingfisher with subdued plumage colours and barred upperparts.",
+          "An immature kingfisher with a brownish-orange bill.",
+          "A juvenile kingfisher with dusky barring across the underparts."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Juvenile male shows additional dark scaling and barring on the ear-coverts and breast.",
+          "Juvenile female shows heavier blackish scaling and barring across the upperparts.",
+          "Juvenile bill is brownish with orange coloration on the lower mandible and a pale tip."
+        ]
+      }
+    },
+    {
+      "speciesId": "bdf83bd2-f475-46a3-90f0-49913aeb93dd",
+      "englishName": "Stork-billed Kingfisher",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A large heavy-bodied kingfisher with an exceptionally large red bill.",
+          "A robust bird with a broad head and a long thick pointed bill.",
+          "A large kingfisher with a brownish olive head and warm buff underparts.",
+          "A kingfisher with greenish back feathers and blue wings and tail.",
+          "A large bird with a prominent coral-red bill and short red legs.",
+          "A kingfisher with relatively plain head plumage and broad blue wings.",
+          "A heavy-headed kingfisher with a thick neck and powerful bill.",
+          "A blue-winged kingfisher with orange-buff breast and belly.",
+          "A large kingfisher with a conspicuous blue rump visible in flight."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Large robust kingfisher with a substantial head and disproportionately massive red bill.",
+          "Very thick triangular red bill with a broad base tapering to a sharp pointed tip.",
+          "Uniform muted greyish-brown to olive-brown crown and cheeks.",
+          "Broad golden-buff neck collar contrasting with the brown head and blue upperparts.",
+          "Dark teal-blue to greenish-blue mantle and scapulars.",
+          "Broad relatively uniform blue wing coverts ranging from deep teal-blue to medium turquoise-blue.",
+          "Blue wing coverts forming large continuous colour areas.",
+          "Blue flight feathers with darker greyish inner webs and tips.",
+          "Bright cyan-turquoise lower back and rump contrasting with darker greenish-blue wings.",
+          "Rich golden-buff to ochre-orange breast, belly and flanks.",
+          "Elongated blue tail with relatively uniform coloration.",
+          "Reddish-orange legs and feet.",
+          "Strong contrast between the muted brown head, golden-buff underparts and broad uniform blue wings."
+        ]
+      }
+    },
+    {
+      "speciesId": "bdf83bd2-f475-46a3-90f0-49913aeb93dd",
+      "englishName": "Stork-billed Kingfisher",
+      "field": "appearance.juvenile.fieldMarks",
+      "selected": {
+        "owner": [
+          "A young large kingfisher with a darker bill than an adult.",
+          "An immature kingfisher with fine dark scalloped markings across the breast.",
+          "A juvenile kingfisher with a heavy bill and scaled-looking chest feathers."
+        ]
+      },
+      "alternative": {
+        "AI-A06.1": [
+          "Juvenile shows fine brownish vermiculations across the nape and neck.",
+          "Juvenile breast and flanks show fine brownish markings over buff plumage."
+        ]
+      }
+    },
+    {
+      "speciesId": "2f44d843-3b50-4c6f-832f-a120ce698bce",
+      "englishName": "Dusky Broadbill",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A bulky dark forest bird with a very broad pinkish bill and pink skin around the eyes.",
+          "A creamy yellowish-brown throat with darker mottling contrasts with the almost black body plumage. (Buff throated) ",
+          "White spots form a distinctive band near the end of the dark tail.",
+          "A white patch on the primary wing feathers is visible when the wings are folded and becomes more prominent when spread.",
+          "A small golden-brown patch on the upper back near the shoulders contrasts with the dark plumage. This patch may be partially hidden by the folded wings."
+        ]
+      },
+      "alternative": {
+        "C-V08": [
+          "A bulky dark forest bird with a very broad pinkish bill and pink skin around the eyes.",
+          "A pale buff throat contrasts with almost black body plumage.",
+          "White spots form a band near the end of the tail, and white shows on the spread wings."
+        ]
+      }
+    },
+    {
+      "speciesId": "f544d7ef-4cfb-4b95-ab27-dd17e691f68e",
+      "englishName": "Blue-winged Pitta",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A stocky short-tailed bird with long legs and a green back, blue wing patches and a red undertail.",
+          "Broad buff stripes above the eyes frame a dark central crown and dark eye mask.",
+          "The throat is white with dark under the bill, and the belly is plain warm beige.",
+          "The white patch on the wing show when in flight."
+        ]
+      },
+      "alternative": {
+        "C-V08": [
+          "A stocky short-tailed bird with long legs and a green back, blue wing patches and a red undertail.",
+          "Broad buff stripes above the eyes frame a dark central crown and dark eye mask.",
+          "The throat is white with dark under the bill, and the belly is plain warm beige."
+        ]
+      }
+    },
+    {
+      "speciesId": "db85ad05-78cf-4e0e-9410-52410558b8bc",
+      "englishName": "Orange-breasted Laughingthrush",
+      "field": "occurrenceStatus",
+      "selected": {
+        "master": "POTENTIAL"
+      },
+      "alternative": {
+        "C-V09.1.stagedStatus": "RECORDED",
+        "input": "RECORDED",
+        "draft": "RECORDED"
+      }
+    },
+    {
+      "speciesId": "479c08a8-3e57-4bd5-a064-3065610b03a8",
+      "englishName": "Cambodian Laughingthrush",
+      "field": "appearance.general.fieldMarks",
+      "selected": {
+        "owner": [
+          "A gray-brown forest bird with a long tail and darker feathers around the face.",
+          "The dark bill and reddish-brown eye contrast with pale bluish bare skin near the eye.",
+          "A distinctive white patch on each side of the neck, contrasting strongly with the black head and throat.",
+          "Dark grey-brown body plumage with dark wings and a long dark tail."
+        ]
+      },
+      "alternative": {
+        "C-V08": [
+          "A gray-brown forest bird with a long tail and darker feathers around the face.",
+          "The dark bill and reddish-brown eye contrast with pale bluish bare skin near the eye."
+        ]
+      }
+    },
+    {
+      "speciesId": "3801953d-6219-4dec-b305-c7e5d5b62bcd",
+      "englishName": "Brown-chested Jungle Flycatcher",
+      "field": "occurrenceStatus",
+      "selected": {
+        "master": "POTENTIAL"
+      },
+      "alternative": {
+        "C-V09.1.stagedStatus": "RECORDED",
+        "input": "RECORDED",
+        "draft": "RECORDED"
+      }
+    }
+  ],
+  "sharedDiagnostics": [
+    {
+      "birdType": "leaf warbler",
+      "characteristics": [
+        "pale pink legs",
+        "a broad pale eyebrow"
+      ],
+      "speciesIds": [
+        "9a089afa-b52c-4d9a-a48c-2dd56b76c05e",
+        "b2117b62-6bd5-49c7-82df-3175bead0cc8"
+      ]
+    },
+    {
+      "birdType": "leaf warbler",
+      "characteristics": [
+        "a long pale eyebrow",
+        "greenish upperparts"
+      ],
+      "speciesIds": [
+        "2d87b801-2913-486b-ae03-10bef6882291",
+        "96694293-71a1-4214-928c-32b81598655c"
+      ]
+    },
+    {
+      "birdType": "leaf warbler",
+      "characteristics": [
+        "a pale crown stripe",
+        "two pale wing bars"
+      ],
+      "speciesIds": [
+        "b939a3cb-1aff-4ad9-a06a-debcba3a9ac8",
+        "0640703f-361d-4bc5-a7e8-2f478d226def"
+      ]
+    },
+    {
+      "birdType": "thrush",
+      "characteristics": [
+        "coarse dark crescent markings",
+        "golden-brown upperparts"
+      ],
+      "speciesIds": [
+        "7e1608fb-9fa9-4365-b296-68f242e965e6",
+        "6e874698-e298-41b1-a8d9-eb188e7a1864"
+      ]
+    },
+    {
+      "birdType": "stonechat",
+      "characteristics": [
+        "a pale rump",
+        "a white neck patch"
+      ],
+      "speciesIds": [
+        "6b4f1806-d888-4493-bf27-a340a8b7543c",
+        "3345da3e-3318-46db-b25b-589192733e44"
+      ]
+    },
+    {
+      "birdType": "flowerpecker",
+      "characteristics": [
+        "a scarlet breast patch",
+        "a dark central belly stripe"
+      ],
+      "speciesIds": [
+        "bf842dc5-7769-4be1-9840-e17e90713413",
+        "ef3b85d1-ea41-4910-b232-2891380fce66"
+      ]
+    }
+  ]
+}

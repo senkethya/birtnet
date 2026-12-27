@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode, type KeyboardEvent, type PointerEvent } from 'react'
 import { adjustCrop, fullImage, pixelDelta, type Crop, type Handle, type Size } from '../modules/identification/crop'
 import type { labels } from './labels'
 import './crop.css'
@@ -34,6 +34,38 @@ export function CropPreview({ src, image, crop, alt }: { src: string, image: Siz
       left: -crop.x / crop.width * 100 + '%', top: -crop.y / crop.height * 100 + '%',
     }} />
   </span>
+}
+
+export function CropDialog({ title, close, cancel, children }: {
+  title: string
+  close: string
+  cancel: () => void
+  children: ReactNode
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const element = dialog.current!
+    // Reserve only the scrollbar space this page actually uses.
+    const root = document.documentElement
+    const { overflow, paddingRight } = root.style
+    const gutter = window.innerWidth - root.clientWidth
+    if (gutter) root.style.paddingRight = gutter + 'px'
+    root.style.overflow = 'hidden'
+    element.showModal()
+    return () => {
+      element.close()
+      root.style.overflow = overflow
+      root.style.paddingRight = paddingRight
+    }
+  }, [])
+
+  return <dialog ref={dialog} className="crop-dialog" aria-labelledby="crop-title" onCancel={cancel}>
+    <div className="crop-title">
+      <h2 id="crop-title">{title}</h2>
+      <button className="button" aria-label={close} onClick={cancel}>×</button>
+    </div>
+    {children}
+  </dialog>
 }
 
 export function CropEditor({ src, image, crop, apply, cancel, t }: Props) {

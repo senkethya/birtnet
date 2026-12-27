@@ -1,0 +1,395 @@
+{
+  "name": "BirdNet Species Knowledge",
+  "version": "V1.0.0-alpha.1",
+  "schemaVersion": "1.0.0",
+  "created": "2026-12-26",
+  "speciesCount": 711,
+  "uniqueSpeciesIds": 711,
+  "duplicateRecords": 0,
+  "publicationApproved": 0,
+  "sourceDatasets": {
+    "input": "da6a4015d4807ead428947e31beb6d484ec027578d450275ef869bd6c38beb30",
+    "draft": "c5c37432d6869bab9f535a5be43eaace7bb03dba0dfbbab80f014897c93b51f0",
+    "groups": "43b853332ad797fa5d8dd224e0ee776c8d508666e1888c3a168b75421d75c218",
+    "registry": "975849225e42537baec191f9cf54fe77b64df71f774cb6bcf8181bd5d963f1e7",
+    "generator": "ccd91a8152045dffb2bf33fcd20a3f047e7ac2e0b453697f7dd6e478852deb16",
+    "p9": "46bb83e88134cd94f5b54d729fedc67e5e1499ae059967119e424c34c4db57e5",
+    "owner": "cfe4afc3c6f84a3c70432aed3669798ba48d553ea430e65eb920a8d42621e17a",
+    "freeze": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983",
+    "vectors": "24cea916b91c942d94a59ad8e653262f324961c8ddf793eaf7e6adf2bda2bad0",
+    "master": "523e859a8d0da6f50367590dc40934419c98dccaf58e6de5777bb4aa84d30cb6",
+    "knowledge": "aba2d923ad614634a7046b27433ba0d19b258dbc0cb8b1af0e0451c4070c9444",
+    "R15.5.master": "b2a1289fe56e17ce5b5c6d19bd05a770e3fcb941feff0cc972a4becedd64a4b3",
+    "R15.5": "b112d57ed8799a553b92bc2760e4ab158bdc7df9cef77a3e372475c6920cf303",
+    "master.policy": "fb06b3dc391f3e117a2f0d069dea78d92dc12e27c0d5940a61e5052a5d8cc2e4",
+    "R15.5.policy": "24d0dbf68d0ae8f2bc5afbd8a0d7e7299f4a0c3e1cff9281281c25c657864d4c",
+    "R16.4": "734935e6db9829defc93bcd5d650ffbf2a00080fb4f284e9886348954d966a52",
+    "R17.0": "975849225e42537baec191f9cf54fe77b64df71f774cb6bcf8181bd5d963f1e7",
+    "V07.genus": "c0b16e48e6aa66f3d143646139dbc98b34d1a8de26e5b1a9ddb0a08d6f8f3fe7",
+    "V07.family": "7c376e8db2927ad1889c2a30e6e71c219b15910ce4700cc5b7de40aa345ffe27",
+    "C-V09.0": "33822dec70445271195439f27f6ca414a2d733b2a884c27f5dbe21a5786e7efc",
+    "C-V09.1": "2a78ed1a17be1df2d01af9845281d0fc8fe6e1747f353f367b39614764f46571",
+    "C-V10.0": "c2daee07c6f7a9f3bc40e77b94df0fd28e68f1ee9ae3e1a308b1ebf510d5a6d3",
+    "V06.1": "91de0b331e8c475fb5baf956062c901dc71c542a3950cd2a3a57639ce063ac07",
+    "V06.3": "f44241a93cfa6309b967049442e412f3d03d5aa05cc08c5d889c1b7300c8087d",
+    "C-V08": "e352b567740c9a69472ebfcebc52cf863363483cce2a096374913a6dc145288c",
+    "R16.2": "4a7d8c91f2f7dd32af0e7e5ab13fab714cb8e04925de45360d131e524bd30e53",
+    "C-V08.R11": "fb15d6869fb6dee181670c65acf87ff6d225e1ad5fc0c6c6b58ae2adf072c5d2",
+    "AI-A02.1": "7c59ca352527ae37a2214df01f6540e1af4ca5ccd9101ea8064fb8215a707057",
+    "AI-A06.1": "1fc2aea4f3773ef9be49911d221d7302cb425c96b3cc8bb0544125c1283d58b2",
+    "AI-A06.2": "e5d29941486fedb981dbd70315abd21ea60dbabf9c01a3dc6b07ba9b23b4a761",
+    "AI-A06.2A": "0ad9bb3967bcab4f6bdff83e1804413a49fea54503c3632a1666d4f078af65d6",
+    "V05": "28b9a126d462f8fc274014fdef1f81b8112cc38042c80053cca6a0f61cf301aa",
+    "V06.1.prompts": "1f9ad73232c965f0f5089c03b5b48a29b8f6aa6835e37b1a9b1cc3e604b629f3",
+    "V06.3.prompts": "2ebc97a3d9b5eb2c0658d7d71305562d2c5c26895f729a154d51a2403a9954c3",
+    "C-V08.runtime": "a2b0118902811fbdf8b0c5c4bdc6b5d1a367127e53b5eeecd034d6fa7cf8c9bd",
+    "R16.2.tested": "2eafd6c7f1ec0c9d8debf40661fa3a48fd9cbe47f9acf771d2cf60898fdd7366",
+    "R16.3": "9511f66d55ca68fd5d2d5f0b9ea8c0b6ebcdf967110c1723074b9be5e9bfbf4b",
+    "R16.6": "310005b22736e0c23630cdc97101228439459a6fe7e0fb0803a2aae0770309f0",
+    "R16.7A": "20eef916deea0f9c9edbfae5324fd07a2dc28fadeb4a7f30ee96584daee1b04a",
+    "R16.7B": "7b6171c4f831ffaf613cc022ff09e22de8b73437842e3e957affe77efd7244fc",
+    "R16.7C": "6568786d404c49e3f0c2be4cff4f21b005c9485b4691f289911835b665d14d7d",
+    "R16.7C-2": "c027febc0ec6237ac85a40bd0a55cf0da129d25e9346293d5d48bbcf9eaa372b",
+    "R16.7D": "3ded77cd586431c23ff29b48b7d7a71dcbb2b30d8683adeac4df6cbac7b0d48e",
+    "R16.7E": "c6e5366d828aa39e3e1f53ec3f4c32c54de3908108b3ef3fb577a0f505351b65",
+    "R16.7E-2": "49a6a66ae775750fea58e4cbfc0bdafbe54dbd0a6fecd78e51e66a3b82d67bec",
+    "R16.7F": "0cc133d48e32aaeb5db7d1c412a6a12a26068277045bca97883e5bce9839b370",
+    "R16.7F-2": "4758da11d7bd425da8e9072e2eafdbef115b15d5b3d9fb0009c01463afcd1115",
+    "R16.7F-3": "11bab47ea4e99ac7530ef9f2b841948fbb12ce9f7c60683ae0efab4c98321faa"
+  },
+  "sha256": {
+    "species.json": "ce8e61ffd98c0504ce6e01613292cc54820aefd0a01a68b92f003acc36d13b44",
+    "source-inventory.json": "e03a9125e9453635f7501f421c2d1958e917e7275043fadaf29c154ec45e770f",
+    "merge-conflicts.json": "dc4c6fbed63836d8ff0452c5c98c1372c1b86d98b99dff9dbea17ba1d3d87fd7",
+    "completeness.csv": "b3fce23013c9a3d5c457fd1fdae53c66ba9d46221d155c855ef4a30708703438",
+    "schema.json": "161e2d996583f7aa67beec7e1acf9b5f1817cf3173aebaef39f21ce170f9516e"
+  },
+  "coverage": {
+    "englishName": {
+      "catalogue": 711,
+      "available": 711,
+      "missing": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "scientificName": {
+      "catalogue": 711,
+      "available": 711,
+      "missing": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "khmerNames": {
+      "verified": 633,
+      "missing": 78,
+      "available": 633,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "taxonomy": {
+      "MATCHED": 698,
+      "PENDING_REVIEW": 13,
+      "available": 711,
+      "missing": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "occurrence": {
+      "RECORDED": 658,
+      "POTENTIAL": 53,
+      "available": 711,
+      "missing": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "diagnostics": {
+      "draft": 695,
+      "research": 16,
+      "available": 711,
+      "missing": 0,
+      "owner": 0
+    },
+    "P1-P9": {
+      "draft": 695,
+      "research": 16,
+      "available": 711,
+      "missing": 0,
+      "owner": 0
+    },
+    "registeredOverrides": {
+      "missing": 695,
+      "research": 16,
+      "available": 16,
+      "draft": 0,
+      "owner": 0
+    },
+    "probe": {
+      "missing": 669,
+      "draft": 42,
+      "available": 42,
+      "owner": 0,
+      "research": 0
+    },
+    "fullSpeciesAccount": {
+      "missing": 711,
+      "available": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "reviewNotes": {
+      "missing": 695,
+      "draft": 16,
+      "available": 16,
+      "owner": 0,
+      "research": 0
+    },
+    "candidateAdditions": {
+      "missing": 707,
+      "draft": 4,
+      "available": 4,
+      "owner": 0,
+      "research": 0
+    },
+    "ownerExperimentPrompts": {
+      "missing": 709,
+      "draft": 2,
+      "available": 2,
+      "owner": 0,
+      "research": 0
+    },
+    "fullerDescription": {
+      "missing": 695,
+      "draft": 16,
+      "available": 16,
+      "owner": 0,
+      "research": 0
+    },
+    "description": {
+      "draft": 711,
+      "available": 711,
+      "missing": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "khmer": {
+      "missing": 711,
+      "available": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "identificationTips": {
+      "draft": 711,
+      "available": 711,
+      "missing": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "habitat": {
+      "missing": 698,
+      "draft": 13,
+      "available": 13,
+      "owner": 0,
+      "research": 0
+    },
+    "behaviour": {
+      "missing": 706,
+      "draft": 5,
+      "available": 5,
+      "owner": 0,
+      "research": 0
+    },
+    "voice": {
+      "missing": 711,
+      "available": 0,
+      "draft": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "similarSpecies": {
+      "missing": 695,
+      "draft": 16,
+      "available": 16,
+      "owner": 0,
+      "research": 0
+    },
+    "plumageVariants": {
+      "missing": 707,
+      "draft": 4,
+      "available": 4,
+      "owner": 0,
+      "research": 0
+    },
+    "seasonalPlumage": {
+      "missing": 696,
+      "draft": 15,
+      "available": 15,
+      "owner": 0,
+      "research": 0
+    },
+    "seasonalNote": {
+      "missing": 612,
+      "draft": 99,
+      "available": 99,
+      "owner": 0,
+      "research": 0
+    },
+    "identificationLimitations": {
+      "missing": 695,
+      "draft": 16,
+      "available": 16,
+      "owner": 0,
+      "research": 0
+    },
+    "identificationCaution": {
+      "missing": 659,
+      "draft": 52,
+      "available": 52,
+      "owner": 0,
+      "research": 0
+    },
+    "additionalIdentificationNote": {
+      "missing": 669,
+      "draft": 42,
+      "available": 42,
+      "owner": 0,
+      "research": 0
+    },
+    "comparisonCandidates": {
+      "draft": 632,
+      "missing": 79,
+      "available": 632,
+      "owner": 0,
+      "research": 0
+    },
+    "plumageScopeNote": {
+      "draft": 711,
+      "available": 711,
+      "missing": 0,
+      "owner": 0,
+      "research": 0
+    },
+    "generalDescription": {
+      "missing": 695,
+      "draft": 16,
+      "available": 16,
+      "owner": 0,
+      "research": 0
+    },
+    "generalMarks": {
+      "draft": 420,
+      "owner": 30,
+      "missing": 261,
+      "available": 450,
+      "research": 0
+    },
+    "general": {
+      "draft": 422,
+      "owner": 30,
+      "missing": 259,
+      "available": 452,
+      "research": 0
+    },
+    "maleDescription": {
+      "missing": 700,
+      "draft": 11,
+      "available": 11,
+      "owner": 0,
+      "research": 0
+    },
+    "maleMarks": {
+      "missing": 647,
+      "draft": 53,
+      "owner": 11,
+      "available": 64,
+      "research": 0
+    },
+    "male": {
+      "missing": 644,
+      "draft": 56,
+      "owner": 11,
+      "available": 67,
+      "research": 0
+    },
+    "femaleDescription": {
+      "missing": 701,
+      "draft": 10,
+      "available": 10,
+      "owner": 0,
+      "research": 0
+    },
+    "femaleMarks": {
+      "missing": 679,
+      "draft": 21,
+      "owner": 10,
+      "research": 1,
+      "available": 32
+    },
+    "female": {
+      "missing": 675,
+      "draft": 25,
+      "owner": 10,
+      "research": 1,
+      "available": 36
+    },
+    "juvenileDescription": {
+      "missing": 703,
+      "draft": 8,
+      "available": 8,
+      "owner": 0,
+      "research": 0
+    },
+    "juvenileMarks": {
+      "missing": 691,
+      "owner": 20,
+      "available": 20,
+      "draft": 0,
+      "research": 0
+    },
+    "juvenile": {
+      "missing": 688,
+      "draft": 3,
+      "owner": 20,
+      "available": 23,
+      "research": 0
+    },
+    "families.en": {
+      "available": 93,
+      "missing": 0
+    },
+    "families.km": {
+      "available": 0,
+      "missing": 93
+    },
+    "genera.en": {
+      "available": 0,
+      "missing": 352
+    },
+    "genera.km": {
+      "available": 0,
+      "missing": 352
+    }
+  },
+  "sourceReviewStatus": {
+    "unverified_editorial_draft": 644,
+    "prior_research_preserved": 45,
+    "limited_reference_consultation": 22
+  },
+  "diagnosticReviewStatus": {
+    "draft_pending_biological_review": 695,
+    "existing_research_approved_preserved": 16
+  },
+  "frozenRepresentations": {
+    "published": 674,
+    "generated_canonical": 36,
+    "VERIFIED_SYNONYM": 1
+  },
+  "fieldDifferences": 15,
+  "sharedDiagnostics": 6
+}

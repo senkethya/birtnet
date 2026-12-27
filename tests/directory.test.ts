@@ -15,7 +15,8 @@ describe('directory catalogue', () => {
   test('uses the complete catalogue independently of AI eligibility', () => {
     expect(birds).toHaveLength(711)
     expect(birds.every(bird => !bird.iucn)).toBe(true)
-    expect(birds.filter(bird => bird.khmerName)).toHaveLength(633)
+    expect(birds.filter(bird => bird.khmerName)).toHaveLength(634)
+    expect(search('ជើងទៀនចំពុះង')).toEqual(['Pied Avocet'])
     expect(birds.filter(bird => bird.khmerAlternatives?.length)).toHaveLength(36)
     expect(findBirds(birds, { ...initialFilters, occurrence: 'RECORDED' })).toHaveLength(658)
     expect(findBirds(birds, { ...initialFilters, occurrence: 'POTENTIAL' })).toHaveLength(53)

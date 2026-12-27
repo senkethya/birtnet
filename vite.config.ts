@@ -1,3 +1,4 @@
+import { editorialPlugin } from './scripts/data/editorial.ts'
 import { p9Cache } from './scripts/data/p9.ts'
 import { researchTree } from './scripts/data/researchTree.ts'
 import { promptLab } from './scripts/data/promptLab.ts'
@@ -13,7 +14,7 @@ const headers = {
 }
 
 export default defineConfig({
-  plugins: [react(), directoryPlugin(), offlinePlugin(), {
+  plugins: [react(), editorialPlugin(), directoryPlugin(), offlinePlugin(), {
     name: 'birdnet-local-research',
     apply: 'serve',
     configureServer(server) {
@@ -61,7 +62,7 @@ export default defineConfig({
     fs: {
       // An explicit list replaces Vite's defaults. Retain its secret-file exclusions.
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
-        '**/.git/**', '**/private/**'],
+        '**/.git/**', '**/private/**', '**/species-knowledge/**', '**/*knowledge-review*/**', '**/*.zip'],
     },
   },
   preview: { headers },

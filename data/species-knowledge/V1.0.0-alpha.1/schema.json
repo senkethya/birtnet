@@ -1,0 +1,1301 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BirdNet Species Knowledge V1.0.0-alpha.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "schemaVersion",
+    "taxonomy",
+    "references",
+    "species"
+  ],
+  "properties": {
+    "version": {
+      "const": "V1.0.0-alpha.1"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "taxonomy": {
+      "$ref": "#/definitions/taxonomy"
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "C-V09.1",
+        "draft"
+      ],
+      "properties": {
+        "C-V09.1": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "draft": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "species": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/species"
+      },
+      "minItems": 711,
+      "maxItems": 711
+    }
+  },
+  "definitions": {
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomyVersion",
+        "datasetVersion",
+        "class",
+        "kingdom",
+        "phylum",
+        "orders",
+        "families",
+        "genera"
+      ],
+      "properties": {
+        "taxonomyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datasetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kingdom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phylum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scientificName"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "scientificName": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 25,
+          "maxItems": 25
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scientificName",
+              "orderId",
+              "commonNames"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "scientificName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "orderId": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "commonNames": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "en"
+                    ],
+                    "properties": {
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "km": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 93,
+          "maxItems": 93
+        },
+        "genera": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scientificName",
+              "familyId",
+              "commonNames"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "scientificName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "familyId": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "commonNames": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "en"
+                    ],
+                    "properties": {
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "km": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 352,
+          "maxItems": 352
+        }
+      }
+    },
+    "km": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "languageCode",
+        "name",
+        "preferred",
+        "reviewStatus",
+        "sourceId",
+        "section",
+        "page",
+        "number",
+        "sourceScientificName"
+      ],
+      "properties": {
+        "languageCode": {
+          "const": "km"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preferred": {
+          "type": "boolean"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceScientificName": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "fieldMarks",
+        "source",
+        "fieldMarkReview"
+      ],
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fieldMarks": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "owner",
+            "AI-A06.1",
+            "C-V08",
+            null
+          ]
+        },
+        "fieldMarkReview": {
+          "enum": [
+            "owner",
+            "research",
+            "draft",
+            null
+          ]
+        }
+      }
+    },
+    "human": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "khmer",
+        "description",
+        "descriptionStatus",
+        "identificationTips",
+        "identificationTipsStatus",
+        "identificationDifficulty",
+        "identificationCaution",
+        "additionalIdentificationNote",
+        "plumageScopeNote",
+        "seasonalNote",
+        "comparisonCandidates",
+        "sourceRefs",
+        "foundationRefs",
+        "habitat",
+        "behaviour",
+        "voice",
+        "similarSpecies",
+        "plumageVariants",
+        "identificationLimitations",
+        "seasonalPlumage",
+        "source",
+        "fullSpeciesAccount"
+      ],
+      "properties": {
+        "language": {
+          "const": "en"
+        },
+        "khmer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "descriptionStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identificationTips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check",
+              "whatToLookFor",
+              "appliesTo",
+              "sourceRefs"
+            ],
+            "properties": {
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "whatToLookFor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "appliesTo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "region": {
+                "type": "string",
+                "minLength": 1
+              },
+              "whyItMatters": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "identificationTipsStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identificationDifficulty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identificationCaution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "additionalIdentificationNote": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plumageScopeNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seasonalNote": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparisonCandidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "speciesId",
+              "englishName",
+              "basis"
+            ],
+            "properties": {
+              "speciesId": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uuid"
+              },
+              "englishName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "historicalConfusionCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "foundationRefs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "habitat": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "behaviour": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "similarSpecies": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "speciesId",
+                  "comparison",
+                  "sourceRefs"
+                ],
+                "properties": {
+                  "speciesId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "uuid"
+                  },
+                  "comparison": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 0
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plumageVariants": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identificationLimitations": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seasonalPlumage": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "draft",
+            "C-V09.1"
+          ]
+        },
+        "fullSpeciesAccount": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "birdType",
+        "characteristics",
+        "status",
+        "source",
+        "allowAutomaticOverride",
+        "sourceRefsForReviewNote",
+        "promptScope",
+        "photoIdentifiability"
+      ],
+      "properties": {
+        "birdType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "characteristics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "status": {
+          "enum": [
+            "existing_research_approved_preserved",
+            "draft_pending_biological_review"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowAutomaticOverride": {
+          "const": false
+        },
+        "sourceRefsForReviewNote": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "promptScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "photoIdentifiability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sharedExactDiagnosticSpeciesIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "requiresDisambiguation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewStatus",
+        "variants",
+        "identificationTipDraft",
+        "sourceUrls",
+        "diagnosticProbePolicy",
+        "allowAutomaticOverride"
+      ],
+      "properties": {
+        "reviewStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scope",
+              "text"
+            ],
+            "properties": {
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "identificationTipDraft": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "diagnosticProbePolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowAutomaticOverride": {
+          "const": false
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "tokens",
+        "vectorSha256"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 77
+        },
+        "vectorSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "prompts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeReconstruction",
+        "registration",
+        "overrides"
+      ],
+      "properties": {
+        "nativeReconstruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registration": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "review",
+                "source",
+                "row",
+                "sha256"
+              ],
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "overrides": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5",
+                "P6",
+                "P7",
+                "P8",
+                "P9"
+              ],
+              "properties": {
+                "P1": {
+                  "$ref": "#/definitions/position"
+                },
+                "P2": {
+                  "$ref": "#/definitions/position"
+                },
+                "P3": {
+                  "$ref": "#/definitions/position"
+                },
+                "P4": {
+                  "$ref": "#/definitions/position"
+                },
+                "P5": {
+                  "$ref": "#/definitions/position"
+                },
+                "P6": {
+                  "$ref": "#/definitions/position"
+                },
+                "P7": {
+                  "$ref": "#/definitions/position"
+                },
+                "P8": {
+                  "$ref": "#/definitions/position"
+                },
+                "P9": {
+                  "$ref": "#/definitions/position"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnosticProfile",
+        "probe",
+        "prompts",
+        "frozenVector",
+        "reviewNotes",
+        "candidateAdditions",
+        "ownerExperimentPrompts"
+      ],
+      "properties": {
+        "diagnosticProfile": {
+          "$ref": "#/definitions/diagnostic"
+        },
+        "probe": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/probe"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompts": {
+          "$ref": "#/definitions/prompts"
+        },
+        "frozenVector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index",
+            "source",
+            "policy",
+            "offset",
+            "sha256"
+          ],
+          "properties": {
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "enum": [
+                "published",
+                "VERIFIED_SYNONYM",
+                "generated_canonical"
+              ]
+            },
+            "policy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "reviewNotes": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidateAdditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownerExperimentPrompts": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "species": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scientificName",
+        "englishName",
+        "genusId",
+        "taxonomyStatus",
+        "occurrenceStatus",
+        "ebirdCode",
+        "khmerNames",
+        "human",
+        "appearance",
+        "ai",
+        "review",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uuid"
+        },
+        "scientificName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "englishName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genusId": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uuid"
+        },
+        "taxonomyStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrenceStatus": {
+          "enum": [
+            "RECORDED",
+            "POTENTIAL"
+          ]
+        },
+        "ebirdCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "khmerNames": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/km"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "human": {
+          "$ref": "#/definitions/human"
+        },
+        "appearance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "general",
+            "male",
+            "female",
+            "juvenile"
+          ],
+          "properties": {
+            "general": {
+              "$ref": "#/definitions/role"
+            },
+            "male": {
+              "$ref": "#/definitions/role"
+            },
+            "female": {
+              "$ref": "#/definitions/role"
+            },
+            "juvenile": {
+              "$ref": "#/definitions/role"
+            }
+          }
+        },
+        "ai": {
+          "$ref": "#/definitions/ai"
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existingKnowledgeReview",
+            "sourceReviewStatus",
+            "publicationApproved"
+          ],
+          "properties": {
+            "existingKnowledgeReview": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "taxonomy",
+                "knowledge",
+                "C-V08",
+                "C-V10.0",
+                "diagnostics"
+              ],
+              "properties": {
+                "taxonomy": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "knowledge": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "ownerReviewed",
+                    "publishApproved"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ownerReviewed": {
+                      "const": false
+                    },
+                    "publishApproved": {
+                      "const": false
+                    }
+                  }
+                },
+                "C-V08": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "C-V10.0": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "diagnostics": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "sourceReviewStatus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publicationApproved": {
+              "const": false
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ownerSources",
+            "researchSources",
+            "previousResearchSourceUrls",
+            "researchKeys",
+            "promptHistoryKeys"
+          ],
+          "properties": {
+            "ownerSources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "researchSources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousResearchSourceUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "researchKeys": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "promptHistoryKeys": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

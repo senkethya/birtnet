@@ -1,7 +1,7 @@
 import { calibration, type Reliability } from '../modules/identification/reliability'
 import type { Hit } from '../modules/identification/treeResearch'
 
-const km = { Low: 'ទាប', Moderate: 'មធ្យម', Good: 'ល្អ', High: 'ខ្ពស់' }
+export const km = { Low: 'ទាប', Moderate: 'មធ្យម', Good: 'ល្អ', High: 'ខ្ពស់' }
 
 export function Confidence({ value, en, fullCatalogue }: { value: Reliability, en: boolean, fullCatalogue?: boolean }) {
   const { classification, estimatedConfidence, calibrationApplicable, winningGap } = value

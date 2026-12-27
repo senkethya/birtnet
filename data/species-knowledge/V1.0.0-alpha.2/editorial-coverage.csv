@@ -1,0 +1,712 @@
+﻿speciesId,englishName,scientificName,accountStatus,appearanceMarks,habitat,behaviour,voice,similarSpecies,khmerName,publishApproved
+166d013c-b452-4851-95b2-016b6349d771,Lesser Whistling-Duck,Dendrocygna javanica,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+a5469cc5-443a-46d6-897f-7a5ef9a89819,Cotton Pygmy-Goose,Nettapus coromandelianus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+04566e77-3346-46b9-bc65-7f636083ae1a,Knob-billed Duck,Sarkidiornis melanotos,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+2385241f-aa48-409f-ad2c-8be6c62eb64b,White-winged Duck,Asarcornis scutulata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c66c0dc1-9e5d-4034-9cbd-4a8e163c6182,Ferruginous Duck,Aythya nyroca,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+b2ce53f5-85bb-4a36-aa0e-543af11b2827,Tufted Duck,Aythya fuligula,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b4f83e07-96d8-44e2-86ac-abcece6c3ea2,Greater Scaup,Aythya marila,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+1fc2c47c-0b10-4030-b98f-6ea21e18af7d,Garganey,Spatula querquedula,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+d466757b-cf12-4258-a99d-ee78f1e24149,Northern Shoveler,Spatula clypeata,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+9a8e92cc-439e-4403-8925-5cde0b33e41a,Eurasian Wigeon,Mareca penelope,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+31ef2797-adc1-45e0-9f47-f80a0b3ceb2c,Indian Spot-billed Duck,Anas poecilorhyncha,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+7cdcb191-f603-4fa7-9fe6-0102018b07bc,Northern Pintail,Anas acuta,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a56cfcc8-7d51-4cc8-a786-5ed3a55c3e54,Green-winged Teal,Anas crecca,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+ac1400cf-25b3-4819-b5cd-4a40efafc1fc,Rufous-throated Partridge,Arborophila rufogularis,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+e8c13617-73fb-4037-a3e5-d926abb5a400,Chestnut-headed Partridge,Arborophila cambodiana,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+01a054a7-c576-42a8-8e95-70c894513b1d,Bar-backed Partridge,Arborophila brunneopectus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+285e31ed-e011-496f-9758-715fd800f17b,Orange-necked Partridge,Arborophila davidi,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+53d8006c-5d3f-4984-848a-ff6289a5b1d4,Silver Pheasant,Lophura nycthemera,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+31a353a1-abf3-471c-b119-ac940ed27693,Siamese Fireback,Lophura diardi,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+13b3bd28-0600-45b6-b4a2-1b60da89fa55,Green Peafowl,Pavo muticus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a4987029-4ea5-473e-be34-38bf48c8230f,Scaly-breasted Partridge,Tropicoperdix chloropus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+94a13e8d-243c-4a95-93c1-f5b17b002942,Germain's Peacock-Pheasant,Polyplectron germaini,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+72938330-0b30-464c-ab6a-52780dffc63f,Gray Peacock-Pheasant,Polyplectron bicalcaratum,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0302c0e0-879f-4dd3-8182-2b906ac054cd,Red Junglefowl,Gallus gallus,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+4c472639-6792-4d87-ba8e-7c423d539f91,Chinese Francolin,Francolinus pintadeanus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+55a586d9-5da5-49d5-a6cf-ccfeb2ed0a18,Blue-breasted Quail,Synoicus chinensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+d0a9829a-1a51-495c-852d-d9202f444ba9,Japanese Quail,Coturnix japonica,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+f2186acd-d53b-47b0-8976-374b2a716c4c,Rain Quail,Coturnix coromandelica,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f34fba07-b033-432c-9548-39d2d5bcbebe,Greater Flamingo,Phoenicopterus roseus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2fd5dd02-d6b9-46a5-9ab1-a95300aee949,Little Grebe,Tachybaptus ruficollis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+92212c84-ac69-4460-bd63-4941ef1a216f,Bengal Florican,Houbaropsis bengalensis,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+837d2d72-82d9-46a6-af79-7c63b11abec8,Coral-billed Ground-Cuckoo,Carpococcyx renauldi,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+bfd1c104-7ddf-4972-a830-daaaae303a79,Greater Coucal,Centropus sinensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+bce255ba-bf45-434a-86fb-8b516392f4a1,Lesser Coucal,Centropus bengalensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+3d652c06-caee-459b-bca7-89804c5d01ed,Green-billed Malkoha,Phaenicophaeus tristis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+0702f4cf-e973-4e80-87c4-36b505cf9396,Chestnut-winged Cuckoo,Clamator coromandus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+9b67bb62-1808-41ce-8da8-7e133112ccdf,Pied Cuckoo,Clamator jacobinus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a8b977ba-f034-4fb5-92f2-f8a0f6216dbc,Asian Koel,Eudynamys scolopaceus,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+b9f310f1-dfb5-40db-9e28-8c0249d4aace,Asian Emerald Cuckoo,Chrysococcyx maculatus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+022930af-02fb-475a-b604-5d10f58cb844,Violet Cuckoo,Chrysococcyx xanthorhynchus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f69a5379-9d9d-4787-9175-2e8df9111056,Little Bronze-Cuckoo,Chalcites minutillus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+47b2dbfb-f97d-4b48-8432-7110ca3522e2,Banded Bay Cuckoo,Cacomantis sonneratii,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1cffeb59-c4a1-482b-adc6-29eed8af8fc7,Plaintive Cuckoo,Cacomantis merulinus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+c1b423f1-d9e3-4c87-a0f7-033e0977c9e9,Square-tailed Drongo-Cuckoo,Surniculus lugubris,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+113c1246-aea2-4355-bab1-cd5be736f140,Moustached Hawk-Cuckoo,Hierococcyx vagans,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+e2daa305-76be-49a5-a37a-9e21a2229336,Large Hawk-Cuckoo,Hierococcyx sparverioides,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4168f4c1-57b7-41f7-9819-feb8f8c03d86,Hodgson's Hawk-Cuckoo,Hierococcyx nisicolor,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+6c4abdd5-6f3d-4ce4-ab91-231b942fc00c,Lesser Cuckoo,Cuculus poliocephalus,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+f7e6354e-0b20-430f-a2c7-745a88b4c81b,Indian Cuckoo,Cuculus micropterus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+59fa1aa9-e2be-482c-93d2-d79a2687d437,Himalayan Cuckoo,Cuculus saturatus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+9faebbcb-bbcd-4d13-970e-1b7c015ae70b,Common Cuckoo,Cuculus canorus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+cfb40fb2-cab4-4e7d-8919-ba37fde5486c,Barred Cuckoo-Dove,Macropygia unchall,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7a2d9093-b871-4c2c-aec3-d80dd608030f,Spotted Dove,Spilopelia chinensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f7b744d7-267a-406c-b0ab-331e88373e1a,Red Collared-Dove,Streptopelia tranquebarica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+04d379d5-af2e-49f2-817c-d71b033f7693,Oriental Turtle-Dove,Streptopelia orientalis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+aac3f1a8-1931-4391-b84e-4af170f9352b,Pale-capped Pigeon,Columba punicea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+559ca747-bf72-4021-b98f-471b47ecd4b3,Rock Pigeon,Columba livia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ff173ef6-cf34-4fe5-8126-7b7478a0b2ed,Asian Emerald Dove,Chalcophaps indica,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+eba5d149-7018-4e9c-a72d-104393f80c7d,Pink-necked Green-Pigeon,Treron vernans,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1ade7206-9fb0-430e-a5d4-bfa81ea99b94,Orange-breasted Green-Pigeon,Treron bicinctus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+31f3e07e-b90a-4f1e-be04-778cc372529a,Ashy-headed Green-Pigeon,Treron phayrei,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+662fc97e-5baf-4086-8431-9555af5670bc,Thick-billed Green-Pigeon,Treron curvirostra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ad5bd93c-e830-47e4-84da-9933212ad66a,Yellow-footed Green-Pigeon,Treron phoenicopterus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+9116b6c5-83d3-4220-af3a-4a581bed41f4,Yellow-vented Green-Pigeon,Treron seimundi,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+4c79d622-1d33-4a41-aec3-66afd4a6305c,Pin-tailed Green-Pigeon,Treron apicauda,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+e14d20a1-ab28-4999-9d81-c38d0893909d,Wedge-tailed Green-Pigeon,Treron sphenurus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+cd9d420b-5a9b-4058-974b-1249a4809884,Zebra Dove,Geopelia striata,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+4734f16b-0d78-4d84-b363-494e173a1a3a,Nicobar Pigeon,Caloenas nicobarica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d421d3b9-4ef9-4dd2-87a4-619d65b88067,Green Imperial-Pigeon,Ducula aenea,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+0354caee-a991-4ca6-8382-bb65f82c5a65,Mountain Imperial-Pigeon,Ducula badia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ed7f48c8-0874-47cc-9505-c110a987e6f4,Pied Imperial-Pigeon,Ducula bicolor,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b889a46a-5e2e-4595-837e-7efe7788ec16,Sarus Crane,Antigone antigone,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+9837b7f5-1ed1-4d0d-9bca-39fd0ea85098,Demoiselle Crane,Grus virgo,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+fc9623f0-8d1b-40d5-90e6-6c693c25a4b5,Common Crane,Grus grus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+7a934472-d285-4b09-905b-68d980ae12e2,Masked Finfoot,Heliopais personatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+32ef91ae-5abc-40a1-b609-e88c318fffbf,Brown-cheeked Rail,Rallus indicus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+558f35c6-f0fa-41b4-8fb7-84bb9c293f1c,Slaty-breasted Rail,Lewinia striata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+14771b96-16b0-49b0-bf7c-21f2dac379ad,Eurasian Moorhen,Gallinula chloropus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+463e03fe-ed42-45f4-aa8b-1c70d6f0741b,Eurasian Coot,Fulica atra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+84367a13-b187-40b1-8e75-e38f9deaba8b,Gray-headed Swamphen,Porphyrio poliocephalus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+d41dc436-b6ce-4cee-b88e-e79975066487,White-browed Crake,Poliolimnas cinereus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+4bdead3d-90ec-4478-9027-1ea595e71b2e,Watercock,Gallicrex cinerea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+5f6ecbba-ab99-4833-bad0-4c068c5d2f66,White-breasted Waterhen,Amaurornis phoenicurus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0b7c5924-0d8d-4a9e-b315-c1a5080f6ef4,Red-legged Crake,Rallina fasciata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f0a44509-2b25-447f-a6f1-6ef444c47b11,Slaty-legged Crake,Rallina eurizonoides,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+53336d46-7e7a-403d-a4ed-30dea04ce8f7,Ruddy-breasted Crake,Zapornia fusca,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6c9f5bba-e8e2-4ef4-9171-264c2b65c8b4,Band-bellied Crake,Zapornia paykullii,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+e7d28416-9b8d-46c9-89c5-d6af95ad284d,Baillon's Crake,Zapornia pusilla,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+ee764676-f499-431b-b893-aaa2a502519b,Great Thick-knee,Esacus recurvirostris,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b18fb9b1-0be2-414c-9e51-bf1fd43605a8,Indian Thick-knee,Burhinus indicus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+61cbbf34-4e8c-4389-81f2-4b7600bf8f4b,Black-winged Stilt,Himantopus himantopus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+b83a0629-968b-4522-9bec-879ba531cf98,Pied Avocet,Recurvirostra avosetta,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d9e8e8d1-0a88-4b49-b2d8-1455b5d25fda,Black-bellied Plover,Pluvialis squatarola,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b5bbbaa5-75b7-4e11-9770-96a9f084ec8f,Pacific Golden-Plover,Pluvialis fulva,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b1d3d6bf-3cc5-4878-a82f-14b8d6558753,Long-billed Plover,Thinornis placidus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+71fd8c8e-b8c1-4b6b-8cbb-0232bbc3af3e,Little Ringed Plover,Thinornis dubius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1b1484d0-2326-4096-b8ce-f98c2ca34105,Northern Lapwing,Vanellus vanellus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+f4424414-f3d4-40c8-8a6b-4a4134fda67c,River Lapwing,Vanellus duvaucelii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d9a5b36f-3485-4ff5-9bf1-4e924cf81368,Gray-headed Lapwing,Vanellus cinereus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+37e742b3-b97e-4fff-be59-8b811eb0f600,Red-wattled Lapwing,Vanellus indicus,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+6603a022-5a51-4701-b991-a268e472332f,Oriental Plover,Anarhynchus veredus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+cbc70023-7945-4f9e-bf0e-b1c0d594dfc5,Tibetan Sand-Plover,Anarhynchus atrifrons,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+2d59d92d-15c1-40d9-a4ca-7c306b24079d,Siberian Sand-Plover,Anarhynchus mongolus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c0d85705-27d6-41eb-a686-458856f7fa9f,Greater Sand-Plover,Anarhynchus leschenaultii,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+39eee26e-7dec-44f9-babf-a46f3d6926e8,Malaysian Plover,Anarhynchus peronii,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+8b00e1f5-892f-41b6-8c71-1e76868f9ab3,White-faced Plover,Anarhynchus dealbatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b219a967-3f12-4ece-a2fa-66e520b90631,Kentish Plover,Anarhynchus alexandrinus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+562e2bbe-55ca-4059-b467-72f95691ca11,Greater Painted-Snipe,Rostratula benghalensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+149b5cb2-8d25-4dca-98c6-27f5133730cd,Pheasant-tailed Jacana,Hydrophasianus chirurgus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+9aa9a79f-d2d1-4613-a6fa-bd9635130d5a,Bronze-winged Jacana,Metopidius indicus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+63604634-8c46-4054-9a75-902f579f4984,Eurasian Whimbrel,Numenius phaeopus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0f3ef163-3c10-46d7-b3f9-9ce6a03d765f,Far Eastern Curlew,Numenius madagascariensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+81d61408-4166-47d9-a041-1f1d12fc7d3a,Eurasian Curlew,Numenius arquata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+94f698fe-cb0b-455d-a6c4-7ba0fdbbfd7b,Bar-tailed Godwit,Limosa lapponica,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b6b2d39d-9cec-4183-9c9a-27fe9708c550,Black-tailed Godwit,Limosa limosa,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+478ea388-2300-4d89-8d83-6f8c5ba02e71,Asian Dowitcher,Limnodromus semipalmatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0822931d-f26d-47e0-887d-b99fd344d4da,Long-billed Dowitcher,Limnodromus scolopaceus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+250cd8bc-cdf0-43e6-821c-4b6f296b7164,Jack Snipe,Lymnocryptes minimus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+063610bd-2c40-4b2e-988b-e00e7e75a8a0,Eurasian Woodcock,Scolopax rusticola,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bc970b6f-4954-4424-9b9a-1d383b2e8ec8,Wood Snipe,Gallinago nemoricola,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+cc5acb42-4547-49eb-994e-40e53ab64894,Swinhoe's Snipe,Gallinago megala,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+d6d868ba-ce30-4976-876b-32eba3f1d3fc,Pin-tailed Snipe,Gallinago stenura,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c878aaef-cfd7-4d1d-a68b-bb6645bd1a18,Common Snipe,Gallinago gallinago,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bc79a389-615a-43e4-8543-0c242b9f8c5e,Terek Sandpiper,Xenus cinereus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c0a65800-13f3-44a8-856f-dec6423616f4,Common Sandpiper,Actitis hypoleucos,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+37fc08b3-60af-45b7-b62b-8bb54d29d51b,Red-necked Phalarope,Phalaropus lobatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6165d9ba-2a05-4b61-b93f-006b94630345,Green Sandpiper,Tringa ochropus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+81097bf9-a0bd-4e1f-b648-c8ca1d845792,Gray-tailed Tattler,Tringa brevipes,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+59cc596e-a313-4ece-809c-3b8efe3249d0,Marsh Sandpiper,Tringa stagnatilis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f99973a1-adf8-4f16-88f3-504b5eee2676,Wood Sandpiper,Tringa glareola,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+fc8e8028-983d-404a-9762-9606a2c22ca7,Common Redshank,Tringa totanus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c344c790-4527-48da-acf0-4cbbcd20ae57,Nordmann's Greenshank,Tringa guttifer,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b005812c-4cd9-4d1f-b7d2-d2328197f4c8,Spotted Redshank,Tringa erythropus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+af7c03c6-9011-4489-95be-42a6ecda88e9,Common Greenshank,Tringa nebularia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0a804f85-7878-458f-884d-903f8876f587,Ruddy Turnstone,Arenaria interpres,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+48e743a5-fe9f-46ab-a351-93a98d6deec8,Red Knot,Calidris canutus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6d8028f4-7807-4801-b933-cfaa16a925af,Great Knot,Calidris tenuirostris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+dcf15b23-3fc1-4e91-83fa-3aa25f8db8dc,Ruff,Calidris pugnax,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0a647f7f-1ad8-4637-8ba6-f19d2fc81f6f,Sharp-tailed Sandpiper,Calidris acuminata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ed865291-f145-4e96-b8a6-defd45c1e06b,Broad-billed Sandpiper,Calidris falcinellus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+f89907d7-3e40-4a78-a4a2-026d71f8f796,Curlew Sandpiper,Calidris ferruginea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f4ef1768-8671-4025-8632-dfcaf5dbef11,Spoon-billed Sandpiper,Calidris pygmaea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c455fb3e-03b9-4f53-b1a6-724378eecc95,Red-necked Stint,Calidris ruficollis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+659f4792-a6da-4669-a54d-9bc2b220027a,Temminck's Stint,Calidris temminckii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6f94313f-b28a-4663-9a1d-3f341d92a74b,Long-toed Stint,Calidris subminuta,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+230ce6ff-6f2c-4d92-af41-2556625ac261,Sanderling,Calidris alba,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bf651115-dbe1-454b-bdf2-6ac24f24df17,Dunlin,Calidris alpina,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9f8eac13-24ea-44d6-bab2-18505b1ed85c,Little Stint,Calidris minuta,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b6f0ab14-25a4-42ea-bae2-bb983ff4786e,Yellow-legged Buttonquail,Turnix tanki,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+ee8369e7-9c23-4feb-bb9f-6db6a163b369,Barred Buttonquail,Turnix suscitator,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+5d9b79c7-bddb-419b-aad2-0d9855015402,Small Buttonquail,Turnix sylvaticus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+2929ddbc-cdf6-409f-9348-2ad7a8503f15,Small Pratincole,Glareola lactea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+35f32cd9-7723-4936-a7d5-391a0ca38c0f,Oriental Pratincole,Glareola maldivarum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+aa220afe-e492-4d97-b6d4-a0d968e2a1ab,Parasitic Jaeger,Stercorarius parasiticus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+64e32efa-ec48-40ac-8ef1-bb362cbc0c4c,Long-tailed Jaeger,Stercorarius longicaudus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+636817ff-a618-4354-bf83-82aa425659da,Pomarine Jaeger,Stercorarius pomarinus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+aad4e537-1e04-41c0-ae79-c8129868fe02,Indian Skimmer,Rynchops albicollis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f722eb6c-7f4f-4cff-9aa7-0dac85dac645,Brown Noddy,Anous stolidus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3e50d0ce-84b7-484e-9791-112ae784c10c,Aleutian Tern,Onychoprion aleuticus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0eeb6cae-8f0f-4979-b0a0-60581aaeb21d,Bridled Tern,Onychoprion anaethetus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+5248e45f-089d-45db-a587-e59b01322116,Little Tern,Sternula albifrons,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+55a9a40a-3a88-42a8-be96-68afff149474,Caspian Tern,Hydroprogne caspia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+737878a2-78c2-4db4-bf68-38b2a2740d86,Gull-billed Tern,Gelochelidon nilotica,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+357536c3-25c1-41f5-8f51-eff04801356d,Whiskered Tern,Chlidonias hybrida,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+6cf0642d-d48e-4edf-9b1c-e9fa6b5c1d0b,White-winged Tern,Chlidonias leucopterus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+80f5d59d-2674-41d0-addb-c6ae9e15517f,Greater Crested Tern,Thalasseus bergii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b18d4fd5-2565-447e-9768-15cc4b825163,Lesser Crested Tern,Thalasseus bengalensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+e6caae9d-7686-42b0-bef7-e7aa44fec2e1,River Tern,Sterna aurantia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a16a5dba-5ce7-4a64-ab00-3ed3e65cb15e,Common Tern,Sterna hirundo,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+376f5b7d-6ab4-4a70-805f-230c821fb7ca,Black-naped Tern,Sterna sumatrana,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+49ec50c5-cc32-4344-8ce8-82b5164a8a33,Roseate Tern,Sterna dougallii,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+59d28f66-6258-4c4e-a3dd-9c1a880fdd07,Black-bellied Tern,Sterna acuticauda,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+66fcf095-62a8-4665-ab82-db6c73c24fe1,Slender-billed Gull,Chroicocephalus genei,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6cb75af5-7288-478b-8dad-d84df05d4384,Black-headed Gull,Chroicocephalus ridibundus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6b29c6ea-ee2a-454c-bf2d-1f1a0393a523,Brown-headed Gull,Chroicocephalus brunnicephalus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c71bcfa8-0700-435a-91b3-65a71f4a576d,Pallas's Gull,Ichthyaetus ichthyaetus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+f2b78975-39f7-49d7-895e-4f64b1d08cfe,Black-tailed Gull,Larus crassirostris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c77c6a90-b8f3-4ac6-9d1b-d479b84a821b,Lesser Black-backed Gull,Larus fuscus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+e85f3dc6-1b1c-4723-905c-5a484270f5d5,Bulwer's Petrel,Bulweria bulwerii,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+b5d426cd-fe84-4266-8f4e-2f2482c6043e,Asian Openbill,Anastomus oscitans,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+a8dbc45c-2b4c-49dc-b2e6-e8d3d46d7969,Greater Adjutant,Leptoptilos dubius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3567d369-89f5-4ec7-912e-510917aea216,Lesser Adjutant,Leptoptilos javanicus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b43e5536-9706-4f92-83da-75f953b80d9d,Milky Stork,Mycteria cinerea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7b7c1717-e288-46d6-9181-895592d5437f,Painted Stork,Mycteria leucocephala,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ef18f5a8-5f32-4a3c-ad11-fafc7a5764fd,Black-necked Stork,Ephippiorhynchus asiaticus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a4946bc4-cc67-4f65-a821-29a8006a4cd3,Black Stork,Ciconia nigra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+77d721aa-3369-4742-82c8-b0e03e4a8e28,Asian Woolly-necked Stork,Ciconia episcopus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a70fe940-3012-40ae-b65a-7221e533264c,Lesser Frigatebird,Fregata ariel,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+36e7aa73-eba1-4de1-b2e9-97c1b970e109,Christmas Island Frigatebird,Fregata andrewsi,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+cf05609f-9ddc-4fdd-81bf-6852a69fb470,Red-footed Booby,Sula sula,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e6991173-c759-4d9e-b438-706f66f664bd,Brown Booby,Sula leucogaster,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+03d11314-65b5-4789-acb4-459f2fa11a83,Oriental Darter,Anhinga melanogaster,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3881ca15-4c8f-468e-bbe8-3b39fdb6cc66,Little Cormorant,Microcarbo niger,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+3c315c36-6c40-43d8-8c4d-42d2b14ece12,Great Cormorant,Phalacrocorax carbo,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+0f1be92e-13f2-4a2b-a770-b789a374728b,Indian Cormorant,Phalacrocorax fuscicollis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+986eb1e5-deae-4733-bee5-1a791af853d5,Glossy Ibis,Plegadis falcinellus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f224521b-40ad-4d94-b3d8-926560a1dad6,White-shouldered Ibis,Pseudibis davisoni,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+d7c180b8-5978-4f23-8843-be07f889eec7,Giant Ibis,Pseudibis gigantea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+5fc98d18-45c9-4897-b7a8-4894b62f4006,Eurasian Spoonbill,Platalea leucorodia,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+78607642-9e34-448d-b3c5-709d6a38761c,Black-faced Spoonbill,Platalea minor,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+9ffd3202-0814-46d6-87d4-51920ccf6e63,Black-headed Ibis,Threskiornis melanocephalus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a1522fbc-1e13-4218-9b50-624e9f7a3610,Great White Pelican,Pelecanus onocrotalus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+ac91a70d-df19-48bb-b457-e2c974214cf5,Spot-billed Pelican,Pelecanus philippensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e693af11-f504-4cb1-9bb0-89143e2a47b0,Eurasian Bittern,Botaurus stellaris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+33368e81-0caa-45df-97ca-fe41d3021916,Black Bittern,Botaurus flavicollis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+7f985c5a-229b-4719-9b92-8a1387caa3b5,Cinnamon Bittern,Botaurus cinnamomeus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f9498d9a-b2dd-4088-bf35-51f95c611100,Schrenck's Bittern,Botaurus eurhythmus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+235f63a8-8dbc-4354-85dd-df6bcd2d370f,Yellow Bittern,Botaurus sinensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0c772912-76f9-4a48-a549-120bc8917035,Malayan Night Heron,Gorsachius melanolophus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+4271718c-a77a-4c5e-8063-fc3e75fd8f68,White-eared Night Heron,Oroanassa magnifica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d307b425-823a-4f62-87f3-2a26e616772f,Chinese Egret,Egretta eulophotes,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+342fe9c4-2622-4cde-afb8-c2e1cd812b73,Pacific Reef-Heron,Egretta sacra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6c7de5b6-6cec-4936-9c93-bcdb1ba7de82,Little Egret,Egretta garzetta,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+10fe378e-29d9-423f-8e08-c03ecff9a36f,Black-crowned Night Heron,Nycticorax nycticorax,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+00d6d6ac-9904-42d9-b6a2-5973b437735a,Little Heron,Butorides atricapilla,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+ebd6c4ef-bb78-4c85-90f2-00d9ac0b8e8c,Chinese Pond-Heron,Ardeola bacchus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+891dec98-10aa-4b9a-aa3b-2a2d6459410a,Javan Pond-Heron,Ardeola speciosa,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+e2eeb27c-96ea-4b0a-8cc3-a2212dacc929,Great Egret,Ardea alba,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9a9ffbb4-f7bd-4061-b316-05d6d8b3fbd3,Medium Egret,Ardea intermedia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+0f09a772-2cbd-42e3-a6f3-821460390896,Eastern Cattle-Egret,Ardea coromanda,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+791c1a2a-2fd2-4fb4-9a85-655e3482d565,Great-billed Heron,Ardea sumatrana,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+d9db172a-34f1-40ed-ac20-7a46b1ac0a76,Purple Heron,Ardea purpurea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+8b4ecf8d-b260-4fd5-a092-83988db06ea5,Gray Heron,Ardea cinerea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+902adfbd-6f50-4734-b42b-1042cfc69a6b,Great Eared-Nightjar,Lyncornis macrotis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+092d33de-691f-4b84-bfdc-1ff8d10f01bd,Gray Nightjar,Caprimulgus jotaka,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+aa7b0478-6dde-46a6-b32e-bb396cd90920,Large-tailed Nightjar,Caprimulgus macrurus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+445fcd3f-590d-4d1a-a0fb-b4c8397d74b2,Indian Nightjar,Caprimulgus asiaticus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+395ad611-4d86-4d8b-baab-1913aa930001,Savanna Nightjar,Caprimulgus affinis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+6992a8b8-c95e-4bbc-84cf-f49bad14686a,Blyth's Frogmouth,Batrachostomus affinis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+4f98aa15-f7cf-4032-b786-c261c0d5714c,Crested Treeswift,Hemiprocne coronata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+61bac810-579d-413a-ace8-3ecb4550363f,White-throated Needletail,Hirundapus caudacutus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+551ee2fb-a23c-49e5-a55f-fd544897c2d7,Silver-backed Needletail,Hirundapus cochinchinensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+895849e7-4752-41aa-927c-71af8f34a719,Brown-backed Needletail,Hirundapus giganteus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+64a80a3f-6fbb-4146-a777-1fbf9319123e,Asian Palm Swift,Cypsiurus balasiensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c2d2816e-63fc-4630-94e7-877e03a324b9,Dark-rumped Swift,Apus acuticauda,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+ad013d52-dafa-47da-8fb0-2737528650b2,Pacific Swift,Apus pacificus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+526d5baa-cb7b-44a3-9d96-21f70885805b,Cook's Swift,Apus cooki,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+388609aa-c188-4ffe-b021-ae859c8c3d13,Little Swift,Apus affinis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+6eb5dfc9-2077-4a83-b792-556c053edd12,Himalayan Swiftlet,Aerodramus brevirostris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+2fc36aaf-3440-4ecf-b40f-6fba6b6a14fa,White-nest Swiftlet,Aerodramus fuciphagus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+5852bbfa-8333-4a7d-b69f-b3fa81a56b68,Oriental Bay-Owl,Phodilus badius,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+77737d94-6e2f-400b-b272-318d76654e37,Australasian Grass-Owl,Tyto longimembris,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+3d6cec22-6d8b-4869-a4c9-98e635eeb4d1,Eastern Barn Owl,Tyto javanica,compiled_existing_unverified_draft,4,False,False,False,False,False,False
+3f4ed27b-cdaa-43d7-9cc2-4e0497a235a8,Brown Boobook,Ninox scutulata,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+4220fb34-4a41-4b6f-a26d-c945efd5b324,Northern Boobook,Ninox japonica,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+da1b3912-04c2-4eca-978a-b710a5f60a71,Collared Owlet,Taenioptynx brodiei,compiled_existing_source_informed_draft,7,True,False,False,True,True,False
+bb892c55-fb94-4872-bfbb-94beb25d6231,Spotted Owlet,Athene brama,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+6841497d-66e5-4997-9b41-782e7cd121e9,Asian Barred Owlet,Glaucidium cuculoides,compiled_existing_source_informed_draft,5,True,True,False,True,True,False
+14c37418-38a6-4a9b-9fd1-18fc3c01955c,Mountain Scops-Owl,Otus spilocephalus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8082e1ee-e240-41b1-b22f-c9a06084f586,Collared Scops-Owl,Otus lettia,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+f46f1806-46ab-46ab-8e86-207f6537b16d,Oriental Scops-Owl,Otus sunia,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d6e65d92-c491-41d2-8d14-8604e89975a2,Short-eared Owl,Asio flammeus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3a4b6017-bc4d-4985-916e-98ffddb721e9,Buffy Fish-Owl,Ketupa ketupu,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+47ae0e3f-bcf8-4868-b9da-d9d98346977e,Brown Fish-Owl,Ketupa zeylonensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+12dc115e-fb89-49d4-ae91-0a54263771ef,Tawny Fish-Owl,Ketupa flavipes,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+352319b3-7462-4070-a903-43b6a9920fd2,Dusky Eagle-Owl,Ketupa coromanda,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+559e7bfb-7f6d-433d-91ac-ad8e9d6c82e7,Spot-bellied Eagle-Owl,Ketupa nipalensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+ade9c163-5652-4384-b204-833fa0dc7dbb,Spotted Wood-Owl,Strix seloputo,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+5d8cf335-ed15-42d3-bcf3-440872a1aee0,Brown Wood-Owl,Strix leptogrammica,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+50510e1a-8bfd-4648-93be-f6ee136dd6af,Osprey,Pandion haliaetus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0292a93d-6488-47f4-8d07-ac1cec1657e0,Black-winged Kite,Elanus caeruleus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+8369498a-1f54-48fa-89e0-0215ca30c2cb,Jerdon's Baza,Aviceda jerdoni,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+578ee3b0-54b6-40f0-b9ad-e3ce62903e0f,Black Baza,Aviceda leuphotes,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ae458e96-b831-4fee-80c1-265c8401daa1,Oriental Honey-buzzard,Pernis ptilorhynchus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3fdc87c1-84c3-4ce6-9f8c-4a9d914ac0e3,Red-headed Vulture,Sarcogyps calvus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+28c25462-a850-4f76-ae9c-7842c5966509,Cinereous Vulture,Aegypius monachus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f364eaa9-4368-418b-8d67-2bf964caa02f,White-rumped Vulture,Gyps bengalensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1fe6b099-6844-4341-bcf8-a497f0bc6ed3,Himalayan Griffon,Gyps himalayensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9c66729d-b9f0-436e-b083-7308f25df5f2,Slender-billed Vulture,Gyps tenuirostris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1316f108-d732-4334-a535-58507eeda167,Crested Serpent-Eagle,Spilornis cheela,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+da3babd5-988b-4307-adde-5f595bfb52d5,Short-toed Snake-Eagle,Circaetus gallicus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a1c72237-36da-4289-84b3-cfa28becb37c,Mountain Hawk-Eagle,Nisaetus nipalensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+658da6b5-9316-405c-a6db-e572add14844,Changeable Hawk-Eagle,Nisaetus cirrhatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+786bd02c-10d7-4d2a-bbd4-9bfcfd0ce8fb,Rufous-bellied Eagle,Lophotriorchis kienerii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+593a8593-25e4-45b0-9a0b-9059b59d5a2b,Black Eagle,Ictinaetus malaiensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+69046f01-9533-4276-a55c-bdb1caa1319b,Indian Spotted Eagle,Clanga hastata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+68ec2d58-a59d-4a15-ae63-90290f30daf0,Greater Spotted Eagle,Clanga clanga,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+fc84ada4-5786-4dfa-9778-06346f630645,Booted Eagle,Hieraaetus pennatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3b4c38f1-6140-41f4-bc61-559496975e9b,Steppe Eagle,Aquila nipalensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+9bba80fe-47b6-4344-932a-8b848e09951f,Eastern Imperial Eagle,Aquila heliaca,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+8c1c6cdd-d00b-4968-b8de-2784fde9d8e0,Crested Goshawk,Lophospiza trivirgata,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+843a6303-2035-4e5f-a724-cfe2e1df3eb9,Besra,Tachyspiza virgata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9a83e219-8d32-4c0c-a635-273e43444bf8,Japanese Sparrowhawk,Tachyspiza gularis,compiled_existing_source_informed_draft,0,True,False,False,True,True,False
+5acd5b35-6e87-4d05-84ed-d84e3649d9d2,Shikra,Tachyspiza badia,compiled_existing_source_informed_draft,0,True,False,False,True,True,False
+65ec691c-78cd-4972-b277-65a2c32fc4da,Chinese Sparrowhawk,Tachyspiza soloensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9c13160d-eed4-45e3-8214-f7cebbea94f8,Eurasian Sparrowhawk,Accipiter nisus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+66506e03-35e1-4fb8-acc1-bc35cb1d5a68,Hen Harrier,Circus cyaneus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+52670449-2cce-4154-b31c-989029608a8f,Pied Harrier,Circus melanoleucos,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c9f8f177-df4b-4855-963d-c5953b607973,Western Marsh Harrier,Circus aeruginosus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d75a1dfb-ec1f-4bc0-a866-cffc364300eb,Eastern Marsh Harrier,Circus spilonotus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+dce22534-de28-4fe2-861e-5c070ac71cd4,Brahminy Kite,Haliastur indus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+404f32a7-5e31-41fb-9bd9-9c8ee6633850,Black Kite,Milvus migrans,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9bd1d9c8-1093-4e98-83ba-3f3732f6ae17,Pallas's Fish-Eagle,Haliaeetus leucoryphus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a71d9886-c786-4f35-bfed-9d1a819063ea,White-bellied Sea-Eagle,Icthyophaga leucogaster,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+59a08df4-731c-4321-8947-269625e99801,Lesser Fish-Eagle,Icthyophaga humilis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+2f89c426-8abe-41b0-a301-47f073e7a5fb,Gray-headed Fish-Eagle,Icthyophaga ichthyaetus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+fd051e36-f596-45e7-93bd-26c1e93a8e87,Rufous-winged Buzzard,Butastur liventer,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+00002cbf-9b93-4ee2-b15d-d4ceded7e6fc,Gray-faced Buzzard,Butastur indicus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+290afef1-826c-4d76-ae67-6d77f4169fcc,Common Buzzard,Buteo buteo,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f7bc0014-614f-4213-8df2-a2a57eb58845,Eastern Buzzard,Buteo japonicus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+05c16d23-3d33-4cf9-b2e7-1eddd8389ec9,Orange-breasted Trogon,Harpactes oreskios,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+4c9f5f10-b904-4074-960f-f97670e6099e,Red-headed Trogon,Harpactes erythrocephalus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+13510d85-ca36-4bae-9bc3-03ac645a37ad,Common Hoopoe,Upupa epops,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+dcf0acf5-e694-4405-8c38-25dfc276f261,Great Hornbill,Buceros bicornis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d077e388-f1e7-424e-80b8-a7d438dd80af,Brown Hornbill,Anorrhinus austeni,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2b57a169-addb-4fff-9c9c-c33c9305cc6d,Oriental Pied-Hornbill,Anthracoceros albirostris,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8f2b4ae1-6a55-4a8f-a3a0-96aadbe6b8ad,Wreathed Hornbill,Rhyticeros undulatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+79c10ebd-5e67-44c0-acc5-cf48259d267f,Oriental Dollarbird,Eurystomus orientalis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+46cbe46d-6b2a-4ef7-9b1e-83d40583deac,Indochinese Roller,Coracias affinis,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+60e47631-3789-4c08-82f3-187cf533d8f5,Blue-bearded Bee-eater,Nyctyornis athertoni,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+fa5d8986-3f83-48a0-b914-01d26e3360c9,Chestnut-headed Bee-eater,Merops leschenaulti,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0a85b247-eb57-4587-b491-03c327db78b2,Blue-throated Bee-eater,Merops viridis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+c178c6be-b1a9-4d81-a2e4-6c0e40c770d7,Asian Green Bee-eater,Merops orientalis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+cd153e54-15b4-448a-a27e-3669889d0779,Blue-tailed Bee-eater,Merops philippinus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+df5440c4-1e7d-4ec6-a6f7-3b94b4e71f2a,Blyth's Kingfisher,Alcedo hercules,owner_reviewed_account,6,True,True,True,True,False,False
+4d659009-8660-4a38-b488-486a29453c36,Blue-eared Kingfisher,Alcedo meninting,owner_reviewed_account,3,True,True,False,True,True,False
+17cf733f-d2ec-4969-bc2f-47f2da37891d,Common Kingfisher,Alcedo atthis,owner_reviewed_account,3,True,True,True,True,True,False
+dac458cd-899d-4228-980e-b8740ca49966,Black-backed Dwarf-Kingfisher,Ceyx erithaca,owner_reviewed_account,8,True,True,True,True,True,False
+57ada8f0-f278-4281-95d2-e3dde169bb3c,Crested Kingfisher,Megaceryle lugubris,reference_checked_draft,3,True,False,False,True,True,False
+208fb156-783c-448a-b824-7ee9a8a0e001,Pied Kingfisher,Ceryle rudis,reference_checked_draft,3,True,True,False,True,True,False
+8bd542ab-5591-4641-bacf-f5c157a8bd45,Banded Kingfisher,Lacedo pulchella,owner_reviewed_account,5,True,True,False,True,True,False
+bdf83bd2-f475-46a3-90f0-49913aeb93dd,Stork-billed Kingfisher,Pelargopsis capensis,owner_reviewed_account,9,True,True,True,True,True,False
+3c921dc3-7b16-46e2-9f3a-8f42129459c9,Ruddy Kingfisher,Halcyon coromanda,reference_checked_draft,3,True,True,True,True,True,False
+e567eee4-1384-4bbc-90ff-2490d3b84d29,Black-capped Kingfisher,Halcyon pileata,reference_checked_draft,3,True,True,True,True,True,False
+d0d1fd40-1187-4022-b8c5-fe68a8ed86c8,White-throated Kingfisher,Halcyon smyrnensis,reference_checked_draft,3,True,True,False,True,True,False
+726f3a57-5809-46ab-a525-5d57983f5bc5,Collared Kingfisher,Todiramphus chloris,reference_checked_draft,3,True,True,True,True,True,False
+752da6b3-cc3c-4fa3-a317-68607c1370b9,Coppersmith Barbet,Psilopogon haemacephalus,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+8405f184-3dc4-4742-b919-a278c819ed53,Blue-eared Barbet,Psilopogon cyanotis,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+21204b1e-55fb-4e47-8693-f4684fefef09,Red-vented Barbet,Psilopogon lagrandieri,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1c2fdce8-33e8-488b-b1bb-7f57e5151cfb,Green-eared Barbet,Psilopogon faiostrictus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+cb8e99a5-fae7-4dab-80ca-6b024730d5b5,Lineated Barbet,Psilopogon lineatus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+defbfdd0-3612-480f-8a98-750cbf0480b8,Golden-throated Barbet,Psilopogon franklinii,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+1b538e51-66c8-47cd-8eab-dcb1681de1b3,Moustached Barbet,Psilopogon incognitus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+c07fcdf7-b659-45ae-8ccc-97d422c3371e,Blue-throated Barbet,Psilopogon asiaticus,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+757c7f19-472d-4c48-8ae5-c9508d727ed9,Indochinese Barbet,Psilopogon annamensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+dfaf0967-c4af-4082-8ac0-321196e62514,Eurasian Wryneck,Jynx torquilla,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c3611bb1-bc45-4cf8-8cca-e465163ff50e,Speckled Piculet,Picumnus innominatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+bc855a2c-fa8a-4940-ac9d-24118990fd27,White-browed Piculet,Sasia ochracea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+9b21b15f-03ce-4717-b250-bada2ecae966,Heart-spotted Woodpecker,Hemicircus canente,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+75c1bea1-d67c-4e3e-8e54-637b38a1c43d,Rufous Woodpecker,Micropternus brachyurus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+51e5f826-e6de-4da8-b512-8821e9b23a4b,Black-and-buff Woodpecker,Meiglyptes jugularis,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+3bfd19f4-5bbe-4bc3-838d-561797cfa90c,Pale-headed Woodpecker,Gecinulus grantia,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f6e8c980-4958-41d3-9fb7-59f739eaba1d,Bamboo Woodpecker,Gecinulus viridis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+60d96fd3-9289-49f3-a21a-0ff771f85b3f,Common Flameback,Dinopium javanense,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e058f732-1c57-4439-92c3-ea3b1faa47b5,Lesser Yellownape,Picus chlorolophus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4358ed52-bd7f-42b3-ae8a-f39062415267,Streak-throated Woodpecker,Picus xanthopygaeus,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+71d39c20-ccd5-486f-a07e-8f3790e38403,Red-collared Woodpecker,Picus rabieri,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+53b51065-497b-4b34-9042-d53898c328f6,Laced Woodpecker,Picus vittatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4077c5a1-ea09-4b8c-8595-62013ae2e12b,Gray-headed Woodpecker,Picus canus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+6ef68249-58f8-4f3d-9226-095bda0acbc1,Black-headed Woodpecker,Picus erythropygius,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0baeff2e-9f88-4bf6-9ce3-f3811d62fd6f,Greater Yellownape,Chrysophlegma flavinucha,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+066c50c8-f7c8-4186-a8b1-ec6d265fc094,Great Slaty Woodpecker,Mulleripicus pulverulentus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+18ce2a9a-a831-46b2-b593-f22b0b51317f,White-bellied Woodpecker,Dryocopus javensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c2e35914-5f97-4093-8acf-bac6d00d7c68,Bay Woodpecker,Blythipicus pyrrhotis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+dbe733a5-ca65-4df3-a3f6-db69dd9783c6,Greater Flameback,Chrysocolaptes guttacristatus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+78059dbc-0972-4222-b43a-a68ae8273d96,Gray-capped Pygmy Woodpecker,Yungipicus canicapillus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+815c22a9-8b7e-4338-ae37-e5360d0fed93,Yellow-crowned Woodpecker,Leiopicus mahrattensis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+01d841c7-4142-4fc2-95a3-1b03d3f159d1,Rufous-bellied Woodpecker,Dendrocopos hyperythrus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+21d54f49-3aa8-47c2-b1c6-82ed810676d9,Freckle-breasted Woodpecker,Dendrocopos analis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+70d0349d-3e46-46f5-9b41-72731f2f5fcc,Collared Falconet,Microhierax caerulescens,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+4f00195c-4710-4e3a-8b36-b669c3f6be9e,White-rumped Falcon,Neohierax insignis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+f43d270e-fe25-475a-b6bd-257f8de50c23,Lesser Kestrel,Falco naumanni,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+29ece0b7-1944-459e-bd0e-ae9eb04992dd,Eurasian Kestrel,Falco tinnunculus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bf7f0307-a83d-4c7b-a0e3-cebf29a008fe,Amur Falcon,Falco amurensis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+ac5de8ea-1789-43f9-99a1-3f058ba1f5e0,Merlin,Falco columbarius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c196d32c-a245-4de3-ba0b-7d8572732d30,Oriental Hobby,Falco severus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+81b7fb12-4af1-4a45-b574-f1becd4a0a0a,Peregrine Falcon,Falco peregrinus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+812e1956-3b9d-4508-aee1-91e43a2b4d74,Alexandrine Parakeet,Psittacula eupatria,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+c3b22668-2293-4048-9f57-e101c1427779,Gray-headed Parakeet,Psittacula finschii,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b874ce0d-4d5f-4003-ace1-6c220362fddb,Blossom-headed Parakeet,Psittacula roseata,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+29a50bdf-3bfd-4847-b930-2e278259ebe3,Red-breasted Parakeet,Psittacula alexandri,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4308eacc-33f1-4518-a2b8-627535f87ba1,Vernal Hanging-Parrot,Loriculus vernalis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2f44d843-3b50-4c6f-832f-a120ce698bce,Dusky Broadbill,Corydon sumatranus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e79ceeff-bb37-4e65-b671-f938041fb891,Long-tailed Broadbill,Psarisomus dalhousiae,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+44ad5274-326c-45d8-bc01-cc445798c4e7,Banded Broadbill,Eurylaimus javanicus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2d36551e-4843-418d-8c74-7ccc2f0eda48,Black-and-red Broadbill,Cymbirhynchus macrorhynchos,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+b2d0f190-efc5-47a7-8284-ee6ce86a7309,Silver-breasted Broadbill,Serilophus lunatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b3f45ec6-a2a6-4841-ac56-c1c74ac3fcb1,Eared Pitta,Hydrornis phayrei,compiled_existing_source_informed_draft,3,False,False,False,True,True,False
+746da661-f388-41e3-9862-10d887a653b5,Rusty-naped Pitta,Hydrornis oatesi,compiled_existing_source_informed_draft,3,True,False,False,True,True,False
+27ca75bb-2c3b-4efc-bc9a-1416d148a387,Blue-rumped Pitta,Hydrornis soror,compiled_existing_source_informed_draft,3,True,True,False,True,True,False
+d7261a84-0c54-4e87-aabf-501f90ff3c09,Blue Pitta,Hydrornis cyaneus,compiled_existing_source_informed_draft,6,True,True,False,True,True,False
+d4ee1126-7fb5-4c7b-8b6e-9c8c03cff96e,Bar-bellied Pitta,Hydrornis elliotii,compiled_existing_source_informed_draft,6,True,False,False,True,True,False
+f544d7ef-4cfb-4b95-ab27-dd17e691f68e,Blue-winged Pitta,Pitta moluccensis,compiled_existing_source_informed_draft,4,True,False,False,True,True,False
+a8bfbe53-63f7-479d-8f5a-12218afdb0ce,Fairy Pitta,Pitta nympha,compiled_existing_source_informed_draft,11,True,False,False,True,True,False
+f4fd93f2-fe19-4cd1-8211-15ac7c02c194,Western Hooded Pitta,Pitta sordida,compiled_existing_source_informed_draft,3,True,True,False,True,True,False
+f9b7febe-2ebf-4f6e-9960-69efb7adfb52,Golden-bellied Gerygone,Gerygone sulphurea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+89d4b770-5ea1-448e-881f-24337e5584c9,Small Minivet,Pericrocotus cinnamomeus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+4c302cc1-b85a-4aae-868d-8824a2cdc5e6,Gray-chinned Minivet,Pericrocotus solaris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d1ca2fe4-5663-4ae0-a4c1-a4d7763dbaa5,Scarlet Minivet,Pericrocotus speciosus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+db566a7c-eb14-4092-97b9-76ce46cbc23f,Ashy Minivet,Pericrocotus divaricatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3ecd2145-6be2-4d7b-a59d-3e264cfce786,Brown-rumped Minivet,Pericrocotus cantonensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1654d59b-d539-4ca3-8307-338afac68c4c,Rosy Minivet,Pericrocotus roseus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bef52b56-d593-4c7f-8daf-3f1e58adbfae,Oriental Cuckooshrike,Coracina javensis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+eda43faa-6959-4784-91ca-3eb8aef32180,Black-winged Cuckooshrike,Lalage melaschistos,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b394d097-93ff-4bf6-9af6-eb42d416562a,Indochinese Cuckooshrike,Lalage polioptera,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+570bf308-f5f9-4d87-8752-e81a86a6798b,Ashy Woodswallow,Artamus fuscus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+dc90d597-63d3-49f5-bc26-d05444b3368f,Common Iora,Aegithina tiphia,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1c7858b0-7a27-46c2-b01c-14bf17e59184,Great Iora,Aegithina lafresnayei,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f5d62484-b161-4de2-8fbf-cdcd3e95970f,Bar-winged Flycatcher-shrike,Hemipus picatus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+fc770c04-4754-4408-a1c5-a5fd63c6d6de,Large Woodshrike,Tephrodornis virgatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+82d849fc-2955-4e93-a0c9-c9019b14768a,Common Woodshrike,Tephrodornis pondicerianus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+cddb4e1c-4f52-43ae-9f25-c318222108fa,White-browed Shrike-Babbler,Pteruthius aeralatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+02417f9a-5c91-4231-84c1-bdca7941d969,Black-eared Shrike-Babbler,Pteruthius melanotis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+12fd31a7-74da-467e-93ce-dcd5b5673bc9,Clicking Shrike-Babbler,Pteruthius intermedius,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+a8660875-bf50-447c-83d2-943380ffe3d5,White-bellied Erpornis,Erpornis zantholeuca,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2584f606-c802-4b0e-88af-345693296c86,Maroon Oriole,Oriolus traillii,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+2d6b3e00-0b53-4746-aa28-e07ea429faba,Silver Oriole,Oriolus mellianus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+6cbb429a-4ad1-4863-813e-7063b83bee5c,Black-hooded Oriole,Oriolus xanthornus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+5f3c51b7-e153-42f8-9ad7-85bb9ee580c2,Slender-billed Oriole,Oriolus tenuirostris,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1b030fe0-2e50-4fdc-abec-25407fd74ac5,Black-naped Oriole,Oriolus chinensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+63beb7c4-0e1f-44f1-9c9f-534ff3210ddc,Mangrove Whistler,Pachycephala cinerea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f5973c6a-922e-4725-9f82-c92402e9dfe0,Sunda Pied-Fantail,Rhipidura javanica,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1976fd6f-af55-4ce2-91ed-33a94ca86636,White-throated Fantail,Rhipidura albicollis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1da923f3-d306-4c5a-bbf0-31777d7a81dc,White-browed Fantail,Rhipidura aureola,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f7f65b3e-f602-4438-88b4-829e58ca45ee,Bronzed Drongo,Dicrurus aeneus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c083a679-5479-4c47-b7bf-22be9958d417,Lesser Racket-tailed Drongo,Dicrurus remifer,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+36de28da-12e1-493f-8d74-3e67ccec85fa,Crow-billed Drongo,Dicrurus annectens,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+30eef8c8-41c4-4ff2-885d-b5c670de1583,Greater Racket-tailed Drongo,Dicrurus paradiseus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2986a180-6aa8-483f-9eca-61a2a08b8d81,Hair-crested Drongo,Dicrurus hottentottus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+937027d4-2d49-45cf-8c1d-b3c2ddcb08ba,Ashy Drongo,Dicrurus leucophaeus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+74950294-5768-4c11-81e1-098dd00f5801,Black Drongo,Dicrurus macrocercus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+c212fa25-6f72-44df-bc6d-c701fb40a808,Black-naped Monarch,Hypothymis azurea,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+664ff82e-2c89-4ed4-8bc0-4a5925469cb2,Blyth's Paradise-Flycatcher,Terpsiphone affinis,compiled_existing_source_informed_draft,5,False,False,False,True,True,False
+421704a9-a123-4370-bc6f-16aa12556b1a,Amur Paradise-Flycatcher,Terpsiphone incei,compiled_existing_source_informed_draft,5,True,False,False,True,True,False
+d1077201-2581-497a-9d9d-dd23143d72f9,Black Paradise-Flycatcher,Terpsiphone atrocaudata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4a739604-120e-4e8c-b2ae-57cf0753cfac,Tiger Shrike,Lanius tigrinus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a9f188f5-95ef-4fd9-a91a-3998c46e9eb5,Burmese Shrike,Lanius collurioides,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+b95dc9d6-78f6-49fa-bbde-150b0e115a17,Long-tailed Shrike,Lanius schach,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+31ee7885-d06c-4d22-8312-9600d8169441,Brown Shrike,Lanius cristatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+103e4038-0ee3-4849-8601-70cee5234c25,Gray-backed Shrike,Lanius tephronotus,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+c80b833d-9c43-4fb1-98a0-8e66f10fc0d5,Racket-tailed Treepie,Crypsirina temia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bc345194-87bf-4507-99b6-ff806f40aec8,Ratchet-tailed Treepie,Temnurus temnurus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+511c74a3-a090-41e0-a8c9-851bf635fef1,Rufous Treepie,Dendrocitta vagabunda,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+23ed36d3-ceaa-404f-b4f8-ca16eab25f88,Common Green-Magpie,Cissa chinensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+72052e53-c151-41b1-ba9d-3ddf36363c00,Indochinese Green-Magpie,Cissa hypoleuca,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+185ef982-b8de-4ae4-be01-b9173bf63783,Red-billed Blue-Magpie,Urocissa erythroryncha,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7af89823-3483-4a30-a4b1-f6c0837872e0,White-winged Magpie,Urocissa whiteheadi,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+b27d911f-50b8-4d88-94fe-09e2c1fb212a,Eurasian Jay,Garrulus glandarius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+77e94d1e-c009-4cab-8d0c-ab095edff00f,Large-billed Crow,Corvus macrorhynchos,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+cd674251-e454-42b7-910c-bae94566360b,Gray-headed Canary-Flycatcher,Culicicapa ceylonensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+ad4acf2c-2dce-436b-a00a-d467476e36f5,Sultan Tit,Melanochlora sultanea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c80b9bd4-baa1-4154-b4da-2362c712c99a,Asian Tit,Parus cinereus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+668a97e3-b403-4e56-8471-b06b87b1bdcf,Indochinese Bushlark,Plocealauda erythrocephala,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c492a970-e446-4f53-b1c8-dfcb83ac8f1b,Singing Bushlark,Mirafra javanica,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+e3791db9-4b4e-4f1e-b9ff-44804e5176d8,Oriental Skylark,Alauda gulgula,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1780f2e2-e14b-44be-ae84-998a6025fb4d,Common Tailorbird,Orthotomus sutorius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bb8ee50a-8b1a-4b49-ba4e-bf4eff2cad1a,Dark-necked Tailorbird,Orthotomus atrogularis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ff88eb80-8773-4ae9-bd5b-510b2ba711aa,Cambodian Tailorbird,Orthotomus chaktomuk,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d217907b-e9ce-4bb7-90cc-cc010c7a91de,Ashy Tailorbird,Orthotomus ruficeps,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+134a84a2-dfae-4ade-b7ed-8dc2dd935d8b,Annam Prinia,Prinia rocki,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+074f760a-c790-4992-b282-951a8223d250,Brown Prinia,Prinia polychroa,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+d147a463-cdfd-47e9-8129-48b66d5007ed,Hill Prinia,Prinia superciliaris,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+669138ec-0e19-48b2-a9cb-95f13dd5f1bf,Rufescent Prinia,Prinia rufescens,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7c1d6502-ea64-4ff9-a3f7-81057d7f478b,Gray-breasted Prinia,Prinia hodgsonii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1458daa2-dfc0-4230-9ef7-982dc74f7181,Yellow-bellied Prinia,Prinia flaviventris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+375ada01-3619-43b1-84a1-cd7f808cb213,Plain Prinia,Prinia inornata,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+23e6ff2c-1026-4f1c-a0aa-80cfa2d925de,Zitting Cisticola,Cisticola juncidis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ed2fc833-62ba-4bf0-9077-dcee05b220a6,Golden-headed Cisticola,Cisticola exilis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6df1237b-c22a-447a-a936-312f917bb36b,Thick-billed Warbler,Arundinax aedon,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+4f70424b-a3df-4736-9949-50e655d277a8,Black-browed Reed Warbler,Acrocephalus bistrigiceps,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+ba895639-3723-45cd-9170-0fb5b3ae3dcd,Manchurian Reed Warbler,Acrocephalus tangorum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+eeb97b86-5b14-40fd-bcdb-e73a18cdcb17,Blunt-winged Warbler,Acrocephalus concinens,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+4cb94eb7-9c48-4e77-8621-a4bf92ae6cda,Blyth's Reed Warbler,Acrocephalus dumetorum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+92b56edb-e1f2-48e1-90ea-982d8cac834a,Oriental Reed Warbler,Acrocephalus orientalis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b2b04f5e-cac1-49d0-8e87-01c1f35c08db,Clamorous Reed Warbler,Acrocephalus stentoreus,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+30f35d06-0e55-4ef0-aa5b-74e22ec2781b,Pallas's Grasshopper Warbler,Helopsaltes certhiola,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+baed41ae-50f2-4cee-9810-5363f9bd0f0d,Lanceolated Warbler,Locustella lanceolata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3ab5b14a-ef52-49aa-a2ff-b3af6801e505,Chinese Bush Warbler,Locustella tacsanowskia,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+d3756ac0-364a-48b5-9656-92c0d2931628,Baikal Bush Warbler,Locustella davidi,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e9ca88ab-a275-4e13-8f40-850c0b878002,Russet Bush Warbler,Locustella mandelli,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+4af4c03b-dbb5-41fd-b542-904eccc10ccf,Striated Grassbird,Megalurus palustris,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+aba64a3e-a0d1-4a3a-b73d-ec402be80a78,Pygmy Cupwing,Pnoepyga pusilla,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+74ae867d-d00a-4520-ad33-f8aa250e2d6f,Bank Swallow,Riparia riparia,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+936b98d1-0d3b-4379-b027-415c94d345ba,Gray-throated Martin,Riparia chinensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+10bb7963-ec59-43ff-ba47-28c069664b3c,Dusky Crag-Martin,Ptyonoprogne concolor,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+05c210e2-0007-47af-834a-ce1a4c557b7e,Pacific Swallow,Hirundo javanica,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+4db4cfad-ec0e-42a1-80a4-0ffe45d7eda9,Wire-tailed Swallow,Hirundo smithii,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+e3221ee4-642a-459f-97f5-57aca604f1be,Barn Swallow,Hirundo rustica,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d1d75b06-f0c9-441b-a185-0f82f75b8f1d,Siberian House-Martin,Delichon lagopodum,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d8d1cb9e-0ae7-49e3-8355-7a5fb1ed47c1,Asian House-Martin,Delichon dasypus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+aeecf5f1-cb2f-45c6-8451-ee6b1616438f,Eastern Red-rumped Swallow,Cecropis daurica,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+f17900a6-e45c-4e07-af54-0c146f8d0272,Black-throated Tit,Aegithalos concinnus,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+d7d2a892-a28e-40b6-828e-de8e68d67ad9,Asian Stubtail,Urosphena squameiceps,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+334c109c-49e1-43f2-912a-b8da3c92ca47,Gray-bellied Tesia,Tesia cyaniventer,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+0c0af566-72b5-41e2-aef0-fa677aa4f701,Yellow-bellied Warbler,Abroscopus superciliaris,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+0aadc130-6893-40a0-9789-a1cf19709b21,Mountain Tailorbird,Phyllergates cucullatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e7ec96d9-e637-4cb6-9241-8045f8ea0a1f,Manchurian Bush Warbler,Horornis canturians,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+52e3ab42-6ffe-4ecb-bbc3-1868a9c9f54b,Ashy-throated Warbler,Phylloscopus maculipennis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+4a62393a-e335-43b1-8115-9654203d584c,Yellow-browed Warbler,Phylloscopus inornatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3c06846c-05be-4f0a-8d2d-c70c68513f95,Hume's Leaf Warbler,Phylloscopus humei,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+ab61f3f2-37c6-4a01-925a-fc8cbc905e22,Radde's Warbler,Phylloscopus schwarzi,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+bbb59468-6cd4-43d8-ac62-25dd4e1a5590,Yellow-streaked Warbler,Phylloscopus armandii,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+e7fde6c5-0521-4013-b6f9-0bafe5053dac,Dusky Warbler,Phylloscopus fuscatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+afdc3e65-9be2-4bfd-9c38-afacf6ad8231,Buff-throated Warbler,Phylloscopus subaffinis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+cf826a0b-15dd-46f4-9138-c2e84f4ac0a5,Eastern Crowned Warbler,Phylloscopus coronatus,compiled_existing_unverified_draft,8,False,False,False,False,True,False
+d517519e-bb33-4b03-989a-40659cf302a4,Gray-crowned Warbler,Phylloscopus tephrocephalus,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+ac9abf7e-f0d3-4c0c-830a-aa0f243436a2,Gray-cheeked Warbler,Phylloscopus poliogenys,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+e486fa50-7ab1-403e-b13d-cc6857261ae0,Martens's Warbler,Phylloscopus omeiensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+dbef4309-003c-412f-901d-5bc66fe0fdd8,Alström's Warbler,Phylloscopus soror,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+0cd93a62-58ac-4195-849a-d5d490d36b42,Two-barred Warbler,Phylloscopus plumbeitarsus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+9a089afa-b52c-4d9a-a48c-2dd56b76c05e,Pale-legged Leaf Warbler,Phylloscopus tenellipes,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+b2117b62-6bd5-49c7-82df-3175bead0cc8,Sakhalin Leaf Warbler,Phylloscopus borealoides,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+2d87b801-2913-486b-ae03-10bef6882291,Arctic Warbler,Phylloscopus borealis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+96694293-71a1-4214-928c-32b81598655c,Kamchatka Leaf Warbler,Phylloscopus examinandus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+bbe21bf5-3977-4b49-afd8-803c27569775,Chestnut-crowned Warbler,Phylloscopus castaniceps,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+67505d99-c971-4a2c-b46a-a1bda321a808,Sulphur-breasted Warbler,Phylloscopus ricketti,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a10f6426-5a83-4a0b-a979-8bd18efe1983,Yellow-vented Warbler,Phylloscopus cantator,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+b939a3cb-1aff-4ad9-a06a-debcba3a9ac8,Blyth's Leaf Warbler,Phylloscopus reguloides,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+0640703f-361d-4bc5-a7e8-2f478d226def,Claudia's Leaf Warbler,Phylloscopus claudiae,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2c601bbb-014f-4e4f-8043-40e3ab35fb72,Kloss's Leaf Warbler,Phylloscopus ogilviegranti,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d65fe080-aac0-4521-96b5-bcc2f502f424,Davison's Leaf Warbler,Phylloscopus intensior,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+acb03d5c-64a0-4632-bb90-35fe01a07f36,Black-headed Bulbul,Microtarsus melanocephalos,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c689ca2f-903c-46c6-86c7-8712a0415cbd,Black-crested Bulbul,Rubigula flaviventris,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+00d581db-9e0c-4bec-b715-d67cac875bc4,Olive-winged Bulbul,Pycnonotus plumosus,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+df073f3b-a872-46af-81fc-349f6bc8b9b1,Stripe-throated Bulbul,Pycnonotus finlaysoni,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e8196043-b017-4084-a69b-8034e8e7dd28,Streak-eared Bulbul,Pycnonotus conradi,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+ae30396e-a057-47e7-a5ea-44f692ba1608,Yellow-vented Bulbul,Pycnonotus goiavier,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+cdffe57a-0e1b-4aa7-a792-e79f5c4545c8,Red-whiskered Bulbul,Pycnonotus jocosus,compiled_existing_unverified_draft,8,False,False,False,False,True,False
+a8830c09-2819-439d-9110-f3b91470b809,Sooty-headed Bulbul,Pycnonotus aurigaster,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+14651e11-e21f-4dfc-bc7f-954cef759919,Ochraceous Bulbul,Alophoixus ochraceus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d3bb24c7-cfee-468f-b044-789707d3b0e6,Puff-throated Bulbul,Alophoixus pallidus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+55c28804-e77b-4031-ba8e-5e9dc3c4f5b4,Gray-eyed Bulbul,Iole propinqua,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+44a6d2d3-d30a-46bd-a67e-47e9959fee67,Ashy Bulbul,Hemixos flavala,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+2a7de210-8299-4fd1-9926-dd8e5baa5cd4,Mountain Bulbul,Ixos mcclellandii,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3bf4d0a2-f376-467d-a43c-65350b6cee29,Black Bulbul,Hypsipetes leucocephalus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f44abdd5-0c1b-4aa5-8619-27cdbe69f4cc,Yellow-eyed Babbler,Chrysomma sinense,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8a03dcfc-37ca-47d6-ac58-2b2b726ce408,Black-headed Parrotbill,Paradoxornis margaritae,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e639140a-eb21-4ff8-a241-83d6c62a83a4,Black-throated Parrotbill,Suthora nipalensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1a790c67-2f71-4572-91e0-bde7f9bbc47a,Indochinese Yuhina,Staphida torqueola,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+a6373a96-cebe-404c-8f9f-56a03b97a310,Black-chinned Yuhina,Yuhina nigrimenta,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+25dbb433-1f56-47b4-baaa-9b519ad2e5c7,Chestnut-flanked White-eye,Zosterops erythropleurus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+3dfe9229-51f5-481a-95eb-146cb9522667,Swinhoe's White-eye,Zosterops simplex,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+ff96d6a5-293d-45c1-9b0b-5695ee749373,Indian White-eye,Zosterops palpebrosus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+cdefe733-db84-4046-927b-560a6268698e,Hume's White-eye,Zosterops auriventer,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+63fd9a0b-438d-49f4-b179-86bbfb088ab0,Chestnut-capped Babbler,Timalia pileata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+a92705e1-0531-4c06-b744-33922196efaa,Gray-faced Tit-Babbler,Mixornis kelleyi,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+efb740fe-f516-48b3-98f3-a9b7c6a42b48,Pin-striped Tit-Babbler,Mixornis gularis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+e50d8cde-c995-4058-87ce-d16781138e53,Golden Babbler,Cyanoderma chrysaeum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+71b93113-ac37-49cf-a1af-b65ded137aa6,Rufous-fronted Babbler,Cyanoderma rufifrons,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+20c08fc8-b4d6-478c-8d25-ca44e514e87b,Rufous-capped Babbler,Cyanoderma ruficeps,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+593ff90d-e9f5-4525-9704-f7de769cdc2a,Black-crowned Scimitar-Babbler,Pomatorhinus ferruginosus,compiled_existing_unverified_draft,7,False,False,False,False,False,False
+ac9e53a1-9f84-451b-bb01-a7041b7462b0,Red-billed Scimitar-Babbler,Pomatorhinus ochraceiceps,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+59be836f-12fe-470b-afdb-e127e57bf5ce,White-browed Scimitar-Babbler,Pomatorhinus schisticeps,compiled_existing_unverified_draft,7,False,False,False,False,True,False
+163f3c6e-3eb6-4f86-a90d-ae4e4f83bacd,Large Scimitar-Babbler,Erythrogenys hypoleucos,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+1afee7da-4cfc-4130-86ee-6c9bfd4e468e,Gray-throated Babbler,Stachyris nigriceps,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2d42dbef-81d7-44a8-a986-ecbf46502819,Chinese Grassbird,Graminicola striatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+186e6e96-9b79-4cd8-b499-2a3ddf3968ac,Scaly-crowned Babbler,Malacopteron cinereum,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+a4351ba4-ad3c-423a-b872-418af9008b22,Collared Babbler,Gampsorhynchus torquatus,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+ea2764c3-dd09-4889-81db-c3aa3c8dc2b5,Rufous-winged Fulvetta,Schoeniparus castaneceps,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+178349d4-88e3-477b-a837-f6c4ceb91c91,Rufous-throated Fulvetta,Schoeniparus rufogularis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+89b768e9-e288-43f8-957e-e7e1615bcbc6,Rusty-capped Fulvetta,Schoeniparus dubius,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+f1a8b559-5a4e-4f79-ae2b-29ad9bc1ad4a,Puff-throated Babbler,Pellorneum ruficeps,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c4f98a63-ed9b-4e27-848d-97f64fb328ae,Spot-throated Babbler,Pellorneum albiventre,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+ee9e788a-e4b3-421d-9f4e-ca5486c49082,Buff-breasted Babbler,Pellorneum tickelli,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+3d2f6ac2-d95a-4efa-bd1d-ce2d8bc378d6,Eyebrowed Wren-Babbler,Napothera epilepidota,compiled_existing_unverified_draft,4,False,False,False,False,False,False
+7b666f13-03b8-4e22-9b0f-b345833480d3,Short-tailed Scimitar-Babbler,Napothera danjoui,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+beb7da0b-7987-4718-aded-1262b34ecb33,Abbott's Babbler,Malacocincla abbotti,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+252e84c7-4441-4778-85a5-c1d9df3bfeb4,Streaked Wren-Babbler,Gypsophila brevicaudata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d1af44ab-08a5-4835-b1e0-f5007b4ed95e,Black-browed Fulvetta,Alcippe grotei,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1c934f26-5b3f-43ff-a0e1-89f638b4fe93,Mountain Fulvetta,Alcippe peracensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8b972b8c-1ff5-42a5-8277-91c67a9819a2,Gray-crowned Crocias,Laniellus langbianis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+fb3ef072-4892-4e72-8ed5-b1f7f96acf30,Red-tailed Laughingthrush,Trochalopteron milnei,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+40ac71b7-67f0-4793-876f-e083178a6e4b,Black-headed Sibia,Heterophasia desgodinsi,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+7cf6f28a-c7bd-4bb5-922c-15fd52908f9a,Blue-winged Minla,Actinodura cyanouroptera,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+500ecde5-385d-48aa-9d09-37a5f8cb1ded,Silver-eared Mesia,Leiothrix argentauris,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+5f5aa788-21bc-4148-af0a-7c324bb03da4,Rufous-backed Sibia,Leioptila annectens,compiled_existing_unverified_draft,6,False,False,False,False,False,False
+db85ad05-78cf-4e0e-9410-52410558b8bc,Orange-breasted Laughingthrush,Garrulax annamensis,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+46ce4621-3cf0-4b70-b8a0-65084cc0879e,Lesser Necklaced Laughingthrush,Garrulax monileger,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f0a1ba56-df6c-4a3f-96d1-70b37038b2db,White-crested Laughingthrush,Garrulax leucolophus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8fb9b920-70ac-435a-9438-dc22b84ac80e,Black-hooded Laughingthrush,Garrulax milleti,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+479c08a8-3e57-4bd5-a064-3065610b03a8,Cambodian Laughingthrush,Garrulax ferrarius,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+1b207e0c-cb2f-493d-8c54-f5804f6b4999,White-cheeked Laughingthrush,Pterorhinus vassali,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+a5c6072c-8f86-4aca-8e4b-e76edecb58f8,Black-throated Laughingthrush,Pterorhinus chinensis,compiled_existing_unverified_draft,3,False,False,False,False,True,False
+1e001032-4442-4999-8290-1a42631b454d,Velvet-fronted Nuthatch,Sitta frontalis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+7a2544e0-7f10-40ad-8529-ef117fb4b745,Yellow-billed Nuthatch,Sitta solangiae,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+dba52cb1-8b38-43cf-a9b0-0c80aaf86a04,Burmese Nuthatch,Sitta neglecta,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+69953953-f082-4379-946b-9c8fd97d8408,Golden-crested Myna,Ampeliceps coronatus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+5b483d39-f75e-489f-bedd-faf7fec9a1dc,Common Hill Myna,Gracula religiosa,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+cfa6faf4-5505-49c5-9137-bd9f8ca92b34,Asian Glossy Starling,Aplonis panayensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e5e2cd9b-06c0-4516-b5a8-d892814fa433,European Starling,Sturnus vulgaris,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+35215831-a1e8-4cf0-9557-ab2e63057c32,Rosy Starling,Pastor roseus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+6a5dce72-33be-4f53-9d4b-500604f359d8,Daurian Starling,Agropsar sturninus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+2356499f-0190-4849-a48a-eb3442ec175c,Chestnut-cheeked Starling,Agropsar philippensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f716ae9e-daaf-451e-a9e9-81f8514fc1c8,Black-collared Starling,Gracupica nigricollis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+0b8ee93a-4b8a-47bc-8d4f-ca3b4024f223,Siamese Pied Starling,Gracupica floweri,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+5ce0f58c-3683-4746-ab02-3c7c1ed85d02,White-shouldered Starling,Sturnia sinensis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+7c141990-78b0-4d5b-815e-bf120260c750,Brahminy Starling,Sturnia pagodarum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d466f376-5a52-49c3-bc50-df6ce30b7b59,Chestnut-tailed Starling,Sturnia malabarica,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+681e9de3-ba16-47da-b18e-8cdae0d8cb94,Red-billed Starling,Spodiopsar sericeus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2e7f9bcf-06ae-4a9a-872b-fa4dbc6fe250,Common Myna,Acridotheres tristis,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+b62e6720-e574-4748-9b30-35c54c249483,Vinous-breasted Myna,Acridotheres leucocephalus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+640bf2ed-0fc2-4508-b117-43c431f2bb83,Great Myna,Acridotheres grandis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2c87c723-725f-4a9c-804f-42c956a51f3b,Crested Myna,Acridotheres cristatellus,compiled_existing_unverified_draft,5,False,False,False,False,False,False
+a83ebb01-1461-4c6e-94ce-840913a37793,Dark-sided Thrush,Zoothera marginata,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+7e1608fb-9fa9-4365-b296-68f242e965e6,White's Thrush,Zoothera aurea,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6e874698-e298-41b1-a8d9-eb188e7a1864,Scaly Thrush,Zoothera dauma,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ddacea97-2f2f-40d4-acca-643a48d4607a,Green Cochoa,Cochoa viridis,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+f328cb4e-5c27-4d84-a411-0ae10b3a5662,Siberian Thrush,Geokichla sibirica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+58b622af-314a-42b0-a250-4ac7fa5333f4,Orange-headed Thrush,Geokichla citrina,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+185cb983-05dc-4433-b67f-a9f5514e700c,Chinese Blackbird,Turdus mandarinus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ccab767e-79e4-4017-8263-da4369f96d62,Naumann's Thrush,Turdus naumanni,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1470d6b6-5c1c-4e7d-bf38-ee303e4c041c,Dusky Thrush,Turdus eunomus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+60f56555-3229-4e42-a824-a09fccfbad08,Japanese Thrush,Turdus cardis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+1ddcecbc-77a0-4742-a9de-1eb107daeba6,Eyebrowed Thrush,Turdus obscurus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3baa205f-9794-48e9-a6d0-4f3e89903c17,Oriental Magpie-Robin,Copsychus saularis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+74762446-fa06-42b8-8770-23dc30576888,White-rumped Shama,Copsychus malabaricus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+1a9ae707-52ca-486c-b2a9-3fd743918b69,Gray-streaked Flycatcher,Muscicapa griseisticta,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+3c73e276-28e1-4b9e-872a-942e88571905,Ferruginous Flycatcher,Muscicapa ferruginea,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+ca2f8bd0-7a95-4c9f-a054-48d5a8418f7e,Dark-sided Flycatcher,Muscicapa sibirica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+67b9fe3e-86e4-46de-ba8c-4e225de45458,Asian Brown Flycatcher,Muscicapa dauurica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f9c65e3a-26bb-4240-aa0d-9d3f13389d84,Brown-breasted Flycatcher,Muscicapa muttui,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+d76b0232-41aa-499e-979f-12b61bbf271e,Brown-streaked Flycatcher,Muscicapa williamsoni,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+d4d2177b-c310-428c-81b5-335b831ea17f,White-tailed Flycatcher,Leucoptilon concretum,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+6442212f-7d42-4063-a06a-6b995d2491cf,Large Niltava,Niltava grandis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+039504a8-544b-4772-a5f4-40a13ab0df05,Small Niltava,Niltava macgrigoriae,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+60f07624-8ca7-4150-9e61-a1a83676b506,Fujian Niltava,Niltava davidi,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+48986169-6fa1-4c1a-81b7-1416860e8e5b,Chinese Vivid Niltava,Niltava oatesi,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a0182724-d113-479a-9340-ee57987f3bb5,Zappey's Flycatcher,Cyanoptila cumatilis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+1983cc7f-3e78-4952-a3c4-8fb43b33aca3,Blue-and-white Flycatcher,Cyanoptila cyanomelana,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+f17bde26-0478-414c-bda9-4f903bea4b15,Verditer Flycatcher,Eumyias thalassinus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+aa04245d-9ce5-4f12-9313-07590e44630b,Rufous-browed Flycatcher,Anthipes solitaris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+58ab9f00-aa62-4f75-b41e-bb8bb898cc04,White-gorgeted Flycatcher,Anthipes monileger,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+a3ca7219-a11c-496d-8d36-a69ff31227cd,Hainan Blue Flycatcher,Cyornis hainanus,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+c28868da-6d35-49c7-828e-31242a657a48,Pale Blue Flycatcher,Cyornis unicolor,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+655b2adb-1160-46c7-894d-41d774bed802,Blue-throated Flycatcher,Cyornis rubeculoides,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+c31bdbb8-bb64-4b78-afaf-0ecf25b7ce19,Large Blue Flycatcher,Cyornis magnirostris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+b9e1a995-f632-4b1d-a42d-bd9684df3e70,Hill Blue Flycatcher,Cyornis whitei,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+887c08de-f140-403c-a86d-5b4b69e14a76,Indochinese Blue Flycatcher,Cyornis sumatrensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3801953d-6219-4dec-b305-c7e5d5b62bcd,Brown-chested Jungle Flycatcher,Cyornis brunneatus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+2ddeba13-281c-4fcb-bf30-3d5c7f70781f,Bluethroat,Luscinia svecica,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+2dc9fd65-43ec-4197-b6a4-30354542a2b2,Siberian Rubythroat,Calliope calliope,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+63296677-e635-48bb-b452-deb8772c4efa,White-tailed Robin,Myiomela leucura,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+dd2b562b-b492-4509-b87d-5a27ccf68393,Northern Forktail,Enicurus sinensis,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+db6a2178-623c-4798-b14f-52235a2f1f4b,Spotted Forktail,Enicurus maculatus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+7086ed99-3bac-4adf-a096-31249dd85f6f,Slaty-backed Forktail,Enicurus schistaceus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6a9b8bc7-1f39-4cde-804f-33df4588ad87,Chinese Whistling-Thrush,Myophonus caeruleus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+c2fd10c5-9596-4a55-8b5e-3f27e15419bd,Yellow-billed Whistling-Thrush,Myophonus flavirostris,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+dfefc6ae-a247-4486-9daf-86096726a5f1,Siberian Blue Robin,Larvivora cyane,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3e7b49ac-1b29-4f24-a684-8a82271c7293,Japanese Robin,Larvivora akahige,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+5c40965f-37a7-43b2-a4f8-a8fc7b01daa8,Rufous-tailed Robin,Larvivora sibilans,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+db0fc295-b301-45f8-8e14-bccfe767da0b,Rufous-headed Robin,Larvivora ruficeps,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+4e83030a-b4c5-42e2-84e8-06a604cd0a67,Lesser Shortwing,Brachypteryx leucophris,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+36cfb69c-401c-4463-864c-3382d54fe92c,Yellow-rumped Flycatcher,Ficedula zanthopygia,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d273a182-3f29-4541-b6ca-d7078882bf07,Green-backed Flycatcher,Ficedula elisae,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+5d205d3c-e900-41ad-adfd-9f081dcae3d6,Narcissus Flycatcher,Ficedula narcissina,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d4225d26-a1fa-47dd-859b-a8fa1045ff34,Mugimaki Flycatcher,Ficedula mugimaki,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a6b7d1da-78e2-41bd-af12-cbc2adb5a33f,Slaty-backed Flycatcher,Ficedula erithacus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7d71de44-7efd-40d1-9339-06dc634bcf22,Snowy-browed Flycatcher,Ficedula hyperythra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6762ff2e-4fcb-4b42-85e4-e2491c9f3c5c,Pygmy Flycatcher,Ficedula hodgsoni,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+93b81b54-747f-4083-b9c0-61e7a5a2455d,Little Pied Flycatcher,Ficedula westermanni,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+d6f34a73-1b27-4182-8121-79bb6afb6e55,Taiga Flycatcher,Ficedula albicilla,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9dfe3814-6887-4647-b998-1f85d3edc256,Red-flanked Bluetail,Tarsiger cyanurus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+f78be4fc-7059-4914-9d5d-7d3d82e16c6b,Plumbeous Redstart,Phoenicurus fuliginosus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+5b0a733b-f8fd-4aa5-910c-a5da076913f7,Daurian Redstart,Phoenicurus auroreus,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+9a235da1-21d2-4dae-aea3-1c4741dc4a7e,White-throated Rock-Thrush,Monticola gularis,compiled_existing_unverified_draft,1,False,False,False,False,True,False
+87fe4a6b-48b2-4cef-b8ad-97ee76f7c5ff,Blue Rock-Thrush,Monticola solitarius,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+4b61073d-a19f-4bc7-a286-da8d76b5c8a9,Gray Bushchat,Saxicola ferreus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+76eaf0d9-87d7-45e2-bba9-92b6cf39aac9,Pied Bushchat,Saxicola caprata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+6b4f1806-d888-4493-bf27-a340a8b7543c,Siberian Stonechat,Saxicola maurus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+3345da3e-3318-46db-b25b-589192733e44,Amur Stonechat,Saxicola stejnegeri,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+793d6adb-90b8-4a73-871d-ba1d97c5f09a,Thick-billed Flowerpecker,Pachyglossa agilis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+05eae06e-3cae-4a4c-995d-6c584ca54826,Yellow-vented Flowerpecker,Pachyglossa chrysorrhea,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+8c0f9493-d100-4a22-b00c-ae06646cf4ac,Plain Flowerpecker,Dicaeum minullum,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+bf842dc5-7769-4be1-9840-e17e90713413,Fire-breasted Flowerpecker,Dicaeum ignipectus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+ef3b85d1-ea41-4910-b232-2891380fce66,Cambodian Flowerpecker,Dicaeum cambodianum,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+10f38582-93fd-4c94-902c-a05d9205235d,Scarlet-backed Flowerpecker,Dicaeum cruentatum,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+a99a26d8-91bf-4340-bb83-30ab3a3ee8a9,Purple-naped Spiderhunter,Kurochkinegramma hypogrammicum,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bb874b07-891f-438b-9007-977bcac12e93,Little Spiderhunter,Arachnothera longirostra,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7a0f86a8-8ce4-4448-9657-9708e4476c94,Streaked Spiderhunter,Arachnothera magna,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9dc78226-9611-44c3-bdf5-e35843b0be3b,Ruby-cheeked Sunbird,Chalcoparia singalensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+0aaa1e93-100b-47fa-b5a6-5f74addf6967,Brown-throated Sunbird,Anthreptes malacensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+f7c4a662-74cf-4bb1-93a2-21e666025b6f,Van Hasselt's Sunbird,Leptocoma brasiliana,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+dfe265ed-91d3-45d0-8280-1c19212adfc0,Copper-throated Sunbird,Leptocoma calcostetha,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+e12de59d-b85f-490f-b2bc-c1267e0e6667,Black-throated Sunbird,Aethopyga saturata,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9cc77358-c594-468a-9cb3-046be6f6d208,Mrs. Gould's Sunbird,Aethopyga gouldiae,compiled_existing_unverified_draft,0,False,False,False,False,False,False
+eb15e9ef-f89d-4e5b-8d61-e1beb8b1c454,Crimson Sunbird,Aethopyga siparaja,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7983c78d-783b-47bc-b34c-4e7ce19961b3,Purple Sunbird,Cinnyris asiaticus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+e7cd3b3b-835d-4bb3-b586-12d1d2147efa,Ornate Sunbird,Cinnyris ornatus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+9d429b81-0731-4a65-9158-bd8f207d387f,Blue-winged Leafbird,Chloropsis moluccensis,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+aacd90c5-9f92-449d-ac9d-d462a697c013,Golden-fronted Leafbird,Chloropsis aurifrons,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+27efff97-edef-41f6-a8b9-38efb6379e70,Asian Fairy-bluebird,Irena puella,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+1f3bf59a-b29e-46dd-8df0-87ed64de813c,Streaked Weaver,Ploceus manyar,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+fdb65a28-d741-41e6-92f6-cbf3aa71b8af,Baya Weaver,Ploceus philippinus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+4766dcd8-249f-45c8-b1cd-a85fc21781dd,Asian Golden Weaver,Ploceus hypoxanthus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+29b0e5d0-6fe0-41a2-b892-4d67bddd3233,Scaly-breasted Munia,Lonchura punctulata,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+5dd36df5-cfd9-4392-850f-fe1e918d8e6f,White-rumped Munia,Lonchura striata,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+49b0dd6e-97e9-4869-8763-e28b469d65ea,Chestnut Munia,Lonchura atricapilla,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+ef821db2-749b-43eb-bc20-22732bd1ff1f,White-headed Munia,Lonchura maja,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+e326ccfd-c376-480a-9c1a-52882c89ab44,Pin-tailed Parrotfinch,Erythrura prasina,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+00ee7bc3-bc6b-45ce-8215-4b64b9e1ced7,Red Avadavat,Amandava amandava,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+803fe74d-e755-433d-bae9-e46fe227992b,Eurasian Tree Sparrow,Passer montanus,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+5320fbc6-e5d7-42b2-8cc4-3fc0271d2169,Plain-backed Sparrow,Passer flaveolus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+9581bf6e-e83d-49f2-a9fc-f3137bd573b4,House Sparrow,Passer domesticus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+65b44307-eceb-49cc-a13b-77e10e8921a9,Forest Wagtail,Dendronanthus indicus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+a919998b-5edc-49a5-9ae1-7210b7ece506,Gray Wagtail,Motacilla cinerea,compiled_existing_unverified_draft,6,False,False,False,False,True,False
+64b04ee5-9555-4c1b-9ffc-93a00fffc140,Citrine Wagtail,Motacilla citreola,compiled_existing_unverified_draft,5,False,False,False,False,True,False
+2e1e2009-a7d4-446b-9ae4-d4b19980b348,Eastern Yellow Wagtail,Motacilla tschutschensis,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d8896893-b3b2-4c05-bafd-a06cfd831adc,White Wagtail,Motacilla alba,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+d64a1696-0406-425c-badf-192759fd1c32,Mekong Wagtail,Motacilla samveasnae,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+ab5bef6d-49ce-4171-8630-ac0134c26f9d,Richard's Pipit,Anthus richardi,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+78db3c47-4087-4482-ac73-3b94f6874a4f,Paddyfield Pipit,Anthus rufulus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+80f08eaa-36bd-440a-9fbf-8cfad2575eed,Olive-backed Pipit,Anthus hodgsoni,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+32a076eb-25cc-4fef-8880-5cd9aca4c902,Red-throated Pipit,Anthus cervinus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+bdc54189-7d80-487b-a6ba-473cea57e433,Common Rosefinch,Carpodacus erythrinus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+d58fe3e1-f09d-48e5-8727-04ee9058ddff,Chestnut Bunting,Schoeniclus rutilus,compiled_existing_unverified_draft,4,False,False,False,False,True,False
+946676b8-ca6c-4aa1-a9f6-9a8b4a1cd419,Yellow-breasted Bunting,Schoeniclus aureolus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+74c16615-07ac-4b7c-8bcb-5cbeb98328e7,Little Bunting,Schoeniclus pusillus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+7a10849e-249f-44f1-8de4-420b97e5abce,Black-faced Bunting,Schoeniclus spodocephalus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+58b366b9-a9d5-4e32-8445-26fadaef78f6,Black-headed Bunting,Melophus melanocephalus,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+19c80ba7-b959-4602-8d96-ba18677f4048,Red-headed Bunting,Melophus bruniceps,compiled_existing_unverified_draft,0,False,False,False,False,True,False
+968ec340-fac9-44da-8ee1-5308091637e2,Chestnut-eared Bunting,Emberiza fucata,compiled_existing_unverified_draft,0,False,False,False,False,True,False

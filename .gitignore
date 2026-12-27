@@ -172,3 +172,7 @@ credentials.json
 service-account*.json
 id_rsa
 id_ed25519
+
+# Duplicate owner review delivery. Canonical files live under data/species-knowledge.
+/BirdNet-Species-Knowledge-V1.0.0-alpha.2-review.zip
+/BirdNet-Species-Knowledge-V1.0.0-alpha.2-review/

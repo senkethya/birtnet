@@ -1,3 +1,4 @@
+import { Preview } from './Preview'
 import { relatives, type Taxonomy } from '../modules/bird/taxonomy'
 import { Related, TaxonLink } from './Taxonomy'
 import type { Bird } from '../modules/bird/catalogue'
@@ -43,11 +44,13 @@ export function SpeciesDetail({ index, search = "", bird, language, t, fromResul
             </dd>
           </>}
         </dl>
+        <Preview t={t} id={bird.id}>
         <h2>{t.overview}</h2>
         {description ? <p lang={descriptionLanguage}>
           {language !== descriptionLanguage && <span className="badge">{descriptionLanguage === 'en' ? 'English' : 'ខ្មែរ'}</span>}
           {' '}{description}
         </p> : <p>{t.noOverview}</p>}
+        </Preview>
       </div>
     </article>
     {data && <Related data={data} t={t} search={search} />}

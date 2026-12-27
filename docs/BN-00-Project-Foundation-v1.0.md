@@ -5,6 +5,8 @@ Version: 1.0
 Date: 2026-12-14  
 Status: Baseline draft for owner review
 
+**[BirdNet Beta UI Baseline 1.0](Beta-UI-Baseline-1.0.md)** records the owner-accepted interface, editorial limitations and outstanding release checks. Deployment remains pending.
+
 ## 1. Purpose
 Build a mobile-first bird knowledge and identification application for Cambodia. Identification is free for everyone, without registration or external AI inference APIs. The project also provides practical experience in local AI engineering.
 

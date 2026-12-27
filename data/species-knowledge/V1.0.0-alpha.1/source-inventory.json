@@ -1,0 +1,194 @@
+{
+  "input": {
+    "file": "tools/ai/outputs/r17.2/R17.2-species-knowledge-input-711.json",
+    "sha256": "da6a4015d4807ead428947e31beb6d484ec027578d450275ef869bd6c38beb30"
+  },
+  "draft": {
+    "file": "R17.2-species-knowledge-draft-711.json",
+    "sha256": "c5c37432d6869bab9f535a5be43eaace7bb03dba0dfbbab80f014897c93b51f0"
+  },
+  "groups": {
+    "file": "data/taxonomy-names.json",
+    "sha256": "43b853332ad797fa5d8dd224e0ee776c8d508666e1888c3a168b75421d75c218"
+  },
+  "registry": {
+    "file": "src/app/p9.json",
+    "sha256": "975849225e42537baec191f9cf54fe77b64df71f774cb6bcf8181bd5d963f1e7"
+  },
+  "generator": {
+    "file": "src/modules/identification/finalSelection.ts",
+    "sha256": "ccd91a8152045dffb2bf33fcd20a3f047e7ac2e0b453697f7dd6e478852deb16"
+  },
+  "p9": {
+    "file": "src/modules/identification/p9.ts",
+    "sha256": "46bb83e88134cd94f5b54d729fedc67e5e1499ae059967119e424c34c4db57e5"
+  },
+  "owner": {
+    "file": "local:birdnet-traits.json",
+    "sha256": "cfe4afc3c6f84a3c70432aed3669798ba48d553ea430e65eb920a8d42621e17a"
+  },
+  "freeze": {
+    "file": "tools/ai/outputs/r15.5/manifest.json",
+    "sha256": "8290bde241b54e20369d3e5639035c3ed5a29188344d834df6887adc1c815983"
+  },
+  "vectors": {
+    "file": "tools/ai/outputs/r15.5/representation-provenance.csv",
+    "sha256": "24cea916b91c942d94a59ad8e653262f324961c8ddf793eaf7e6adf2bda2bad0"
+  },
+  "master": {
+    "file": "data/master/birds.json",
+    "sha256": "523e859a8d0da6f50367590dc40934419c98dccaf58e6de5777bb4aa84d30cb6"
+  },
+  "knowledge": {
+    "file": "data/master/knowledge.json",
+    "sha256": "aba2d923ad614634a7046b27433ba0d19b258dbc0cb8b1af0e0451c4070c9444"
+  },
+  "R15.5.master": {
+    "file": "tools/ai/outputs/r15.5/master/birds.json",
+    "sha256": "b2a1289fe56e17ce5b5c6d19bd05a770e3fcb941feff0cc972a4becedd64a4b3"
+  },
+  "R15.5": {
+    "file": "tools/ai/outputs/r15.5/baseline.json",
+    "sha256": "b112d57ed8799a553b92bc2760e4ab158bdc7df9cef77a3e372475c6920cf303"
+  },
+  "master.policy": {
+    "file": "data/occurrence/cambodia.json",
+    "sha256": "fb06b3dc391f3e117a2f0d069dea78d92dc12e27c0d5940a61e5052a5d8cc2e4"
+  },
+  "R15.5.policy": {
+    "file": "tools/ai/outputs/r15.5/occurrence/cambodia.json",
+    "sha256": "24d0dbf68d0ae8f2bc5afbd8a0d7e7299f4a0c3e1cff9281281c25c657864d4c"
+  },
+  "R16.4": {
+    "file": "tools/ai/outputs/r16.4/native.json",
+    "sha256": "734935e6db9829defc93bcd5d650ffbf2a00080fb4f284e9886348954d966a52"
+  },
+  "R17.0": {
+    "file": "src/app/p9.json",
+    "sha256": "975849225e42537baec191f9cf54fe77b64df71f774cb6bcf8181bd5d963f1e7"
+  },
+  "V07.genus": {
+    "file": "tools/ai/private/characteristics/V07-genus-vocabulary.json",
+    "sha256": "c0b16e48e6aa66f3d143646139dbc98b34d1a8de26e5b1a9ddb0a08d6f8f3fe7"
+  },
+  "V07.family": {
+    "file": "tools/ai/private/characteristics/V07-family-vocabulary.json",
+    "sha256": "7c376e8db2927ad1889c2a30e6e71c219b15910ce4700cc5b7de40aa345ffe27"
+  },
+  "C-V09.0": {
+    "file": "C-V09.0-species-knowledge-foundation-711.json",
+    "sha256": "33822dec70445271195439f27f6ca414a2d733b2a884c27f5dbe21a5786e7efc"
+  },
+  "C-V09.1": {
+    "file": "C-V09.1-species-knowledge-711.json",
+    "sha256": "2a78ed1a17be1df2d01af9845281d0fc8fe6e1747f353f367b39614764f46571"
+  },
+  "C-V10.0": {
+    "file": "C-V10.0-diagnostic-patch-42.json",
+    "sha256": "c2daee07c6f7a9f3bc40e77b94df0fd28e68f1ee9ae3e1a308b1ebf510d5a6d3"
+  },
+  "V06.1": {
+    "file": "tools/ai/private/characteristics/V06.1-characteristics-draft-30-species.json",
+    "sha256": "91de0b331e8c475fb5baf956062c901dc71c542a3950cd2a3a57639ce063ac07"
+  },
+  "V06.3": {
+    "file": "tools/ai/private/characteristics/V06.3-characteristics-bird-type-30-species.json",
+    "sha256": "f44241a93cfa6309b967049442e412f3d03d5aa05cc08c5d889c1b7300c8087d"
+  },
+  "C-V08": {
+    "file": "tools/ai/private/characteristics/V08-characteristics-450-species.json",
+    "sha256": "e352b567740c9a69472ebfcebc52cf863363483cce2a096374913a6dc145288c"
+  },
+  "R16.2": {
+    "file": "R16.2-native-prompt-experiments.json",
+    "sha256": "4a7d8c91f2f7dd32af0e7e5ab13fab714cb8e04925de45360d131e524bd30e53"
+  },
+  "C-V08.R11": {
+    "file": "tools/ai/private/characteristics/V08-characteristics-450-species-R11.json",
+    "sha256": "fb15d6869fb6dee181670c65acf87ff6d225e1ad5fc0c6c6b58ae2adf072c5d2"
+  },
+  "AI-A02.1": {
+    "file": "tools/ai/outputs/ai-a02-1/review-1.json",
+    "sha256": "7c59ca352527ae37a2214df01f6540e1af4ca5ccd9101ea8064fb8215a707057"
+  },
+  "AI-A06.1": {
+    "file": "tools/ai/outputs/ai-a06-1/review-kingfishers-v1.json",
+    "sha256": "1fc2aea4f3773ef9be49911d221d7302cb425c96b3cc8bb0544125c1283d58b2"
+  },
+  "AI-A06.2": {
+    "file": "private/research/AI-A06.2-characteristics-draft.json",
+    "sha256": "e5d29941486fedb981dbd70315abd21ea60dbabf9c01a3dc6b07ba9b23b4a761"
+  },
+  "AI-A06.2A": {
+    "file": "tools/ai/outputs/ai-a06-2a/private/stage.json",
+    "sha256": "0ad9bb3967bcab4f6bdff83e1804413a49fea54503c3632a1666d4f078af65d6"
+  },
+  "V05": {
+    "file": "tools/ai/outputs/v05/run-2/v05.json",
+    "sha256": "28b9a126d462f8fc274014fdef1f81b8112cc38042c80053cca6a0f61cf301aa"
+  },
+  "V06.1.prompts": {
+    "file": "tools/ai/outputs/v06-1/private/run-3/v06.json",
+    "sha256": "1f9ad73232c965f0f5089c03b5b48a29b8f6aa6835e37b1a9b1cc3e604b629f3"
+  },
+  "V06.3.prompts": {
+    "file": "tools/ai/outputs/v06-3/private/run-1/v06.json",
+    "sha256": "2ebc97a3d9b5eb2c0658d7d71305562d2c5c26895f729a154d51a2403a9954c3"
+  },
+  "C-V08.runtime": {
+    "file": "tools/ai/outputs/v08/private/v08.json",
+    "sha256": "a2b0118902811fbdf8b0c5c4bdc6b5d1a367127e53b5eeecd034d6fa7cf8c9bd"
+  },
+  "R16.2.tested": {
+    "file": "tools/ai/outputs/r16.2/prompt-provenance.json",
+    "sha256": "2eafd6c7f1ec0c9d8debf40661fa3a48fd9cbe47f9acf771d2cf60898fdd7366"
+  },
+  "R16.3": {
+    "file": "tools/ai/outputs/r16.3/summary.json",
+    "sha256": "9511f66d55ca68fd5d2d5f0b9ea8c0b6ebcdf967110c1723074b9be5e9bfbf4b"
+  },
+  "R16.6": {
+    "file": "tools/ai/outputs/r16.6/prompt-provenance.json",
+    "sha256": "310005b22736e0c23630cdc97101228439459a6fe7e0fb0803a2aae0770309f0"
+  },
+  "R16.7A": {
+    "file": "tools/ai/outputs/r16.7A/prompt-provenance.json",
+    "sha256": "20eef916deea0f9c9edbfae5324fd07a2dc28fadeb4a7f30ee96584daee1b04a"
+  },
+  "R16.7B": {
+    "file": "tools/ai/outputs/r16.7B/prompt-provenance.json",
+    "sha256": "7b6171c4f831ffaf613cc022ff09e22de8b73437842e3e957affe77efd7244fc"
+  },
+  "R16.7C": {
+    "file": "tools/ai/outputs/r16.7C/prompt-provenance.json",
+    "sha256": "6568786d404c49e3f0c2be4cff4f21b005c9485b4691f289911835b665d14d7d"
+  },
+  "R16.7C-2": {
+    "file": "tools/ai/outputs/r16.7C-2/prompt-provenance.json",
+    "sha256": "c027febc0ec6237ac85a40bd0a55cf0da129d25e9346293d5d48bbcf9eaa372b"
+  },
+  "R16.7D": {
+    "file": "tools/ai/outputs/r16.7D/prompt-provenance.json",
+    "sha256": "3ded77cd586431c23ff29b48b7d7a71dcbb2b30d8683adeac4df6cbac7b0d48e"
+  },
+  "R16.7E": {
+    "file": "tools/ai/outputs/r16.7E/prompt-provenance.json",
+    "sha256": "c6e5366d828aa39e3e1f53ec3f4c32c54de3908108b3ef3fb577a0f505351b65"
+  },
+  "R16.7E-2": {
+    "file": "tools/ai/outputs/r16.7E-2/prompt-provenance.json",
+    "sha256": "49a6a66ae775750fea58e4cbfc0bdafbe54dbd0a6fecd78e51e66a3b82d67bec"
+  },
+  "R16.7F": {
+    "file": "tools/ai/outputs/r16.7F/prompt-provenance.json",
+    "sha256": "0cc133d48e32aaeb5db7d1c412a6a12a26068277045bca97883e5bce9839b370"
+  },
+  "R16.7F-2": {
+    "file": "tools/ai/outputs/r16.7F-2/prompt-provenance.json",
+    "sha256": "4758da11d7bd425da8e9072e2eafdbef115b15d5b3d9fb0009c01463afcd1115"
+  },
+  "R16.7F-3": {
+    "file": "tools/ai/outputs/r16.7F-3/prompt-provenance.json",
+    "sha256": "11bab47ea4e99ac7530ef9f2b841948fbb12ce9f7c60683ae0efab4c98321faa"
+  }
+}

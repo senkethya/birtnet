@@ -1,0 +1,28 @@
+.account, .review, .review-form, .review article { display:grid; min-width:0; gap:var(--md); }
+.account ul { padding-inline-start:1.25rem; margin:0; font-size:var(--small); }
+.account li + li, .account p + p { margin-top:var(--sm); }
+.account p { color:var(--ink); }
+.account summary, .review summary { cursor:pointer; padding-block:var(--sm); }
+.review-pair { display:grid; grid-template-columns:3.5rem minmax(0,1fr); align-items:start; gap:var(--md); margin-block:var(--md); }
+.review-pair .thumbnail { grid-row:auto; }
+.review-pair a { text-decoration:none; }
+.review-pair a:hover { text-decoration:underline; }
+.review-pair p { margin-top:var(--xs); }
+.badge.owner_reviewed_account { background:var(--green); }
+.badge.reference_checked_draft { background:var(--yellow); }
+.badge.compiled_existing_source_informed_draft { background:var(--orange); }
+.badge.compiled_existing_unverified_draft { background:var(--quiet); }
+.review-grid,.review-filters { display:grid; gap:var(--md); align-items:start; grid-template-columns:minmax(0,1fr); }
+.review-filters { grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); align-items:end; }
+.review label { display:block; font-size:var(--small); }
+.review .input { display:block; width:100%; margin-top:var(--xs); }
+.review pre { margin:0; white-space:pre-wrap; font:inherit; overflow-wrap:anywhere; background:var(--subtle); padding:var(--md); }
+.review-list { max-height:35vh; overflow:auto; margin-top:var(--md); }
+.review-list button { display:block; width:100%; padding:var(--sm); text-align:left; background:none; border:none; border-bottom:1px solid var(--line); color:inherit; cursor:pointer; font:inherit; }
+.review-list button[aria-pressed=true] { box-shadow:inset 3px 0 var(--ink); background:var(--quiet); }
+.review-list small { color:var(--muted); }
+.review-grid strong + button { margin-left:var(--md); }
+@media(min-width:48rem) {
+  .review-grid { grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:var(--xl); }
+  .review-list { max-height:80vh; }
+}

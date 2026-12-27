@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Bird, GalleryPhoto } from '../modules/bird/catalogue'
 import type { Copy } from './Directory'
 import { BirdNames } from '../shared/BirdNames'
@@ -73,33 +73,67 @@ function Viewer({ bird, t, index, select, close }: ViewerProps) {
   </dialog>
 }
 
-export function PhotoGallery({ bird, t, comparison = false }: GalleryProps & { comparison?: boolean }) {
-  const [index, select] = useState(0)
-  const [open, setOpen] = useState(false)
-  const photo = bird.gallery[index]
-  if (!photo) return <div className="gallery panel empty"><PerchedBird /><p>{t.noPhoto}</p></div>
+type PhotoProps = (GalleryProps & { comparison?: false }) | {
+  comparison: true
+  bird?: Bird
+  t: Copy
+  indicator?: ReactNode
+  placeholder?: string
+}
 
-  return <section className="gallery" aria-label={t.gallery}>
-    <button className="photo-preview" aria-label={t.full} onClick={() => setOpen(true)}>
+export function PhotoGallery(props: PhotoProps) {
+  const { bird, t, comparison } = props
+  // Keep the comparison frame mounted and reset to primary on a species change.
+  const [position, setPosition] = useState({ id: bird?.id, index: 0 })
+  const index = position.id === bird?.id ? position.index : 0
+  if (position.id !== bird?.id) setPosition({ id: bird?.id, index: 0 })
+  function select(next: number) { setPosition({ id: bird?.id, index: next }) }
+  const [open, setOpen] = useState(false)
+  const photo = bird?.gallery[index]
+  const count = bird?.gallery.length ?? 0
+  const multiple = count > 1
+  if (!photo && !comparison) return <div className="gallery panel empty"><PerchedBird /><p>{t.noPhoto}</p></div>
+
+  const empty = (comparison && props.placeholder) || t.noPhoto
+  const preview = <button className="photo-preview" disabled={!photo} aria-label={photo ? t.full : empty}
+    onClick={() => setOpen(true)}>
+    {!bird || !photo ? <span className="comparison-empty"><PerchedBird />{empty}</span> : <>
       {!open && <Photograph key={photo.id} file={photo.preview} name={bird.englishName} t={t} />}
       <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
       </svg>
-    </button>
-    {comparison && bird.gallery.length > 1 && <div className="photo-steps">
-      <button className="button" aria-label={t.previous}
-        onClick={() => select((index + bird.gallery.length - 1) % bird.gallery.length)}>‹</button>
-      <span aria-live="polite">{index + 1}/{bird.gallery.length}</span>
-      <button className="button" aria-label={t.next}
-        onClick={() => select((index + 1) % bird.gallery.length)}>›</button>
-    </div>}
-    <Credit rights={photo.rights} t={t} />
+    </>}
+  </button>
+
+  function move(delta: number) {
+    select((index + count + delta) % count)
+  }
+
+  return <section className="gallery" aria-label={t.gallery}>
+    {comparison ? <div className="reference-frame" onKeyDown={event => {
+      if (event.target instanceof Element && event.target.closest('dialog')) return
+      if (multiple && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault()
+        move(event.key === 'ArrowLeft' ? -1 : 1)
+      }
+    }}>
+      {preview}
+      {multiple && <>
+        <button className="photo-prev" aria-label={t.previous} onClick={() => move(-1)}>‹</button>
+        <button className="photo-next" aria-label={t.next} onClick={() => move(1)}>›</button>
+      </>}
+      {(props.indicator || multiple) && <div className="photo-status">
+        {props.indicator}
+        {multiple && <span className="photo-count" aria-live="polite">{index + 1}/{count}</span>}
+      </div>}
+    </div> : preview}
+    {photo && <Credit rights={photo.rights} t={t} />}
     {!comparison && bird.gallery.length > 1 && <div className="filmstrip">
       {bird.gallery.map((item, i) => <button key={item.id} aria-label={t.gallery + ' ' + (i + 1)}
         aria-pressed={index === i} onClick={() => select(i)}>
         <Photograph lazy file={item.thumbnail} name="" t={t} />
       </button>)}
     </div>}
-    {open && <Viewer bird={bird} t={t} index={index} select={select} close={() => setOpen(false)} />}
+    {open && bird && photo && <Viewer bird={bird} t={t} index={index} select={select} close={() => setOpen(false)} />}
   </section>
 }

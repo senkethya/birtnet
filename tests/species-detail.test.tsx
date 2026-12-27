@@ -59,7 +59,8 @@ test('only reviewed overviews are displayed, indicating English fallback', () =>
 test('handles invalid routes, absent Khmer, photos and descriptions', () => {
   expect(detail()).toContain(labels.en.missingBird)
   expect(detail()).toContain('href="#directory"')
-  const html = detail(birds.find(b => b.englishName === 'Pied Avocet'))
+  expect(detail(birds.find(b => b.englishName === 'Pied Avocet'))).toContain('ជើងទៀនចំពុះង')
+  const html = detail(birds.find(b => !b.khmerName && !b.khmerAlternatives?.length))
   expect(html).toContain(labels.en.noPhoto)
   expect(html).toContain(labels.en.noOverview)
   expect(html).not.toContain('lang="km"')

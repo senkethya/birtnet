@@ -70,3 +70,22 @@
 .crop-handle.nw, .crop-handle.se { cursor: nwse-resize; }
 .crop-handle.ne, .crop-handle.sw { cursor: nesw-resize; }
 .crop-size { text-align: center; font-variant-numeric: tabular-nums; }
+
+.crop-dialog {
+  --frame-limit: clamp(9rem, 100dvh - 18rem, 65dvh);
+  width: min(58rem, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(var(--sm), 2vw, var(--md));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.crop-dialog::backdrop { background: rgb(0 0 0 / 62%); }
+.crop-title { display: flex; align-items: center; justify-content: space-between; gap: var(--sm); }
+.crop-title h2 { margin: 0; }
+.crop-title .button { width: 44px; padding: 0; border: none; font-size: 1.5rem; }
+.crop-dialog .crop-actions .button { font-size: var(--label); padding-inline: var(--xs); }

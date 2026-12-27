@@ -1,0 +1,70 @@
+{
+  "version": "V1.0.0-alpha.2",
+  "schemaVersion": "1.1.0",
+  "baseVersion": "V1.0.0-alpha.1",
+  "baseSha256": "ce8e61ffd98c0504ce6e01613292cc54820aefd0a01a68b92f003acc36d13b44",
+  "speciesSha256": "dca9d29662cf9821659fdf9e4d1e34c39eb9e100da2c9b20e48ee7b50d067163",
+  "schemaSha256": "c4077b927467900f91f245a8f762b2f2d9c1347694d3571b903a71ceb1ee53e1",
+  "speciesCount": 711,
+  "accountStatuses": {
+    "compiled_existing_unverified_draft": 685,
+    "compiled_existing_source_informed_draft": 14,
+    "owner_reviewed_account": 6,
+    "reference_checked_draft": 6
+  },
+  "coverage": {
+    "fullSpeciesAccount": 711,
+    "description": 711,
+    "identificationTips": 711,
+    "habitat": 24,
+    "behaviour": 15,
+    "voice": 7,
+    "similarSpecies": 26,
+    "plumageVariants": 15,
+    "seasonalPlumage": 15
+  },
+  "ownerReviewedAccountNames": [
+    "Banded Kingfisher",
+    "Black-backed Dwarf-Kingfisher",
+    "Blue-eared Kingfisher",
+    "Blyth's Kingfisher",
+    "Common Kingfisher",
+    "Stork-billed Kingfisher"
+  ],
+  "referenceCheckedKingfisherNames": [
+    "Banded Kingfisher",
+    "Black-backed Dwarf-Kingfisher",
+    "Black-capped Kingfisher",
+    "Blue-eared Kingfisher",
+    "Blyth's Kingfisher",
+    "Collared Kingfisher",
+    "Common Kingfisher",
+    "Crested Kingfisher",
+    "Pied Kingfisher",
+    "Ruddy Kingfisher",
+    "Stork-billed Kingfisher",
+    "White-throated Kingfisher"
+  ],
+  "missingKhmerNames": 77,
+  "ownerCorrections": [
+    {
+      "speciesId": "b83a0629-968b-4522-9bec-879ba531cf98",
+      "field": "khmerNames",
+      "value": "ជើងទៀនចំពុះង",
+      "source": "direct user instruction"
+    }
+  ],
+  "verification": [
+    "JSON schema validation passed",
+    "711 unique species IDs",
+    "taxonomy and occurrence unchanged",
+    "all AI and appearance objects unchanged",
+    "original human fields unchanged for 699 compiled accounts",
+    "publication approval remains false for all species"
+  ],
+  "limitations": [
+    "Only twelve kingfisher accounts newly reference-checked. Six approved by the owner in conversation; six pending. Other 699 accounts compile existing draft/source-informed content, not independent research or complete field guides.",
+    "Missing knowledge is not invented. Khmer translations not generated.",
+    "15 historical conflicts and six shared diagnostic pairs remain pending; original selected values preserved."
+  ]
+}

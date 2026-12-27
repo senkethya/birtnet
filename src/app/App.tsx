@@ -4,10 +4,11 @@ import { initial, Runtime } from './runtime'
 import { saveTheme, isTheme, type Theme } from '../infrastructure/theme'
 import { Suggestions } from './Suggestions'
 import { downloadProgress, downloadSize } from './format'
+import { Preview } from './Preview'
 import { Directory } from './Directory'
 import { catalogue } from '../infrastructure/catalogue'
 import type { Crop, Size } from '../modules/identification/crop'
-import { CropEditor, CropPreview } from './CropEditor'
+import { CropDialog, CropEditor, CropPreview } from './CropEditor'
 import { labels } from './labels'
 import { About } from './About'
 import { aboutContent } from './aboutContent'
@@ -35,21 +36,42 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
     setSessionOnly(!saveTheme(next))
   }
 
+  const header = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const element = header.current
+    if (!element) return
+    // Navigation can wrap differently after a language, font or viewport change.
+    const root = document.documentElement
+    const measureHeader = () => {
+      root.style.setProperty('--header-height', element.getBoundingClientRect().height + 'px')
+    }
+    measureHeader()
+    const observer = new ResizeObserver(measureHeader)
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--header-height')
+    }
+  }, [])
+
   const photoSection = useRef<HTMLElement>(null)
   const aboutHeading = useRef<HTMLHeadingElement>(null)
   const returnLink = useRef<HTMLAnchorElement | null>(null)
+  const [editing, setEditing] = useState(false)
   const [fromResults, setFromResults] = useState(false)
   const [route, setRoute] = useState(() => typeof window === 'undefined' ? '' : window.location.hash)
   const [about, setAbout] = useState(isAboutPath)
   const lastLocation = useRef(typeof window === 'undefined' ? '' : window.location.href)
   const directory = !about && (route === '#directory' || route.startsWith('#directory?') || route.startsWith('#directory/'))
   const detailId = route.startsWith('#directory/') ? route.split('?')[0].slice('#directory/'.length) : undefined
-  const identificationHidden = directory || about
+  const review = import.meta.env.DEV && !research && !about && route === '#review'
+  const identificationHidden = directory || about || review
 
   const navigate = useCallback(function navigate() {
     if (lastLocation.current === window.location.href) return
     lastLocation.current = window.location.href
     setFromResults(returnLink.current?.hash === window.location.hash)
+    setEditing(false)
     setRoute(window.location.hash)
     setAbout(isAboutPath())
     window.scrollTo(0, 0)
@@ -119,7 +141,6 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   const [preview, setPreview] = useState('')
   const [image, setImage] = useState<Size>()
   const [crop, setCrop] = useState<Crop>()
-  const [editing, setEditing] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const { status, result } = state
   const busy = status !== 'ready' && status !== 'idle'
@@ -185,22 +206,51 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   }
 
   const display = phase ?? (status === 'idle' && installed ? 'installed' : status)
-  const comparing = !research && !!result?.matches.length && !editing
+  const comparing = !research
   const progress = downloadProgress(received, total)
 
   const guidance = <section className="guidance">
-    <h2>{t.discover}</h2>
-    <p>{t.learn}</p>
-    <p><strong>{t.disclaimer}</strong></p>
+    <div>
+      <h2>{t.discover}</h2>
+      <p>{t.learn}</p>
+      <p>{t.fieldSkills}</p>
+    </div>
+    <div>
+      <p><strong>{t.companion}</strong></p>
+      <p>{t.disclaimer}</p>
+    </div>
   </section>
+  const cropAction = {
+    disabled: !image || busy,
+    onClick: () => setEditing(true),
+  }
+  const identifyAction = {
+    disabled: !!(research && result) || !file || !image || busy || !installed || !!incomplete || !!phase,
+    onClick: () => file && runtime.identify(file, research ? false : 'all', crop, gpu ? 'webgpu' : 'wasm', !research),
+  }
+  const actions = <>
+    {(image || comparing) && <div className="crop-actions">
+      <button className="button" {...cropAction}>
+        <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>
+        {crop ? t.editCrop : t.crop}
+      </button>
+      {(crop || comparing) && <button className="button" disabled={!crop || busy} onClick={() => applyCrop()}>{t.original}</button>}
+    </div>}
+    <button className="button primary identify" {...identifyAction}>
+      {status === 'running' ? t.running : t.identify}
+    </button>
+  </>
+  const editor = editing && image && <CropEditor src={preview} image={image} crop={crop} t={t}
+    apply={applyCrop} cancel={() => setEditing(false)} />
+  const quickActions = comparing && !!preview
+  const Picker = quickActions ? 'div' : 'label'
   const photo = (
-    <section ref={photoSection} tabIndex={-1}>
+    <section className="source-photo" ref={photoSection} tabIndex={-1}>
       <h2>{t.photoTitle}</h2>
-      {editing && image ? <CropEditor src={preview} image={image} crop={crop} t={t}
-        apply={applyCrop} cancel={() => setEditing(false)} /> : <>
-        <label className={'picker panel' + (preview ? ' selected' : '')}>
+      {research && editor ? editor : <>
+        <Picker className={'picker panel' + (preview ? ' selected' : '')}>
           <input ref={picker} type="file" accept="image/jpeg,image/png,image/webp" onChange={select}
-            hidden={comparing} disabled={busy} aria-label={t.choose} />
+            hidden={quickActions} disabled={busy} aria-label={t.choose} />
           {crop && image ? <CropPreview image={image} crop={crop} src={preview} alt={t.cropped} />
             : preview ? <img src={preview} alt={t.preview} onError={rejectPhoto}
               onLoad={({ currentTarget }) => setImage({ width: currentTarget.naturalWidth, height: currentTarget.naturalHeight })} /> :
@@ -209,20 +259,14 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
               <circle cx="17" cy="18" r="4"/>
               <path d="m6 35 9-8 6 5 11-12 11 12"/>
             </svg>}
-          {!comparing && <span className="button">{preview ? t.change : t.choose}</span>}
+          {!quickActions && <span className="button">{preview ? t.change : t.choose}</span>}
           {!preview && <span className="formats">JPEG, PNG, WebP</span>}
-        </label>
-        {image && <div className="crop-actions">
-          <button className="button" disabled={busy} onClick={() => setEditing(true)}>
-            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>
-            {crop ? t.editCrop : t.crop}
-          </button>
-          {crop && <button className="button" disabled={busy} onClick={() => applyCrop()}>{t.original}</button>}
-        </div>}
-        <button className="button primary identify" disabled={!!(research && result) || !file || !image || busy || !installed || !!incomplete || !!phase}
-          onClick={() => file && runtime.identify(file, research ? false : 'all', crop, gpu ? 'webgpu' : 'wasm', !research)}>
-          {status === 'running' ? t.running : t.identify}
-        </button>
+          {quickActions && <div className="photo-actions">
+            <button className="button" {...cropAction}>{t.en ? 'Crop' : 'កាត់'}</button>
+            <button className="button primary" {...identifyAction}>{t.en ? t.identify : 'សម្គាល់'}</button>
+          </div>}
+        </Picker>
+        {!comparing && actions}
       </>}
     </section>
   )
@@ -230,7 +274,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
   const error = invalid ? 'photo' : state.error
   return (
     <div lang={language}>
-      <header>
+      <header ref={header}>
         <nav className="container" aria-label={t.features}>
           <strong className="brand">
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -244,6 +288,7 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
             <a href={research || about ? '/#directory' : '#directory'} onClick={about ? followAboutLink : undefined}
               aria-current={directory ? 'page' : undefined}>{t.directory}</a>
             {!research && <a href="/about" onClick={followAboutLink} aria-current={about ? 'page' : undefined}>{aboutLabel}</a>}
+            {import.meta.env.DEV && !research && <a href={about ? '/#review' : '#review'} aria-current={review ? 'page' : undefined}>{t.en ? 'Review' : 'ពិនិត្យ'}</a>}
             {import.meta.env.DEV && <a href="/research/identify" aria-current={research ? 'page' : undefined}>AI Research</a>}
           </div>
           <button className="button language" lang={language === 'en' ? 'km' : 'en'} onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}>
@@ -261,9 +306,10 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
       </header>
       <main className={research ? "container lab" : "container"}>
         {sessionOnly && <p role="status">{t.sessionOnly}</p>}
+        {review && <Preview t={t}/>}
         {directory && <Directory search={route.includes('?') ? route.slice(route.indexOf('?')) : ''} onFilter={filterDirectory} repository={catalogue} t={t} language={language} detailId={detailId} fromResults={fromResults} />}
         {about && <About repository={catalogue} language={language} t={t} heading={aboutHeading} />}
-        <div hidden={identificationHidden}>
+        <div className={comparing ? "official-identify" : undefined} hidden={identificationHidden}>
           <h1>{import.meta.env.DEV && research ? 'AI Research' : t.title}</h1>
           <p className="privacy">
             <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -284,12 +330,12 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
                 </> : <progress aria-label={t.downloading} />)}
                 {update && !phase && <p className="badge">{t.update}</p>}
                 {installed && installation.retained === false && <p>{t.eviction}</p>}
-                {import.meta.env.DEV && installed && <p>{t.devOnly}</p>}
+                {import.meta.env.DEV && (comparing || installed) && <p>{t.devOnly}</p>}
                 {installation.error && <p role="alert">
                   {update && installation.error === 'corrupt' ? t.updateFailed : t[installation.error]}
                 </p>}
               </div>
-              {status === 'idle' && <label className="check gpu">
+              {(comparing || status === 'idle') && <label className="check gpu" hidden={status !== 'idle'}>
                 <input type="checkbox" checked={gpu} onChange={e => setGpu(e.target.checked)} /> WebGPU
               </label>}
               {(transferring || busy) && <button className="button"
@@ -304,28 +350,32 @@ export function App({ initialTheme = 'system' }: { initialTheme?: Theme }) {
               </div>}
             </section>
             {incomplete && <p role="alert">{t.fullRequired}</p>}
-            {comparing && <button className="button" onClick={() => picker.current?.click()}>{t.change}</button>}
+            {comparing && <div className="comparison-actions">
+              <button className="button" disabled={busy} onClick={() => picker.current?.click()}>{file ? t.change : t.choose}</button>
+              {actions}
+            </div>}
           </div>
+          {comparing && editor && <CropDialog title={crop ? t.editCrop : t.crop} close={t.close}
+            cancel={() => setEditing(false)}>{editor}</CropDialog>}
           {error && <p role="alert">{t[error]}</p>}
           <div className={comparing ? 'workspace comparing' : 'workspace'}>
-            {!result || research ? photo : !editing && guidance}
+            {research ? photo : guidance}
             {import.meta.env.DEV && research && Research ? (
               <Suspense fallback={<p role="status">Loading research tools…</p>}>
                 <Research file={file} crop={crop} result={result} language={language} />
               </Suspense>
-            ) : result ? (
-              <Suggestions t={t} reliability={result.bioClipReliability} matches={result.matches} editing={editing}
+            ) : (
+              <Suggestions t={t} reliability={result?.bioClipReliability} matches={result?.matches}
                 onOpen={link => { returnLink.current = link }}
                 onReject={() => {
                   runtime.clearResult()
                   requestAnimationFrame(() => {
                     photoSection.current?.focus({ preventScroll: true })
-                    photoSection.current?.scrollIntoView({ block: 'start' })
                   })
                 }}>
                 {photo}
               </Suggestions>
-            ) : guidance}
+            )}
           </div>
         </div>
       </main>

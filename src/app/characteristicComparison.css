@@ -13,5 +13,5 @@
 @media (max-width: 36rem) {
   .pair-scores > div { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: var(--label); }
   .pair-scores > div > :first-child { grid-column: 1 / -1; }
-  .pair-scores > div:first-child { position: sticky; top: 0; background: var(--surface); }
+  .pair-scores > div:first-child { position: sticky; top: var(--header-height, 0px); background: var(--surface); }
 }

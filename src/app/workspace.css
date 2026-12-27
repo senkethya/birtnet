@@ -11,7 +11,7 @@
 .tree-summary .button { margin-block: var(--sm); }
 @media (min-width: 64rem) {
   .research-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .official-panel { position: sticky; top: var(--sm); }
+  .official-panel { position: sticky; top: calc(var(--header-height, 0px) + var(--sm)); }
 }
 .lab .research-context, .lab .research-block {
   min-width: 0; padding: var(--md); overflow-wrap: anywhere; align-self: start;

@@ -1,3 +1,4 @@
+import { reliability } from '../src/modules/identification/reliability'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { Suggestions } from '../src/app/Suggestions'
@@ -58,8 +59,8 @@ test('both languages show two ordered suggestions, UUID links, local fallback an
       expect(html).toContain(matchScore(match.score))
     }
     expect(html).not.toContain('Bird 2')
-    expect(html).toContain(t.keyFeatures)
-    expect(html).toContain(t.noTips)
+    expect(html).not.toContain(t.keyFeatures)
+    expect(html).not.toContain(t.noTips)
     expect(html).toContain('class="selected-detail-link"')
   }
   expect(matches).toEqual(before)
@@ -73,4 +74,19 @@ test('short lists, unresolved and invalid suggestions do not imply verification'
   expect(html).toContain(labels.en.negativeScore)
   expect(html).not.toContain('class="best"')
   expect(html).not.toContain(labels.en.moreMatches)
+})
+
+test('the original estimate is inside the reference frame and never belongs to a selectable row', () => {
+  const value = reliability(matches.map(m => m.score), false, 'test')
+  const html = renderToStaticMarkup(<Suggestions matches={matches} t={labels.en} reliability={value}
+    onOpen={() => {}} onReject={() => {}}><div id="upload" /></Suggestions>)
+  expect(html).toContain('aria-label="Prediction reliability · Bird 0"')
+  expect(html).toContain(value.estimatedConfidence!.toFixed(1) + '%')
+  expect(html).toMatch(/class="reference-frame".*class="photo-status".*class="estimate-details".*class="comparison-info"/)
+  expect(html).toContain('Not yet validated for the full catalogue')
+  expect(html).toContain('Top-1 − Top-2')
+  expect(html).toContain('Observed accuracy')
+  expect(html).not.toContain('class="photo-count"')
+  expect(html.indexOf('class="reference"')).toBeLessThan(html.indexOf('class="comparison-info"'))
+  expect(html.match(/class="reliability"/g)).toHaveLength(1)
 })
